@@ -26,6 +26,7 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `globe` | Planeta de alambre (meridianos y paralelos) que gira, con planos orbitales y satélites en movimiento (se ocultan detrás del planeta), un receptor en la superficie, señales con pulsos que viajan del satélite al receptor, cota de altura, órbita elíptica opcional con perigeo/apogeo y cámara con keyframes. Estilo plano técnico. | Todo lo de espacio y satélites: GPS, órbitas, comunicaciones, estaciones, señales que viajan. | `engine/components/globe.js` |
 | `iso` | Isométrico 3D: bloques (servicios, capas, módulos) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader). | Explicar cómo funciona algo por dentro: arquitectura, flujo de datos, pipelines. | `engine/components/iso.js` |
 | `terminal` | Terminal simulada: comandos que se escriben con la cámara (resorte) siguiendo el cursor y salida coloreada; se aleja al salir el resultado. Fondo shader detrás. | Instalar y usar herramientas. Rotula "(ejemplo)" si la salida es ilustrativa. | `engine/components/terminal.js` |
+| `thumbnail` | Miniatura para YouTube (1920×1080, se exporta a 1280×720): fondo oscuro con cuadrícula y luz, cifra gigante con contorno, segunda línea, bloque de remate en color, antetítulo técnico y un visual de otro componente (globe, iso…) a un lado, más anillo de error opcional. Texto corto y legible en pantalla de teléfono. | Al terminar cada video: la miniatura sale del mismo motor y con la misma estética. | `engine/components/thumbnail.js` |
 | `whiteboard` | Pizarra blanca realista (marco de aluminio, bandeja con plumones, brillo y restos de borrado). Escribe a mano letra por letra y dibuja flechas, líneas, círculos, cajas y subrayados con trazo de plumón; la cámara sigue la punta. Las formas pueden apuntar a un texto ya escrito: {"circle":"Ana"}. | Videos educativos: explicar ideas, fórmulas, ejemplos paso a paso. | `engine/components/whiteboard.js` |
 
 ## Ayudas para construir componentes
@@ -218,6 +219,12 @@ browserBar(c, x, y, w, escala, sc, t)
 
 ```json
 {"type":"terminal","title":"Terminal (ejemplo)","lines":[{"cmd":"cargo install ripgrep","at":"cargo"},{"out":"Installed package ripgrep"}]}
+```
+
+### thumbnail
+
+```json
+{"type":"thumbnail","theme":"oscuro","kicker":"Física + GPS","big":"11 KM","line2":"AL DÍA","block":"SIN EINSTEIN","visual":{"type":"globe","radius":150,"orbits":{"planes":6,"perPlane":4,"ratio":3.2}},"ring":{"label":"error"}}
 ```
 
 ### whiteboard

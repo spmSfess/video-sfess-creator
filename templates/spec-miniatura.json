@@ -1,0 +1,4 @@
+{"format":"horizontal","theme":"oscuro","subs":false,"watermark":false,
+ "scenes":[{"start":0,"type":"thumbnail","kicker":"Física + GPS","big":"11 KM","line2":"AL DÍA","block":"SIN EINSTEIN",
+   "visual":{"type":"globe","radius":170,"tilt":22,"orbits":{"planes":6,"perPlane":4,"incl":55,"ratio":2.55,"t":0},"receiver":{"lat":18,"lon":-10,"t":0},"signals":{"n":3,"t":0}},
+   "visualX":0.72,"visualY":0.5,"ring":{"x":0.72,"y":0.514,"r":120,"label":"error"}}]}
