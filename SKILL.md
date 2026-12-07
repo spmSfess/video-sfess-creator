@@ -37,6 +37,9 @@ Profesional, con inspiración de **ingeniería**:
 | Lo mismo en un **teléfono**, **laptop** o **monitor** realistas | `phone` (captura con `--mobile`), `laptop`, `monitor` |
 | Explicar a mano: escribir, encerrar, subrayar, flechas (la cámara sigue el plumón) | `whiteboard` |
 | Cómo funciona por dentro, en 3D | `iso` |
+| **Contar una historia con inmersión** (quién, dónde, qué hacía, el momento del descubrimiento) con ilustraciones de recortes de papel y acuarela | `story` + `references/historias.md` |
+| Espacio, satélites, órbitas · comparar tiempos | `globe` · `clocks` |
+| Miniatura de YouTube con la estética del video | `thumbnail` (`templates/spec-miniatura.json`) |
 | Código real del repo con notas, o código que se escribe | `code` (`codeFile` + `lines`, `highlight.note`) |
 | Instalar o usar algo | `terminal` |
 | Listas, cifras, comparativas, diagramas, noticias, tarjeta de repo, imágenes, capítulos | `bullets`, `stat`, `compare`, `flow`, `news`, `repo`, `image`, `section` |
@@ -46,6 +49,7 @@ Profesional, con inspiración de **ingeniería**:
 
 ## Guías
 - `engine/components/CATALOGO.md`: **diccionario de componentes** (siempre primero).
+- `references/historias.md`: **historias con inmersión**: investigar la escena real (lugar, fecha, qué hacía, citas documentadas) y recrearla con `story`. Úsala siempre que el tema tenga un origen humano (descubrimiento, invento, experimento).
 - `references/recorridos.md`: cómo contar cada cosa (navegador → isométrico → código → terminal) y las reglas de cámara.
 - `references/escenas.md`: opciones finas del `spec.json` (anclas, cámara, fondos).
 - `references/voz.md`: voz que suene humana. `references/articulo.md`: artículo web.
@@ -98,11 +102,17 @@ Grupos cortos que se cortan en pausas y en la puntuación. Velo degradado abajo,
 
 Se configura en `assets/marca.json` o en `brand`. El logo no se rediseña sin que lo pidan.
 
+## Privacidad (obligatorio)
+- **Nunca subas información personal** de la persona ni de terceros al repositorio, a la skill, a los videos o a sus descripciones: nombre real, correo, teléfono, rutas de su computadora, llaves o tokens, enlaces privados ni capturas con sesiones iniciadas.
+- Las llaves (ElevenLabs y otras) van solo como variable de entorno o en los secretos del entorno, nunca en archivos.
+- Antes de cada `git push`, revisa el cambio: `git diff --cached` y busca correos, rutas `/home/…` o `/Users/…`, y llaves. Los commits se firman con un autor genérico, no con el nombre ni el correo de la persona.
+
 ## Errores a evitar
 - Rehacer algo que ya está en el diccionario, o crear un componente sin ficha.
 - Shader detrás de isométricos, pizarra o diagramas.
 - Badges, emojis o elementos parpadeantes.
 - Gancho lento, cámara quieta más de 2 s, o texto que entra antes de que la voz lo diga.
+- Contar una historia sin investigar la escena real, o inventar diálogos y citas.
 - Explicar código que no leíste. Cifras sin fuente. Capturas sin estilos o con datos personales.
 - Más de ~25 líneas de código por escena.
 - Borrar carpetas con comodines.
