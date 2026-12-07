@@ -20,7 +20,8 @@ print(','.join(f'{t:.2f}' for t in sorted(ts)))
 PY
 )
 D="$P/snaps_$(date +%H%M%S)"; node "$SK/scripts/render.js" "$P" --snaps "$SNAPS" --snapdir "$(basename "$D")"
-ffmpeg -v error -y -pattern_type glob -i "$D/*.jpg" -vf "scale=480:-1,tile=5x8:padding=6" -frames:v 1 "$P/hoja.jpg"
+N=$(ls "$D"/*.jpg | wc -l); ROWS=$(( (N + 4) / 5 ))
+ffmpeg -v error -y -pattern_type glob -i "$D/*.jpg" -vf "scale=400:-1,tile=5x${ROWS}:padding=6" -frames:v 1 "$P/hoja.jpg"
 echo "hoja de contactos: $P/hoja.jpg  (revísala antes del render final)"
 [ "$MODE" = "final" ] || exit 0
 F="$P/frames_$(date +%H%M%S)"; node "$SK/scripts/render.js" "$P" --out "$(basename "$F")"

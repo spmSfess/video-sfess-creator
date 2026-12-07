@@ -159,7 +159,7 @@ function drawStat(c, sc, t) {
   const cx = W / 2, cy = H * (VERT ? .42 : .44), m = String(sc.value).match(/^([^\d-]*)(-?[\d.,]+)(.*)$/);
   let txt = String(sc.value);
   if (m) { const num = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length, p = eo(lin(t, sc.countAt ?? .3, sc.countDur || 1.4)); let v = (num * p).toFixed(dec); if (m[2].includes(',')) v = Number(v).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); txt = m[1] + v + m[3]; }
-  const p = eback(lin(t, .1, .5)); c.save(); c.globalAlpha = clamp(p); c.translate(cx, cy); c.scale(.7 + .3 * p, .7 + .3 * p);
+  const p = eo(lin(t, (sc.countAt ?? .3) - .15, .5)); c.save(); c.globalAlpha = clamp(p); c.translate(cx, cy + (1 - p) * 30 * U);
   c.font = font(800, (sc.size || (VERT ? 200 : 240)) * U); c.textAlign = 'center'; c.fillStyle = COL(sc.color || 'azul'); c.fillText(txt, 0, 0);
   if (sc.unit) { c.font = font(800, 56 * U); c.fillStyle = P.sub; c.fillText(sc.unit, 0, 80 * U); } c.restore();
   if (sc.label) richText(c, sc.label, cx, cy + (sc.unit ? 210 : 140) * U, t, { size: (VERT ? 56 : 54) * U, align: 'center', maxW: W * .8, t0: sc.labelAt ?? .8 });

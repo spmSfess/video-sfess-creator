@@ -18,10 +18,12 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `flow` | Diagrama de nodos con flechas que se dibujan. | Procesos lineales simples (si es arquitectura, mejor iso). | `engine/components/basic.js` |
 | `image` | Imagen propia con movimiento Ken Burns y pie de foto. | Solo imágenes que dio la persona o capturas propias. | `engine/components/basic.js` |
 | `browser` | Visor de páginas reales (captura de capture.js) dentro de una ventana de navegador: zoom con cámara a objetivos, scroll, escritura con la cámara siguiendo cada letra, resaltado con anotación y cursor con clic. | Mostrar una web, repo, documentación o anuncio real. | `engine/components/browser.js` |
+| `clocks` | Comparador de relojes: dos esferas técnicas lado a lado (p. ej. Tierra vs. satélite) con aguja que barre, contador digital de la diferencia acumulada (µs, ns…) y cuña que muestra el adelanto o atraso (exagerado para que se vea). Las fases cambian al ritmo de la voz: cada una tiene su valor final, su etiqueta y su color. | Dilatación del tiempo, relojes desincronizados, latencias, cualquier "este tiempo vs. aquel tiempo". | `engine/components/clocks.js` |
 | `code` | Editor con resaltado de sintaxis. Modo escribir (la cámara sigue la escritura) o código real de un archivo (codeFile + lines) con notas explicativas junto a las líneas resaltadas. | Enseñar código: tutorial desde cero o explicar el código real de un repo. | `engine/components/code.js` |
 | `phone` | Teléfono realista genérico (marco de aluminio, cámara perforada, botones, barra de estado, indicador de inicio, reflejo). Mismo visor que browser: typing, cam, highlight; el cursor es un dedo con onda al tocar. | Apps y webs móviles; videos verticales. Captura con capture.js --mobile. | `engine/components/devices.js` |
 | `laptop` | Laptop realista (tapa con bisel y lente, cubierta de aluminio con muesca) con navegador adentro. Mismo visor que browser. | Demos de producto y webs de escritorio con un toque más real que la ventana sola. | `engine/components/devices.js` |
 | `monitor` | Monitor de escritorio con pie, navegador adentro. Mismo visor que browser. | Dashboards, herramientas de escritorio. | `engine/components/devices.js` |
+| `globe` | Planeta de alambre (meridianos y paralelos) que gira, con planos orbitales y satélites en movimiento (se ocultan detrás del planeta), un receptor en la superficie, señales con pulsos que viajan del satélite al receptor, cota de altura, órbita elíptica opcional con perigeo/apogeo y cámara con keyframes. Estilo plano técnico. | Todo lo de espacio y satélites: GPS, órbitas, comunicaciones, estaciones, señales que viajan. | `engine/components/globe.js` |
 | `iso` | Isométrico 3D: bloques (servicios, capas, módulos) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader). | Explicar cómo funciona algo por dentro: arquitectura, flujo de datos, pipelines. | `engine/components/iso.js` |
 | `terminal` | Terminal simulada: comandos que se escriben con la cámara (resorte) siguiendo el cursor y salida coloreada; se aleja al salir el resultado. Fondo shader detrás. | Instalar y usar herramientas. Rotula "(ejemplo)" si la salida es ilustrativa. | `engine/components/terminal.js` |
 | `whiteboard` | Pizarra blanca realista (marco de aluminio, bandeja con plumones, brillo y restos de borrado). Escribe a mano letra por letra y dibuja flechas, líneas, círculos, cajas y subrayados con trazo de plumón; la cámara sigue la punta. Las formas pueden apuntar a un texto ya escrito: {"circle":"Ana"}. | Videos educativos: explicar ideas, fórmulas, ejemplos paso a paso. | `engine/components/whiteboard.js` |
@@ -158,6 +160,12 @@ stamp(c, "Parcheado", x, y, t, t0, "verde")
 {"type":"browser","img":"caps/x.png","cam":[{"at":"palabra","focus":"objetivo"}],"typing":[{"at":0.3,"target":"buscador","text":"ripgrep"}],"highlight":[{"at":"palabra","target":"objetivo","label":"Qué hace"}],"cursor":[{"at":"clic","target":"boton","click":true}]}
 ```
 
+### clocks
+
+```json
+{"type":"clocks","title":"El tiempo *no* pasa igual","left":"Reloj en tierra","right":"Reloj en el satélite","unit":"µs","phases":[{"at":"especial","value":-7,"label":"Velocidad · relatividad especial","color":"coral"},{"at":"general","value":45,"label":"Gravedad · relatividad general","color":"verde"},{"at":"cuenta","value":38,"label":"Neto por día","color":"azul"}]}
+```
+
 ### code
 
 ```json
@@ -192,6 +200,12 @@ DEVICES.tablet = { layout(sc){…}, chrome(c,L,sc,t){…}, glass(c,L,sc,t){…} 
 
 ```js
 browserBar(c, x, y, w, escala, sc, t)
+```
+
+### globe
+
+```json
+{"type":"globe","title":"Constelación *GPS*","orbits":{"planes":6,"perPlane":5,"incl":55,"ratio":4.17,"at":"satélites"},"receiver":{"lat":20,"lon":-20,"label":"Tú","at":0.3},"signals":{"n":4,"at":"escucha"},"altitude":{"label":"20 200 km","at":"altura"},"notes":[{"at":"centésimas","text":"t ≈ 0.067 s"}],"cam":[{"at":"receptor","x":0.45,"y":0.42,"z":1.6}]}
 ```
 
 ### iso

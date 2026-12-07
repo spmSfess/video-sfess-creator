@@ -128,7 +128,7 @@ function pill(c, text, x, y, t, t0, o = {}) {
   const p = lin(t, t0, .7); if (p <= 0) return 0;
   const size = o.size || 22 * U, col = o.color ? COL(o.color) : (DARKBG ? '#CBD5E1' : P.sub), rule = (o.rule ?? 36) * U;
   type(c, 500, size, LABEL, .14); const txt = String(text).toUpperCase(), tw = c.measureText(txt).width, total = rule + (rule ? 16 * U : 0) + tw;
-  const bx = o.align === 'center' ? x - total / 2 : x, cy = y + size * .9;
+  const bx = o.align === 'center' ? x - total / 2 : o.align === 'right' ? x - total : x, cy = y + size * .9;
   c.save(); c.fillStyle = col; c.strokeStyle = col; c.lineWidth = Math.max(1.5, 2 * U);
   if (rule) { c.beginPath(); c.moveTo(bx, cy); c.lineTo(bx + rule * eo(p * 1.6), cy); c.stroke(); }
   const tx = bx + (rule ? rule + 16 * U : 0), rv = eo((p - .2) / .8);
