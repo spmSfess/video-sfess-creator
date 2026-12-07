@@ -1,0 +1,12 @@
+# GUION · REPO / APP / HERRAMIENTA  (cifras tomadas de la página o la API, con fecha)
+[excited] {DOLOR O RESULTADO SORPRENDENTE}… {PROMESA}.
+
+[curious] Se llama {NOMBRE}. {QUÉ HACE EN UNA FRASE}… {DIFERENCIA CLAVE}.
+
+[serious] {PRUEBA SOCIAL O BENCHMARK REAL: estrellas, descargas, tiempo}.
+
+[warm] Instalarlo es una línea: {COMANDO}. Y para usarlo, {PRIMER USO}.
+
+[excited] Tres trucos: {TRUCO 1}. {TRUCO 2}. Y {TRUCO 3}.
+
+[warm] Guárdalo para tu próximo proyecto… y sígueme para más herramientas así.

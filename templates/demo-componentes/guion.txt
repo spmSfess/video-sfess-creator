@@ -1,0 +1,13 @@
+[curious] ¿Qué es realmente una expresión regular?… Te lo explico en un minuto.
+
+[warm] Imagina que buscas todas las palabras que empiezan con mayúscula. Escribes un patrón… y la computadora revisa cada línea buscando ese molde.
+
+[curious] Herramientas como ripgrep hacen esto en todo tu proyecto. Aquí está, en el teléfono.
+
+[serious] Y en la computadora, su página explica que respeta tu gitignore.
+
+[curious] Por dentro tiene tres piezas: el recorrido de carpetas, el buscador y la impresora.
+
+[serious] Este es el código real que arma el buscador, con la expresión y la impresora.
+
+[warm] Y para usarlo, escribes {erre ge|rg} y lo que buscas.

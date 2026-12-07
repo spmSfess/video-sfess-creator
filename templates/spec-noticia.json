@@ -1,0 +1,10 @@
+{
+ "format": "vertical", "theme": "claro", "bg": "2d",
+ "scenes": [
+  {"p":0, "type":"news", "bg":"3d", "source":"{EMPRESA} · Blog oficial", "date":"{FECHA}", "headline":"{TITULAR TRADUCIDO A IMPACTO}", "stamp":"VULNERABILIDAD", "stampColor":"coral", "stampAt":"hoy"},
+  {"p":1, "type":"browser", "tr":"zoom", "img":"caps/fuente.png", "title":"Fuente oficial", "cam":[{"at":0,"focus":"full"},{"at":"{PALABRA}","focus":"linea"}], "highlight":[{"at":"{PALABRA}","target":"linea","label":"El anuncio","color":"coral","d":3.5}]},
+  {"p":2, "type":"stat", "tr":"whip", "value":"9.8", "unit":"/ 10", "label":"*Severidad* {CRÍTICA}", "color":"coral", "source":"{FUENTE}"},
+  {"p":3, "type":"browser", "tr":"wipe", "img":"caps/pasos.png", "title":"Cómo actualizar", "cursor":[{"at":0.2,"target":"menu"},{"at":"{PALABRA}","target":"boton","click":true}], "highlight":[{"at":"{PALABRA}","target":"version","label":"Versión segura","color":"verde"}]},
+  {"p":4, "type":"section", "tr":"iris", "bg":"3d", "title":"¿Ya *actualizaste*?"}
+ ]
+}

@@ -1,0 +1,13 @@
+[curious] ¿Cómo hace ripgrep para buscar tan rápido?… Vamos a abrir su código.
+
+[warm] Este es ripgrep, en crates.io. Busca texto en todo tu proyecto… y respeta tu gitignore.
+
+[curious] Por dentro, el trabajo se divide en tres piezas. Primero, un recorrido de carpetas que se salta lo ignorado. Luego, un buscador con tu expresión regular. Y al final, una impresora que te muestra los resultados.
+
+[serious] Este es el código real. Aquí recorre las carpetas… aquí arma el buscador, con la expresión y la impresora… y aquí revisa archivo por archivo.
+
+[excited] ¿Y la velocidad? Hay una segunda versión de esta función que reparte el recorrido de carpetas entre varios hilos.
+
+[warm] Para usarlo, escribes {erre ge|rg} y lo que buscas.
+
+[curious] Ahora ya sabes qué pasa cuando escribes {erre ge|rg}. ¿Qué herramienta abro después?

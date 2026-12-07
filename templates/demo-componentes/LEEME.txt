@@ -1,0 +1,1 @@
+Usa caps/crate.png (escritorio) y caps/movil.png (capture.js --mobile) de crates.io/crates/ripgrep, y repo/main.rs de templates/demo-recorrido. Para la versión demo/publicidad cambia "style" a "demo".

@@ -1,0 +1,1 @@
+Archivo de ejemplo: main.rs viene de BurntSushi/ripgrep (crates/core/main.rs, licencia MIT/Unlicense). Para usarlo, cópialo a <proyecto>/repo/main.rs.

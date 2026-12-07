@@ -1,0 +1,11 @@
+[excited] ¿Sigues buscando en tu código con grep?… Hay una herramienta que lo hace en una fracción del tiempo.
+
+[curious] Se llama ripgrep. Busca texto con expresiones regulares en todas las carpetas de tu proyecto… y respeta tu gitignore.
+
+[serious] En la prueba de su propio README, buscó en todo el código del kernel de Linux en {cero punto cero ochenta y dos segundos|0.082 s}… Git grep tardó más del triple.
+
+[warm] Instalarlo es una línea: cargo install ripgrep. Y para buscar, escribes {erre ge|rg}… y lo que quieres encontrar.
+
+[excited] Tres trucos: {menos uve doble|-w}, para palabras completas. {Menos te pe ye|-t py}, solo archivos de Python. Y {menos u u u|-uuu}, para incluir lo oculto.
+
+[warm] Guárdalo para tu próximo proyecto… y sígueme para más herramientas así.

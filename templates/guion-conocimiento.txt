@@ -1,0 +1,18 @@
+# GUION · CONOCIMIENTO  (1 párrafo = 1 escena · borra estas líneas #)
+# Gancho: contraintuitivo / pregunta / error común. Lo importante en el primer segundo.
+[curious] {GANCHO EN UNA FRASE}… {PROMESA: qué vas a entender}.
+
+# Contexto: dónde te topas con esto en la vida real
+[warm] {SITUACIÓN COTIDIANA DONDE IMPORTA EL CONCEPTO}.
+
+# Metáfora: la idea en una imagen simple (el motor la dibuja con flow/compare)
+[excited] Piénsalo así: {METÁFORA}.
+
+# Concepto: ahora sí el nombre técnico y cómo funciona
+[serious] A esto se le llama {CONCEPTO}. Funciona en {N} pasos: {PASO 1}, {PASO 2} y {PASO 3}.
+
+# Demo: verlo funcionar (code / terminal / browser)
+[warm] Mira: con {N} líneas de código {RESULTADO}.
+
+# Remate + pregunta
+[curious] Ahora ya sabes {RESUMEN EN 8 PALABRAS}. ¿Qué tema quieres que explique después?

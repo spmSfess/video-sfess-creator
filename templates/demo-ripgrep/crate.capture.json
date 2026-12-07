@@ -1,0 +1,17 @@
+{
+ "css_ok": true,
+ "url": "https://crates.io/crates/ripgrep",
+ "url_display": "crates.io/crates/ripgrep",
+ "title": "ripgrep - crates.io: Rust Package Registry",
+ "vw": 1440,
+ "vh": 900,
+ "dsf": 2,
+ "pageH": 6000,
+ "targets": {},
+ "meta": {
+  "title": "ripgrep - crates.io: Rust Package Registry",
+  "description": "ripgrep is a line-oriented search tool that recursively searches the current\ndirectory for a regex pattern while respecting gitignore rules. ripgrep has\nfirst class support on Windows, macOS and Linux.\n",
+  "h1": "The Rust community’s crate registry"
+ },
+ "captured": "2026-12-04T07:05:47.033Z"
+}

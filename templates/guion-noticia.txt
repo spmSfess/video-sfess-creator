@@ -1,0 +1,10 @@
+# GUION · NOTICIA DEL DÍA  (todo dato con fuente primaria verificada)
+[serious] Si usas {PRODUCTO}, {ACCIÓN} hoy. Te explico por qué.
+
+[curious] {EMPRESA} {ANUNCIÓ/PARCHÓ/LANZÓ} el {FECHA} {QUÉ, EN PALABRAS SIMPLES}.
+
+[serious] {CONSECUENCIA PARA EL ESPECTADOR}. Según {FUENTE}, {DATO CLAVE}.
+
+[warm] Para {PROTEGERTE/PROBARLO}: {PASO 1}… {PASO 2}… y listo.
+
+[curious] {OPINIÓN BREVE}. ¿Tú qué opinas? Te leo.

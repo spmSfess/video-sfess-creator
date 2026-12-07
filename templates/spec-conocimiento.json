@@ -1,0 +1,11 @@
+{
+ "format": "vertical", "theme": "claro", "bg": "2d",
+ "scenes": [
+  {"p":0, "type":"hook", "bg":"3d", "kicker":"EN 60 SEGUNDOS", "title":"Tu computadora entiende *flechas*", "punch":["flechas"]},
+  {"p":1, "type":"image", "tr":"zoom", "img":"assets/contexto.png", "caption":"Dónde lo ves todos los días"},
+  {"p":2, "type":"flow", "tr":"whip", "title":"La *idea*", "nodes":[{"id":"a","label":"Palabra","at":"Piénsalo"},{"id":"b","label":"Números","at":"lista"},{"id":"c","label":"Punto en el mapa","at":"mapa"}]},
+  {"p":3, "type":"section", "tr":"iris", "num":1, "title":"Esto es un *embedding*", "punch":["embedding"]},
+  {"p":4, "type":"code", "tr":"wipe", "file":"ejemplo.py", "code":"from x import modelo\nv = modelo.embed(['rey', 'reina'])\nprint(similitud(v[0], v[1]))", "highlight":[{"at":"cerca","lines":[3,3]}]},
+  {"p":5, "type":"section", "tr":"zoom", "bg":"3d", "title":"¿Qué explico *después*?"}
+ ]
+}

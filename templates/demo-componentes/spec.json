@@ -1,0 +1,258 @@
+{
+ "format": "horizontal",
+ "style": "educativo",
+ "scenes": [
+  {
+   "p": 0,
+   "type": "hook",
+   "kicker": "Fundamentos",
+   "title": "¿Qué es una *expresión regular*?",
+   "sub": "Explicado en un minuto",
+   "subAt": "Te",
+   "measure": "60 s",
+   "punch": [
+    "regular"
+   ]
+  },
+  {
+   "p": 1,
+   "type": "whiteboard",
+   "tr": "wipe",
+   "title": "Pizarra · el patrón",
+   "items": [
+    {
+     "write": "Patrón:",
+     "x": 0.06,
+     "y": 0.08,
+     "size": 70,
+     "at": "Escribes"
+    },
+    {
+     "write": "[A-Z][a-z]+",
+     "x": 0.3,
+     "y": 0.07,
+     "size": 84,
+     "color": "azul",
+     "at": "patrón"
+    },
+    {
+     "box": "[A-Z][a-z]+",
+     "color": "azul",
+     "at": "patrón+0.9"
+    },
+    {
+     "write": "Hola mundo, dijo Ana",
+     "x": 0.06,
+     "y": 0.55,
+     "size": 64,
+     "at": "revisa"
+    },
+    {
+     "circle": "Hola",
+     "color": "rojo",
+     "at": "línea"
+    },
+    {
+     "circle": "Ana",
+     "color": "rojo",
+     "at": "buscando"
+    },
+    {
+     "arrow": [
+      0.45,
+      0.3,
+      0.2,
+      0.5
+     ],
+     "color": "verde",
+     "at": "molde"
+    },
+    {
+     "underline": "mundo",
+     "color": "azul",
+     "at": "molde+0.8"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "type": "phone",
+   "tr": "whip",
+   "img": "caps/movil.png",
+   "title": "ripgrep · móvil",
+   "targets": {
+    "buscador": {
+     "x": 22,
+     "y": 56,
+     "w": 347,
+     "h": 23
+    },
+    "desc": {
+     "x": 30,
+     "y": 175,
+     "w": 330,
+     "h": 75
+    }
+   },
+   "typing": [
+    {
+     "at": 0.3,
+     "target": "buscador",
+     "text": "ripgrep",
+     "cps": 10,
+     "size": 14,
+     "pad": 10
+    }
+   ],
+   "cursor": [
+    {
+     "at": 0.2,
+     "target": "buscador",
+     "fx": 0.3,
+     "click": true
+    },
+    {
+     "at": "teléfono",
+     "target": "desc",
+     "fx": 0.5,
+     "click": true
+    }
+   ],
+   "highlight": [
+    {
+     "at": "proyecto",
+     "target": "desc",
+     "label": "Qué hace",
+     "d": 3
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "type": "laptop",
+   "tr": "zoom",
+   "img": "caps/crate.png",
+   "title": "crates.io · escritorio",
+   "targets": {
+    "desc": {
+     "x": 285,
+     "y": 155,
+     "w": 846,
+     "h": 46
+    }
+   },
+   "cam": [
+    {
+     "at": "página",
+     "focus": "desc",
+     "d": 1.1
+    }
+   ],
+   "highlight": [
+    {
+     "at": "gitignore",
+     "target": "desc",
+     "label": "Respeta .gitignore",
+     "d": 3
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "type": "iso",
+   "tr": "iris",
+   "title": "Las *3 piezas*",
+   "kicker": "Arquitectura",
+   "blocks": [
+    {
+     "id": "walk",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "d": 2,
+     "h": 1.2,
+     "color": "azul",
+     "label": "Recorrido",
+     "sub": "carpetas",
+     "at": "recorrido"
+    },
+    {
+     "id": "match",
+     "x": 4.5,
+     "y": 0,
+     "w": 2,
+     "d": 2,
+     "h": 1.8,
+     "color": "violeta",
+     "label": "Buscador",
+     "sub": "regex",
+     "at": "buscador"
+    },
+    {
+     "id": "print",
+     "x": 9,
+     "y": 0,
+     "w": 2,
+     "d": 2,
+     "h": 1,
+     "color": "verde",
+     "label": "Impresora",
+     "sub": "salida",
+     "at": "impresora"
+    }
+   ],
+   "links": [
+    {
+     "from": "walk",
+     "to": "match",
+     "at": "buscador+0.3",
+     "label": "archivos"
+    },
+    {
+     "from": "match",
+     "to": "print",
+     "at": "impresora+0.4",
+     "label": "coincidencias",
+     "color": "verde"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "type": "code",
+   "tr": "wipe",
+   "title": "Código real · crates/core/main.rs",
+   "codeFile": "repo/main.rs",
+   "lines": [
+    115,
+    126
+   ],
+   "highlight": [
+    {
+     "at": "arma",
+     "lines": [
+      119,
+      123
+     ],
+     "note": "Arma el *buscador*: expresión + impresora",
+     "d": 3
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "type": "terminal",
+   "tr": "zoom",
+   "title": "Terminal (ejemplo)",
+   "lines": [
+    {
+     "cmd": "rg \"[A-Z][a-z]+\" notas.txt",
+     "at": "escribes"
+    },
+    {
+     "out": "3:Hola mundo, dijo Ana"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "format": "horizontal", "theme": "claro", "bg": "2d",
+ "scenes": [
+  {"p":0, "type":"hook", "bg":"3d", "kicker":"HERRAMIENTA OPEN SOURCE", "title":"¿Sigues buscando con *grep*?", "sub":"Hay algo mucho más rápido", "subAt":"herramienta", "punch":["fracción"]},
+  {"p":1, "type":"browser", "tr":"zoom", "img":"caps/crate.png", "title":"crates.io · ripgrep",
+   "targets":{"buscador":{"x":420,"y":19,"w":600,"h":29},"desc":{"x":285,"y":155,"w":846,"h":46},"tags":{"x":285,"y":210,"w":450,"h":34}},
+   "typing":[{"at":0.25,"target":"buscador","text":"ripgrep","cps":11,"size":16,"pad":14}],
+   "cam":[{"at":"Busca","focus":"desc","d":1.0},{"at":"gitignore","focus":"desc","z":2.2,"d":0.8}],
+   "highlight":[{"at":"Busca","target":"desc","label":"Qué hace","d":4}],
+   "cursor":[{"at":"Busca","target":"buscador","fx":0.9},{"at":"gitignore-0.6","target":"tags","fx":0.2}]},
+  {"p":2, "type":"browser", "tr":"whip", "img":"caps/crate.png", "title":"Benchmark del README",
+   "targets":{"tabla":{"x":294,"y":1320,"w":575,"h":570},"rg":{"x":294,"y":1387,"w":575,"h":66},"gitgrep":{"x":294,"y":1520,"w":575,"h":69}},
+   "scroll0":1180,
+   "cam":[{"at":0,"focus":"tabla","scroll":1180,"d":0.01},{"at":"cero punto","focus":"rg","d":0.9},{"at":"Git grep","focus":"gitgrep","d":0.8}],
+   "highlight":[{"at":"cero punto","target":"rg","label":"0.082 s","color":"verde","d":2.2},{"at":"Git grep","target":"gitgrep","label":"3.34× más lento","color":"coral","d":3}]},
+  {"p":3, "type":"terminal", "tr":"wipe", "title":"Terminal (ejemplo)", "prompt":"~/proyecto ❯",
+   "lines":[{"cmd":"cargo install ripgrep","at":"cargo"},
+            {"out":"    Updating crates.io index\n  Installing ripgrep v16.0.0\n   Compiling ripgrep v16.0.0\n    Finished `release` profile [optimized]\n  Installed package `ripgrep v16.0.0` (executable `rg`)"},
+            {"cmd":"rg \"TODO\" src/","at":"escribes"},
+            {"out":"src/main.rs\n12:    // TODO: manejar errores\nsrc/config.rs\n48:    // TODO: leer variables de entorno","color":"#C9D1D9"}]},
+  {"p":4, "type":"bullets", "tr":"iris", "title":"3 trucos de *rg*",
+   "items":[{"text":"*-w* → solo palabras completas","at":"uve doble","icon":"1"},{"text":"*-t py* → solo archivos de Python","at":"te pe","icon":"2"},{"text":"*-uuu* → incluye ocultos e ignorados","at":"u u u","icon":"3"}]},
+  {"p":5, "type":"section", "tr":"zoom", "bg":"3d", "title":"Guárdalo para tu *próximo proyecto*", "sub":"Más herramientas así en sfess.com"}
+ ]
+}

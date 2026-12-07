@@ -1,0 +1,213 @@
+# Diccionario de componentes
+
+Generado por `scripts/catalog.py` a partir de las fichas `@componente` de cada archivo. **No lo edites a mano**: edita la ficha y vuelve a correr el script (build.py lo hace solo).
+
+Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un componente reutilizable, ponlo en `engine/components/`, con su ficha, y regístralo con `DRAW.nombre = …`.
+
+## Escenas (`"type"` en spec.json)
+
+| Componente | Qué es | Cuándo | Archivo |
+|---|---|---|---|
+| `hook` | Pantalla de título estilo plano de ingeniería: índice y etiqueta mono, titular grande alineado a la izquierda, cota bajo el título, objeto de alambre acotado y hoja técnica con reglas. | Siempre al inicio (gancho). También para un remate fuerte. | `engine/components/basic.js` |
+| `section` | Capítulo o remate: número de sección en contorno, regla graduada que se traza y título. | Para separar partes de un video largo o para la frase final antes del cierre. | `engine/components/basic.js` |
+| `bullets` | Lista numerada estilo técnico (01, 02…) con líneas divisorias que se trazan; cada punto entra cuando la voz lo dice. | Trucos, pasos, ventajas. Máx. 4 en horizontal, 3 en vertical. | `engine/components/basic.js` |
+| `stat` | Cifra grande que cuenta hacia arriba, con unidad, etiqueta y fuente. | Un dato duro con fuente (benchmark, severidad, usuarios). | `engine/components/basic.js` |
+| `news` | Titular de noticia: fuente, fecha, titular y estado técnico (VULNERABILIDAD, PARCHEADO, NUEVO). | Videos de noticias del día. | `engine/components/basic.js` |
+| `repo` | Tarjeta de repositorio dibujada: dueño/nombre, descripción, temas, lenguaje, estrellas y forks que cuentan. | Presentar un repo cuando no hay captura o como resumen. | `engine/components/basic.js` |
+| `compare` | Dos columnas A vs B (antes/después) con ítems que entran al ritmo de la voz. | Comparaciones de herramientas o enfoques. | `engine/components/basic.js` |
+| `flow` | Diagrama de nodos con flechas que se dibujan. | Procesos lineales simples (si es arquitectura, mejor iso). | `engine/components/basic.js` |
+| `image` | Imagen propia con movimiento Ken Burns y pie de foto. | Solo imágenes que dio la persona o capturas propias. | `engine/components/basic.js` |
+| `browser` | Visor de páginas reales (captura de capture.js) dentro de una ventana de navegador: zoom con cámara a objetivos, scroll, escritura con la cámara siguiendo cada letra, resaltado con anotación y cursor con clic. | Mostrar una web, repo, documentación o anuncio real. | `engine/components/browser.js` |
+| `code` | Editor con resaltado de sintaxis. Modo escribir (la cámara sigue la escritura) o código real de un archivo (codeFile + lines) con notas explicativas junto a las líneas resaltadas. | Enseñar código: tutorial desde cero o explicar el código real de un repo. | `engine/components/code.js` |
+| `phone` | Teléfono realista genérico (marco de aluminio, cámara perforada, botones, barra de estado, indicador de inicio, reflejo). Mismo visor que browser: typing, cam, highlight; el cursor es un dedo con onda al tocar. | Apps y webs móviles; videos verticales. Captura con capture.js --mobile. | `engine/components/devices.js` |
+| `laptop` | Laptop realista (tapa con bisel y lente, cubierta de aluminio con muesca) con navegador adentro. Mismo visor que browser. | Demos de producto y webs de escritorio con un toque más real que la ventana sola. | `engine/components/devices.js` |
+| `monitor` | Monitor de escritorio con pie, navegador adentro. Mismo visor que browser. | Dashboards, herramientas de escritorio. | `engine/components/devices.js` |
+| `iso` | Isométrico 3D: bloques (servicios, capas, módulos) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader). | Explicar cómo funciona algo por dentro: arquitectura, flujo de datos, pipelines. | `engine/components/iso.js` |
+| `terminal` | Terminal simulada: comandos que se escriben con la cámara (resorte) siguiendo el cursor y salida coloreada; se aleja al salir el resultado. Fondo shader detrás. | Instalar y usar herramientas. Rotula "(ejemplo)" si la salida es ilustrativa. | `engine/components/terminal.js` |
+| `whiteboard` | Pizarra blanca realista (marco de aluminio, bandeja con plumones, brillo y restos de borrado). Escribe a mano letra por letra y dibuja flechas, líneas, círculos, cajas y subrayados con trazo de plumón; la cámara sigue la punta. Las formas pueden apuntar a un texto ya escrito: {"circle":"Ana"}. | Videos educativos: explicar ideas, fórmulas, ejemplos paso a paso. | `engine/components/whiteboard.js` |
+
+## Ayudas para construir componentes
+
+| Función | Qué es | Cuándo | Archivo |
+|---|---|---|---|
+| `richText` | Texto en máscara palabra por palabra con marcas: *concepto* (acento + subrayado fino), ~advertencia~ (coral), ^dato^ (ámbar). Tipografía Instrument Sans con tracking ajustado. | Cualquier titular o texto en pantalla que deba entrar al ritmo de la voz. | `engine/core.js` |
+| `pill` | Etiqueta técnica: línea fina + texto mono en mayúsculas que se revela (reemplaza a los badges; sin fondo ni puntos). | Antetítulos, rótulos de escena, etiquetas de conexiones. | `engine/core.js` |
+| `springCam` | Cámara con resorte (camarógrafo virtual): sigue un objetivo con inercia natural; determinista (mismo t = mismo cuadro). | Seguir la escritura, la punta del plumón o cualquier cosa que se mueva. | `engine/core.js` |
+| `stage3d` | Escenario 3D WebGL: proyecta una escena sin fondo como objeto en perspectiva (rotación, distancia, sombra, brillo). Lo activa "style":"demo" (o "stage":true por escena) en pantallas. | Videos de demo o publicidad: pantallas que flotan y giran. | `engine/core.js` |
+| `background` | Fondos: 2d (cuadrícula técnica), 3d (piso en perspectiva y alambres), plain; shaders WebGL aurora, mesh y topo SOLO detrás de pantallas (browser, phone, laptop, monitor, terminal, code). | Lo llama cada escena; elige con "bg" en la escena o "codeBg" en el spec. | `engine/core.js` |
+| `techSheet` | Hoja técnica: marco fino, marcas de registro en esquinas y reglas graduadas con firma. | La usan hook y section; úsala en escenas nuevas de estilo plano. | `engine/components/basic.js` |
+| `dimension` | Cota de ingeniería: línea con flechas y valor en mono que se traza. | Para medir o anotar algo (ancho de un título, una distancia, un tiempo). | `engine/components/basic.js` |
+| `wireHero` | Poliedro de alambre girando con ejes punteados y cota de diámetro. | Elemento visual técnico para portadas. | `engine/components/basic.js` |
+| `stamp` | Estado técnico: marco rectangular que se traza + texto mono (sustituye al sello rotado). | Marcar un estado: PARCHEADO, NUEVO, CONFIRMADO. | `engine/components/basic.js` |
+| `DEVICES` | Registro de aparatos: cada uno define layout(sc), chrome() y glass(). Para un aparato nuevo (tablet, reloj, TV) agrega una entrada aquí y una línea DRAW.nombre. | Crear un aparato nuevo reutilizable. | `engine/components/devices.js` |
+| `browserBar` | Barra de navegador (pestaña, candado, URL que se puede escribir) para dentro de cualquier pantalla. | Al crear aparatos que muestran una web. | `engine/components/devices.js` |
+
+## Ejemplos
+
+### richText
+
+```js
+richText(c, "Esto es un *embedding*", x, y, t, { size: 72 * U, t0: .2, maxW: W * .6 })
+```
+
+### pill
+
+```js
+pill(c, "001 / Fundamentos", x, y, t, t0, { rule: 48 })
+```
+
+### springCam
+
+```js
+const cam = springCam(sc, 'clave', t, tt => ({ x, y, z: 1.6, w: 7 }))
+```
+
+### stage3d
+
+```json
+{"style":"demo"}  ó  {"type":"laptop","stage":true,"tilt":[{"at":"palabra","ry":-6,"rx":3}]}
+```
+
+### background
+
+```json
+{"type":"terminal","bg":"topo"}
+```
+
+### hook
+
+```json
+{"p":0,"type":"hook","num":1,"kicker":"Fundamentos","title":"¿Qué es una *expresión regular*?","sub":"Explicado en un minuto","measure":"60 s","punch":["regular"]}
+```
+
+### section
+
+```json
+{"type":"section","num":2,"title":"Cómo *funciona*","sub":"Paso a paso"}
+```
+
+### bullets
+
+```json
+{"type":"bullets","title":"3 trucos","items":[{"text":"*-w* solo palabras completas","at":"palabras"}]}
+```
+
+### stat
+
+```json
+{"type":"stat","value":"0.082","unit":"segundos","label":"Kernel de Linux completo","source":"README de ripgrep"}
+```
+
+### news
+
+```json
+{"type":"news","source":"Google · Blog","date":"7 dic 2026","headline":"…","stamp":"Parcheado","stampColor":"verde"}
+```
+
+### repo
+
+```json
+{"type":"repo","repo":"BurntSushi/ripgrep","desc":"…","stars":50000,"lang":"Rust","langColor":"#DEA584","license":"MIT"}
+```
+
+### compare
+
+```json
+{"type":"compare","title":"grep vs rg","left":{"title":"grep","items":["…"]},"right":{"title":"ripgrep","items":["…"]}}
+```
+
+### flow
+
+```json
+{"type":"flow","title":"Del texto al resultado","nodes":[{"id":"a","label":"Texto","at":"texto"},{"id":"b","label":"Patrón","at":"patrón"}]}
+```
+
+### image
+
+```json
+{"type":"image","img":"assets/foto.jpg","kb":[1,1.12],"caption":"…"}
+```
+
+### techSheet
+
+```js
+techSheet(c, t, { sheet: "SFESS · 001" })
+```
+
+### dimension
+
+```js
+dimension(c, x0, x1, y, "0.082 s", t, t0)
+```
+
+### wireHero
+
+```js
+wireHero(c, cx, cy, r, t, t0, indice)
+```
+
+### stamp
+
+```js
+stamp(c, "Parcheado", x, y, t, t0, "verde")
+```
+
+### browser
+
+```json
+{"type":"browser","img":"caps/x.png","cam":[{"at":"palabra","focus":"objetivo"}],"typing":[{"at":0.3,"target":"buscador","text":"ripgrep"}],"highlight":[{"at":"palabra","target":"objetivo","label":"Qué hace"}],"cursor":[{"at":"clic","target":"boton","click":true}]}
+```
+
+### code
+
+```json
+{"type":"code","codeFile":"repo/src/main.rs","lines":[103,126],"highlight":[{"at":"aquí","lines":[109,114],"note":"*Recorre* las carpetas"}]}
+```
+
+### phone
+
+```json
+{"type":"phone","img":"caps/movil.png","typing":[{"at":0.3,"target":"buscador","text":"ripgrep"}],"cursor":[{"at":"toca","target":"boton","click":true}]}
+```
+
+### laptop
+
+```json
+{"type":"laptop","img":"caps/web.png","cam":[{"at":"palabra","focus":"objetivo"}]}
+```
+
+### monitor
+
+```json
+{"type":"monitor","img":"caps/web.png"}
+```
+
+### DEVICES
+
+```js
+DEVICES.tablet = { layout(sc){…}, chrome(c,L,sc,t){…}, glass(c,L,sc,t){…} }
+```
+
+### browserBar
+
+```js
+browserBar(c, x, y, w, escala, sc, t)
+```
+
+### iso
+
+```json
+{"type":"iso","title":"Las *3 piezas*","blocks":[{"id":"a","x":0,"y":0,"w":2,"d":2,"h":1.2,"label":"Recorrido","sub":"carpetas","at":"recorrido"}],"links":[{"from":"a","to":"b","label":"archivos"}],"focus":[{"at":"recorrido","id":"a"},{"at":"final","id":null}]}
+```
+
+### terminal
+
+```json
+{"type":"terminal","title":"Terminal (ejemplo)","lines":[{"cmd":"cargo install ripgrep","at":"cargo"},{"out":"Installed package ripgrep"}]}
+```
+
+### whiteboard
+
+```json
+{"type":"whiteboard","items":[{"write":"Patrón:","x":0.06,"y":0.08,"at":"escribes"},{"circle":"Ana","color":"rojo","at":"buscando"},{"arrow":[0.45,0.3,0.2,0.5],"color":"verde"}]}
+```

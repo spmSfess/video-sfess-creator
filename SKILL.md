@@ -1,0 +1,109 @@
+---
+name: "sfess-video-studio"
+description: "Úsala siempre que haya que crear un video MP4, de cualquier tipo y tema: explicar un concepto, contar una noticia, mostrar un repo, app o web, enseñar código, tutoriales, demos o publicidad de producto. Es una máquina de videos con un diccionario de componentes reutilizables: navegador, teléfono, laptop y monitor realistas con capturas reales; cámara que sigue cada letra y cada clic; pizarra a mano; isométrico 3D; código real con notas; terminal; escenario 3D en perspectiva para demos; shaders detrás de pantallas; voz realista con ElevenLabs; subtítulos palabra por palabra y cierre con el logo SFESS pintado en ASCII y QR a sfess.com. Si se pide, también escribe el artículo para la web."
+---
+
+# SFESS Video Studio — máquina de videos
+
+**Esta skill sirve para una sola cosa: crear videos MP4, de cualquier tipo**, desde la idea hasta el MP4 entregado.
+Funciona como una máquina: un **motor** (`engine/`) que dibuja cada cuadro como función pura del tiempo, un **diccionario de componentes reutilizables** (`engine/components/`) y **scripts** que llevan del guion al MP4. Lo que ya existe no se vuelve a hacer: se reutiliza.
+
+## Regla de oro: el diccionario de componentes
+1. **Antes de diseñar cualquier escena, lee `engine/components/CATALOGO.md`.** Es el diccionario: qué hace cada componente, cuándo usarlo y un ejemplo listo para copiar. Si algo ya existe, úsalo tal cual o con sus parámetros. No lo reescribas: no gastes trabajo en rehacer lo que ya está.
+2. **Si el video necesita algo nuevo y reutilizable** (otro aparato, un tipo de gráfica, una escena), créalo como componente:
+   - un archivo en `engine/components/` (o una entrada en `DEVICES` de `devices.js`, si es un aparato), que dibuje en función de `t` y se registre con `DRAW.nombre = funcion`;
+   - con su **ficha** `@componente` al inicio del archivo (formato en `scripts/catalog.py`);
+   - y regenera el diccionario con `python3 $SK/scripts/catalog.py` (`build.py` también lo hace solo); `--check` avisa si a algún componente le falta ficha.
+3. **Guarda el avance en el repositorio** de la skill (abajo, "Repositorio") para que el componente nuevo no se pierda y quede disponible para otros videos y otras personas.
+
+Usa las ayudas del núcleo en vez de reinventarlas: `richText`, `pill` (etiqueta técnica), `springCam` (cámara con resorte), `stage3d` (escenario 3D), `background`, `techSheet`, `dimension`, `browserBar`.
+
+## Estilo visual (obligatorio)
+Profesional, con inspiración de **ingeniería**:
+- **Tipografía:** Instrument Sans para titulares y texto (tracking cerrado); Geist Mono en mayúsculas espaciadas para etiquetas técnicas; JetBrains Mono para código. Plumón solo en la pizarra.
+- **Elementos:** líneas finas, cotas, reglas graduadas, índices `001 / …`, anotaciones con línea guía y cuadrícula técnica.
+- **Nada de** badges o pastillas, emojis, puntos o cursores parpadeantes, partículas decorativas, sellos rotados ni marcadores fosforescentes.
+- **Fondos:** el **shader va solo detrás de pantallas** (navegador, teléfono, laptop, monitor, terminal, código). Isométricos, pizarra, diagramas y títulos van sobre fondo limpio (cuadrícula técnica o liso), para que se vea bien lo que se explica.
+
+## Dos estilos de video (`"style"` en el spec)
+- **`educativo`** (por defecto): cámara clara y didáctica. Más ejemplos: pizarra a mano (`whiteboard`), isométrico (`iso`), código con notas, terminal. Las pantallas van planas.
+- **`demo`** (publicidad, lanzamiento o demo de producto): las pantallas se vuelven **objetos 3D en perspectiva** (`stage3d`). Entran girando, flotan, tienen sombra y brillo, y **se enderezan solas mientras se escribe o se resalta algo**. Cámara con más movimiento. Puedes mezclar los dos estilos por escena con `"stage": true|false` e indicar el giro con `"tilt"`.
+
+## Qué puede hacer
+| Necesidad | Componente |
+|---|---|
+| Pantalla de título profesional (índice, cota, objeto acotado, hoja técnica) | `hook` |
+| Mostrar una web o un repo real: zoom, scroll, resaltado, clic, escribir con la cámara siguiendo cada letra | `browser` + `scripts/capture.js` |
+| Lo mismo en un **teléfono**, **laptop** o **monitor** realistas | `phone` (captura con `--mobile`), `laptop`, `monitor` |
+| Explicar a mano: escribir, encerrar, subrayar, flechas (la cámara sigue el plumón) | `whiteboard` |
+| Cómo funciona por dentro, en 3D | `iso` |
+| Código real del repo con notas, o código que se escribe | `code` (`codeFile` + `lines`, `highlight.note`) |
+| Instalar o usar algo | `terminal` |
+| Listas, cifras, comparativas, diagramas, noticias, tarjeta de repo, imágenes, capítulos | `bullets`, `stat`, `compare`, `flow`, `news`, `repo`, `image`, `section` |
+| Voz realista con subtítulos exactos | `scripts/tts_elevenlabs.py` + `references/voz.md` |
+| Subtítulos y cierre de marca | automáticos |
+| Artículo para la web (solo si lo piden) | `references/articulo.md` |
+
+## Guías
+- `engine/components/CATALOGO.md`: **diccionario de componentes** (siempre primero).
+- `references/recorridos.md`: cómo contar cada cosa (navegador → isométrico → código → terminal) y las reglas de cámara.
+- `references/escenas.md`: opciones finas del `spec.json` (anclas, cámara, fondos).
+- `references/voz.md`: voz que suene humana. `references/articulo.md`: artículo web.
+- Formatos con ganchos y estructura: `01-conocimiento.md`, `02-noticias.md`, `03-repos-apps.md`. Son puntos de partida; un video puede ser de cualquier tipo.
+- `templates/`: guiones y specs de partida, y demos probados.
+
+`$SK` = carpeta de esta skill · `$P` = carpeta del video (una por video, p. ej. `videos/2026-12-07-tema/`).
+
+## Flujo
+1. **Preparar:** `bash $SK/scripts/setup.sh`.
+2. **Preguntar** (una tanda con AskUserQuestion, solo lo que falte): tema (o "propónme tú"), tipo y **estilo** (educativo o demo/publicidad), formato vertical u horizontal, duración, voz.
+3. **Investigar y proponer antes de construir:** fuentes primarias y, si es un repo, los archivos de código que vas a enseñar. Entrega en un mensaje:
+   - 3 ganchos y cuál recomiendas;
+   - las escenas, nombrando el componente de cada una;
+   - el guion (`references/voz.md`) y las fuentes;
+   - título y miniatura.
+
+   Espera el visto bueno o los cambios.
+4. **Proyecto y material real:** `bash $SK/scripts/new_project.sh <tipo> $P`, y luego `node $SK/scripts/capture.js --url URL --out $P/caps/x.png --dump [--mobile]`. **Mira cada captura**: si dice SIN ESTILOS, o trae cookies, login o un error, no la uses. Si vas a mostrar código real, ponlo en `$P/repo/`.
+5. **`spec.json`:** componentes del diccionario. Ancla cada movimiento a la palabra de la voz (`"at": "palabra"`).
+6. **Revisar:** `bash $SK/scripts/make_video.sh $P preview` genera la línea de tiempo y `$P/hoja.jpg`. **Mírala** y corrige. Para revisar instantes sueltos: `render.js $P --snaps 12.5,14 --snapdir revN`.
+7. **Final:**
+   - Con voz por API: `tts_elevenlabs.py $P/guion.txt $P --voice ID` (antes, `--models`).
+   - Si no, pon el `voz.mp3` de la persona en `$P`.
+   - Después corre `make_video.sh $P final`: tiempos, render, mezcla, MP4 y verificación de sonoridad y QR.
+8. **Entregar:** envía el MP4 con una línea de contexto. Di:
+   - si los tiempos son estimados;
+   - qué salidas son ilustrativas;
+   - de dónde salió cada cifra;
+   - que no escuchaste el audio.
+
+   Agrega título y texto de miniatura. Si lo piden, entrega también el artículo (`references/articulo.md`).
+
+## Dónde quedan los archivos y el repositorio
+- **Videos:** cada uno en `$P`. En una sesión en la nube, el contenedor **se borra al cerrar la sesión**: envía siempre el MP4 por el chat para que la persona lo descargue y, si quiere conservar el proyecto, súbelo a su repositorio.
+- **Repositorio de la skill:** `https://github.com/spmSfess/video-sfess-creator`. Es la fuente de verdad del motor, los componentes y el diccionario. Al terminar un componente nuevo o una mejora:
+  - corre `catalog.py`;
+  - haz commit (en una rama si así lo piden) y súbelo con `git push`;
+  - vuelve a empaquetar la skill para instalarla.
+
+  Sin acceso a GitHub en la sesión, avisa a la persona y deja el commit local listo.
+
+## Subtítulos
+Grupos cortos que se cortan en pausas y en la puntuación. Velo degradado abajo, sin cajas. Lo ya dicho va en blanco, lo que falta atenuado y **la palabra que se dice en ámbar con un subrayado fino**. En pantalla se ve lo de la derecha de `{voz|pantalla}`.
+
+## Cierre de marca (automático, 8 s)
+1. El fondo se pinta de caqui con brochazos ASCII.
+2. **SFESS se pinta letra por letra** con brocha, salpicaduras y chorreados; luego se seca la sombra 3D, pasa un brillo y el color sigue cambiando en una ola.
+3. Entra `EDUCATION` con un brochazo y después el QR a `https://sfess.com`.
+
+Se configura en `assets/marca.json` o en `brand`. El logo no se rediseña sin que lo pidan.
+
+## Errores a evitar
+- Rehacer algo que ya está en el diccionario, o crear un componente sin ficha.
+- Shader detrás de isométricos, pizarra o diagramas.
+- Badges, emojis o elementos parpadeantes.
+- Gancho lento, cámara quieta más de 2 s, o texto que entra antes de que la voz lo diga.
+- Explicar código que no leíste. Cifras sin fuente. Capturas sin estilos o con datos personales.
+- Más de ~25 líneas de código por escena.
+- Borrar carpetas con comodines.
+- Recrear marcas ajenas como propias.

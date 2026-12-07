@@ -1,0 +1,265 @@
+{
+ "format": "horizontal",
+ "theme": "claro",
+ "bg": "2d",
+ "scenes": [
+  {
+   "p": 0,
+   "type": "hook",
+   "bg": "3d",
+   "kicker": "CÓMO FUNCIONA POR DENTRO",
+   "title": "¿Cómo busca *ripgrep* tan rápido?",
+   "sub": "Abrimos el código real",
+   "subAt": "abrir",
+   "punch": [
+    "rápido"
+   ]
+  },
+  {
+   "p": 1,
+   "type": "browser",
+   "tr": "zoom",
+   "img": "caps/crate.png",
+   "title": "crates.io · ripgrep",
+   "targets": {
+    "buscador": {
+     "x": 420,
+     "y": 19,
+     "w": 600,
+     "h": 29
+    },
+    "desc": {
+     "x": 285,
+     "y": 155,
+     "w": 846,
+     "h": 46
+    }
+   },
+   "typing": [
+    {
+     "at": 0.2,
+     "target": "buscador",
+     "text": "ripgrep",
+     "cps": 11,
+     "size": 16,
+     "pad": 14
+    }
+   ],
+   "cam": [
+    {
+     "at": "Busca",
+     "focus": "desc",
+     "d": 1.0
+    }
+   ],
+   "highlight": [
+    {
+     "at": "Busca",
+     "target": "desc",
+     "label": "Qué hace",
+     "d": 3.5
+    }
+   ],
+   "cursor": [
+    {
+     "at": 0.1,
+     "target": "buscador",
+     "fx": 0.95
+    },
+    {
+     "at": "Busca",
+     "target": "desc",
+     "fx": 0.3,
+     "click": true
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "type": "iso",
+   "tr": "whip",
+   "title": "Las *3 piezas*",
+   "blocks": [
+    {
+     "id": "walk",
+     "x": 0,
+     "y": 0,
+     "w": 2,
+     "d": 2,
+     "h": 1.2,
+     "color": "azul",
+     "label": "Recorrido de carpetas",
+     "at": "Primero"
+    },
+    {
+     "id": "f1",
+     "x": 0.3,
+     "y": 2.8,
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.5,
+     "color": "#94A3B8",
+     "at": "recorrido"
+    },
+    {
+     "id": "f2",
+     "x": 1.2,
+     "y": 2.8,
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.8,
+     "color": "#94A3B8",
+     "at": "recorrido+0.2"
+    },
+    {
+     "id": "match",
+     "x": 4.5,
+     "y": 0,
+     "w": 2,
+     "d": 2,
+     "h": 1.8,
+     "color": "violeta",
+     "label": "Buscador (regex)",
+     "at": "Luego"
+    },
+    {
+     "id": "print",
+     "x": 9,
+     "y": 0,
+     "w": 2,
+     "d": 2,
+     "h": 1,
+     "color": "verde",
+     "label": "Impresora",
+     "at": "impresora"
+    }
+   ],
+   "links": [
+    {
+     "from": "walk",
+     "to": "match",
+     "at": "buscador",
+     "label": "archivos"
+    },
+    {
+     "from": "match",
+     "to": "print",
+     "at": "impresora+0.5",
+     "label": "coincidencias",
+     "color": "verde"
+    }
+   ],
+   "focus": [
+    {
+     "at": "Primero",
+     "id": "walk",
+     "z": 1.6,
+     "hold": 2.2
+    },
+    {
+     "at": "Luego",
+     "id": "match",
+     "z": 1.6,
+     "hold": 2.2
+    },
+    {
+     "at": "impresora",
+     "id": "print",
+     "z": 1.6,
+     "hold": 2.2
+    },
+    {
+     "at": "resultados+0.4",
+     "id": null
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "type": "code",
+   "tr": "wipe",
+   "title": "Código real · crates/core/main.rs",
+   "codeFile": "repo/main.rs",
+   "lines": [
+    103,
+    126
+   ],
+   "size": 24,
+   "highlight": [
+    {
+     "at": "recorre",
+     "lines": [
+      109,
+      114
+     ],
+     "note": "*Recorre* las carpetas y arma la lista de archivos",
+     "d": 2.6
+    },
+    {
+     "at": "arma",
+     "lines": [
+      119,
+      123
+     ],
+     "note": "Arma el *buscador*: expresión + impresora",
+     "d": 2.8
+    },
+    {
+     "at": "archivo por",
+     "lines": [
+      124,
+      126
+     ],
+     "note": "Revisa *archivo por archivo*",
+     "d": 2.6
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "type": "code",
+   "tr": "iris",
+   "title": "Código real · versión en paralelo",
+   "codeFile": "repo/main.rs",
+   "lines": [
+    157,
+    164
+   ],
+   "size": 28,
+   "highlight": [
+    {
+     "at": "reparte",
+     "lines": [
+      159,
+      160
+     ],
+     "note": "El paralelismo sale del *recorrido de carpetas*",
+     "d": 3.2
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "type": "terminal",
+   "tr": "zoom",
+   "title": "Terminal (ejemplo)",
+   "lines": [
+    {
+     "cmd": "rg \"TODO\" src/",
+     "at": "escribes"
+    },
+    {
+     "out": "src/main.rs\n12:    // TODO: manejar errores"
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "type": "section",
+   "tr": "whip",
+   "bg": "3d",
+   "title": "¿Qué herramienta *abro después*?",
+   "sub": "Más en sfess.com"
+  }
+ ]
+}
