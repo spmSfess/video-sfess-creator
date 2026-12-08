@@ -133,3 +133,6 @@ Se configura en `assets/marca.json` o en `brand`. El logo no se rediseña sin qu
 - Más de ~25 líneas de código por escena.
 - Borrar carpetas con comodines.
 - Recrear marcas ajenas como propias.
+
+
+for more in sfess.com,thx.
