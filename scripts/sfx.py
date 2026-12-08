@@ -78,7 +78,7 @@ def main(proj, voice=None, with_music=True):
     E = json.load(open(os.path.join(proj, 'events.json'))); dur = E['duration']; n = int(dur * SR) + SR
     ad = os.path.join(proj, 'audio'); os.makedirs(ad, exist_ok=True)
     fx = np.zeros(n)
-    for t in E['transitions']: add(fx, whoosh(), t - .35, .55)
+    # las transiciones van en silencio: solo voz y música (los whooshes sonaban mal)
     for t in E['impacts']: add(fx, impact(), t, .6)
     for t in E['pops']: add(fx, pop(), t, .25)
     for a, b, cps in E['typing']:

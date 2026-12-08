@@ -93,6 +93,8 @@ def main(proj):
                     M = json.load(open(meta)); sc.setdefault('targets', {}); sc['targets'] = {**M.get('targets', {}), **sc['targets']}
                     sc.setdefault('dsf', M.get('dsf', 2)); sc.setdefault('vw', M.get('vw')); sc.setdefault('url', M.get('url_display'))
                 sc[key] = '../' + sc[key]
+        for o in sc.get('insets', []):
+            if o.get('img') and not o['img'].startswith(('http', '../', 'data:')): o['img'] = '../' + o['img']
     # --- QR ---
     import qrcode
     q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0); q.add_data(brand.get('qr_url') or 'https://' + brand['url']); q.make(fit=True)
@@ -134,7 +136,7 @@ def main(proj):
     json.dump(ev, open(os.path.join(proj, 'events.json'), 'w'), indent=1)
     # --- salida ---
     out = {'w': w, 'h': h, 'fps': spec.get('fps', 30), 'theme': spec.get('theme', 'claro'), 'bg': spec.get('bg', '2d'),
-           'style': spec.get('style', 'educativo'), 'subStyle': spec.get('subStyle'), 'codeBg': spec.get('codeBg', 'aurora'), 'progress': spec.get('progress', fmt == 'vertical'), 'watermark': spec.get('watermark', True),
+           'style': spec.get('style', 'educativo'), 'subStyle': spec.get('subStyle'), 'codeBg': spec.get('codeBg', 'aurora'), 'look': spec.get('look', 'ingenieria'), 'progress': spec.get('progress', fmt == 'vertical'), 'watermark': spec.get('watermark', True),
            'brand': brand, 'qr': qr, 'scenes': scenes, 'subs': subs if spec.get('subs', True) else [], 'outro': outro,
            'duration': ev['duration'], 'poster': spec.get('poster', 1.2)}
     open(os.path.join(rd, 'spec.js'), 'w', encoding='utf-8').write('window.SPEC=' + json.dumps(out, ensure_ascii=False) + ';')

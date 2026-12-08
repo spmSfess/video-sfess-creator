@@ -3,7 +3,7 @@ function drawScene(c, i, t) {
   const sc = S.scenes[i]; sc.idx = i; sc._lt = t - sc.start; sc._dur = sc.end - sc.start;
   DARKBG = SCREENS.has(sc.type) && ['aurora', 'topo'].includes(SHADERS[sc.bg] != null ? sc.bg : (S.codeBg || 'aurora'));
   const demo3d = (sc.stage ?? (S.style === 'demo')) && SCREENS.has(sc.type);
-  if (!demo3d) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; (DRAW[sc.type] || drawHook)(c, sc, sc._lt); c.restore(); DARKBG = false; return; }
+  if (!demo3d) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; (DRAW[sc.type] || drawHook)(c, sc, sc._lt); c.restore(); DARKBG = false; if (sc.insets) drawInsets(c, sc, sc._lt); return; }
   // estilo demo/publicidad: la escena se dibuja sin fondo y se proyecta como objeto 3D sobre el shader
   const lt = sc._lt; cs.setTransform(1, 0, 0, 1, 0, 0); cs.clearRect(0, 0, W, H); NOBG = true; cs.save(); (DRAW[sc.type])(cs, sc, lt); cs.restore(); NOBG = false;
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); background(c, sc, lt, null);
@@ -11,15 +11,35 @@ function drawScene(c, i, t) {
     const ry = lerp(-26, kf.x, e), rx = lerp(11, kf.y, e), dd = lerp(5.4, kf.z, e); return k ? { x: ry * .15, y: rx * .2, z: 4.05, w: 3.2 } : { x: ry, y: rx, z: dd, w: 3.2 }; });
   const ry = read.x + Math.sin(lt * .35) * 1.6, rx = read.y + Math.cos(lt * .29) * 1.0;
   stage3d(c, offS, { rx, ry, rz: Math.sin(lt * .2) * .4 }, read.z, Math.sin(lt * .25) * .25);
-  c.restore(); DARKBG = false;
+  c.restore(); DARKBG = false; if (sc.insets) drawInsets(c, sc, lt);
 }
 const offS = mk(), cs = offS.getContext('2d');
 
 /* ---------- transiciones: nunca un corte ---------- */
-const TR = ['zoom', 'whip', 'wipe', 'iris'];
-function transition(kind, p, from, to) {
+const TR = ['rise', 'portal', 'slide', 'portal', 'rise'];
+/* tarjeta redondeada con sombra: base de las transiciones motion graphics */
+function trCard(img, x, y, w, h, r, sh) {
+  ctx.save(); if (sh) { ctx.shadowColor = 'rgba(8,12,24,.35)'; ctx.shadowBlur = 60 * U; ctx.shadowOffsetY = 20 * U; rrect(ctx, x, y, w, h, r); ctx.fillStyle = '#000'; ctx.fill(); ctx.shadowColor = 'transparent'; }
+  rrect(ctx, x, y, w, h, r); ctx.clip(); const s = Math.max(w / W, h / H); ctx.drawImage(img, x + w / 2 - W * s / 2, y + h / 2 - H * s / 2, W * s, H * s); ctx.restore();
+}
+function trDim(img, s, cx, cy, dim, dx = 0, dy = 0) { ctx.drawImage(img, cx - cx * s + dx, cy - cy * s + dy, W * s, H * s); if (dim > 0) { ctx.fillStyle = `rgba(6,9,18,${dim})`; ctx.fillRect(0, 0, W, H); } }
+function transition(kind, p, from, to, scB) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (kind === 'whip') {
+  if (kind === 'rise') { // la escena nueva sube como una hoja; la anterior se hunde y se oscurece
+    const e = eo(clamp(p * 1.1)), k = 1 - e; trDim(from, 1 - .06 * e, W / 2, H * .3, .35 * e, 0, -40 * U * e);
+    const r = 34 * U * k, m = 0; trCard(to, m, H * k * 1.02, W, H, r, true);
+  } else if (kind === 'portal') { // un marco de la escena actual crece y se convierte en la siguiente
+    const R0 = (scB && scB.portal) || [.32, .26, .36, .48], e = eio(p), x0 = R0[0] * W, y0 = R0[1] * H, w0 = R0[2] * W, h0 = R0[3] * H;
+    const q = eo(clamp(p / .35)), x = lerp(x0, 0, e), y = lerp(y0, 0, e), w = lerp(w0, W, e), h = lerp(h0, H, e), s = w / w0;
+    // la cámara de la escena anterior empuja hacia el marco
+    ctx.save(); ctx.translate(x - x0 * s, y - y0 * s); ctx.scale(s, s); ctx.drawImage(from, 0, 0); ctx.restore();
+    ctx.fillStyle = `rgba(6,9,18,${.25 * q * (1 - e)})`; ctx.fillRect(0, 0, W, H);
+    const r = 28 * U * (1 - e); ctx.save(); ctx.globalAlpha = q; trCard(to, x, y, w, h, r, e < .95); ctx.restore();
+    if (e < .9) { ctx.strokeStyle = alpha(P.ambar, q * (1 - e / .9)); ctx.lineWidth = 3 * U; rrect(ctx, x - 8 * U, y - 8 * U, w + 16 * U, h + 16 * U, r + 8 * U); ctx.stroke(); }
+  } else if (kind === 'slide') { // empuje lateral con paralaje: la nueva escena llega como tarjeta
+    const e = eio(p); trDim(from, 1 - .05 * e, W / 2, H / 2, .3 * e, -W * .28 * e, 0);
+    trCard(to, W * (1 - e), 0, W, H, 30 * U * (1 - e), true);
+  } else if (kind === 'whip') {
     const e = eio(p), dx = -e * W; for (let k = 0; k < 5; k++) { const o = (k - 2) * 26 * Math.sin(p * Math.PI); ctx.globalAlpha = k === 2 ? 1 : .25; ctx.drawImage(from, dx + o, 0); ctx.drawImage(to, dx + W + o, 0); }
   } else if (kind === 'wipe') {
     ctx.drawImage(from, 0, 0); const e = eio(p), X = lerp(-W * .3, W * 1.3, e);
@@ -158,7 +178,7 @@ function overlays(t) {
 }
 
 /* ---------- RENDER(t) ---------- */
-const TW0 = .35, TW1 = .45;
+const TW0 = .4, TW1 = .55;
 window.RENDER = t => {
   const sc = S.scenes, o0 = S.outro.start;
   if (t >= o0 + 1.9) { drawOutro(t - o0); return; }
@@ -167,7 +187,7 @@ window.RENDER = t => {
   let a = -1, b = -1, p = 0;
   if (nx && t > nx.start - TW0) { a = i; b = i + 1; p = (t - (nx.start - TW0)) / (TW0 + TW1); }
   else if (i > 0 && t < sc[i].start + TW1) { a = i - 1; b = i; p = (t - (sc[i].start - TW0)) / (TW0 + TW1); }
-  if (a >= 0) { drawScene(ca, a, t); drawScene(cb, b, t); transition(sc[b].tr || TR[b % TR.length], clamp(p), offA, offB); }
+  if (a >= 0) { drawScene(ca, a, t); drawScene(cb, b, t); transition(sc[b].tr || TR[b % TR.length], clamp(p), offA, offB, sc[b]); }
   else drawScene(ctx, i, t);
   overlays(t);
   if (t < o0 + .2) drawSubs(t);
@@ -176,8 +196,8 @@ window.RENDER = t => {
 
 /* ---------- precarga ---------- */
 window.READY = (async () => {
-  const srcs = new Set(); S.scenes.forEach(s => { if (s.img) srcs.add(s.img); if (s.avatar) srcs.add(s.avatar); });
+  const srcs = new Set(); S.scenes.forEach(s => { if (s.img) srcs.add(s.img); if (s.avatar) srcs.add(s.avatar); (s.insets || []).forEach(o => o.img && srcs.add(o.img)); });
   await Promise.all([...srcs].map(src => new Promise(res => { const im = new Image(); im.onload = () => { IMG[src] = im; res(); }; im.onerror = () => { console.warn('no carga', src); res(); }; im.src = src; })));
-  await Promise.all(['400 20px ISans', '700 20px ISans', '400 20px GMono', '700 20px GMono', '400 20px JBM', '700 20px JBM', '400 20px Marker'].map(f => document.fonts.load(f)));
+  await Promise.all(['400 20px ISans', '700 20px ISans', '400 20px GMono', '700 20px GMono', '400 20px JBM', '700 20px JBM', '400 20px Marker', '400 20px ISerif', 'italic 400 20px ISerif', '700 20px Bricolage', '700 20px BigSh'].map(f => document.fonts.load(f)));
   window.RENDER(S.poster ?? 1.2); return true;
 })();

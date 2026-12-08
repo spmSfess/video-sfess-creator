@@ -1,3 +1,15 @@
+/** @componente looks
+ *  @tipo ayudante
+ *  @que Paleta y tipografía de titulares por video ("look" en el spec): ingenieria (sans, hoja técnica), editorial (papel cálido + serif), noche (índigo oscuro + Bricolage), natural (verdes/ocres + Bricolage), tecno (negro y lima + Big Shoulders en mayúsculas). Los títulos grandes de richText usan DISPLAY.
+ *  @cuando Siempre: elígelo en el plan y no repitas el del video anterior.
+ *  @ejemplo {"format":"horizontal","look":"editorial","scenes":[…]}
+ */
+/** @componente transiciones
+ *  @tipo ayudante
+ *  @que Transiciones motion graphics sin sonido ("tr" en la escena): rise (la nueva escena sube como hoja y la anterior se hunde), portal (un marco "portal":[x,y,w,h] de la escena actual crece y se convierte en la siguiente), slide (empuje lateral con paralaje), fade. Antiguas: zoom, whip, wipe, iris.
+ *  @cuando En cada cambio de escena; alterna y usa portal cuando un elemento de la escena lleva a la siguiente (p. ej. la ventana de la terminal se vuelve la página).
+ *  @ejemplo {"type":"laptop","tr":"portal","portal":[0.3,0.3,0.4,0.4]}
+ */
 /* SFESS Video Studio — núcleo: utilidades, tema, texto, fondos, shaders, cámara. Todo es función pura de t. */
 /** @componente richText
  *  @tipo ayuda
@@ -64,7 +76,22 @@ const TH = {
     grid: 'rgba(255,255,255,0.05)', card: '#121A30', line: '#26304D', azul: '#7C98FF', ambar: '#FBBF24', ambarT: '#FBBF24',
     coral: '#FF6B6F', verde: '#34D399', verdeT: '#34D399', violeta: '#A78BFA', shadow: 'rgba(0,0,0,0.45)' }
 };
-const P = TH[S.theme || 'claro'];
+/* LOOKS: cada video elige paleta y tipografía de titulares ("look" en el spec) */
+const LOOKS = {
+  ingenieria: { theme: 'claro', display: SANS, dw: 700 },
+  editorial: { theme: 'claro', display: '"ISerif", "Instrument Serif", serif', dw: 400, track: -.01,
+    c: { bg0: '#F6F1E7', tints: ['#EFE6D6', '#F3E9DA', '#EDE7DA', '#F1EADF', '#EFE4D5'], ink: '#1F1B16', sub: '#6B6258', azul: '#B4442A', violeta: '#7A5C3E', verde: '#3D6B4F', verdeT: '#3D6B4F', ambar: '#C98A2B', ambarT: '#9A5B12', coral: '#B4442A', grid: 'rgba(31,27,22,0.06)' } },
+  noche: { theme: 'oscuro', display: '"Bricolage", "Bricolage Grotesque", sans-serif', dw: 700, track: -.03,
+    c: { bg0: '#0D1020', tints: ['#171A35', '#1B1433', '#0F2233', '#181A2E', '#1E1530'], azul: '#8EA2FF', violeta: '#B79CFF', verde: '#3DD9B3', verdeT: '#3DD9B3' } },
+  natural: { theme: 'claro', display: '"Bricolage", "Bricolage Grotesque", sans-serif', dw: 700, track: -.03,
+    c: { bg0: '#F3F4EE', tints: ['#E7EEDF', '#EEF0E2', '#E3ECE4', '#F2EEDD', '#E8EDE6'], ink: '#18261E', sub: '#5E6B62', azul: '#2F6B4F', violeta: '#5E7D3A', verde: '#2F6B4F', verdeT: '#2F6B4F', ambar: '#D49A2E', ambarT: '#8E5E0E', coral: '#C2533B', grid: 'rgba(24,38,30,0.06)' } },
+  tecno: { theme: 'oscuro', display: '"BigSh", "Big Shoulders Display", sans-serif', dw: 700, track: .0, upper: true,
+    c: { bg0: '#07090C', tints: ['#0E1216', '#10140F', '#0C1117', '#12110C', '#0E0F14'], azul: '#C6F432', violeta: '#7CE7FF', verde: '#C6F432', verdeT: '#C6F432', ambar: '#FFB547', ambarT: '#FFB547' } }
+};
+const LOOK = LOOKS[S.look] || LOOKS.ingenieria;
+if (!S.theme) S.theme = LOOK.theme || 'claro';
+const P = { ...TH[S.theme], ...(LOOK.c || {}) };
+const DISPLAY = LOOK.display || SANS;
 const COL = n => ({ azul: P.azul, ambar: P.ambarT, coral: P.coral, verde: P.verdeT, violeta: P.violeta, ink: P.ink, sub: P.sub }[n] || n || P.ink);
 const U = VERT ? W / 1080 : H / 1080; // unidad de escala tipográfica
 
@@ -96,7 +123,7 @@ function layoutRich(c, s, size, weight, maxW, fam = SANS) {
 }
 /* o: {size, weight, color, align:'left'|'center', maxW, t0, step, out, lh, fam, dur} → devuelve alto */
 function richText(c, s, x, y, t, o = {}) {
-  const size = o.size || 60 * U, weight = o.weight || 700, defCol = DARKBG ? '#F1F5F9' : P.ink, fam = o.fam || SANS, lh = (o.lh || 1.16) * size;
+  const size = o.size || 60 * U, big = size >= 46 * U && !o.fam, weight = big ? (LOOK.dw || 700) : (o.weight || 700), defCol = DARKBG ? '#F1F5F9' : P.ink, fam = o.fam || (big ? DISPLAY : SANS), lh = (o.lh || 1.16) * size;
   const L = layoutRich(c, s, size, weight, o.maxW || W * .8, fam);
   let idx = 0;
   L.lines.forEach((ln, li) => {

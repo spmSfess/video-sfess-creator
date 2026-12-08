@@ -8,7 +8,7 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 
 | Componente | Qué es | Cuándo | Archivo |
 |---|---|---|---|
-| `hook` | Pantalla de título estilo plano de ingeniería: índice y etiqueta mono, titular grande alineado a la izquierda, cota bajo el título, objeto de alambre acotado y hoja técnica con reglas. | Siempre al inicio (gancho). También para un remate fuerte. | `engine/components/basic.js` |
+| `hook` | Portada. Con "visual" dibuja un objeto del tema (cualquier escena: iso con formas temáticas, story de recortes, globe, whiteboard) que entra subiendo; layout split (visual a la derecha), full (visual a pantalla completa y título abajo), center o top (visual arriba, título centrado). Sin visual: hoja de ingeniería con objeto de alambre (layout sheet). El titular usa la tipografía del look. | Siempre al inicio (gancho). Cada video debe tener un visual distinto y relacionado con el tema; evita repetir la hoja de alambre. | `engine/components/basic.js` |
 | `section` | Capítulo o remate: número de sección en contorno, regla graduada que se traza y título. | Para separar partes de un video largo o para la frase final antes del cierre. | `engine/components/basic.js` |
 | `bullets` | Lista numerada estilo técnico (01, 02…) con líneas divisorias que se trazan; cada punto entra cuando la voz lo dice. | Trucos, pasos, ventajas. Máx. 4 en horizontal, 3 en vertical. | `engine/components/basic.js` |
 | `stat` | Cifra grande que cuenta hacia arriba, con unidad, etiqueta y fuente. | Un dato duro con fuente (benchmark, severidad, usuarios). | `engine/components/basic.js` |
@@ -24,7 +24,7 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `laptop` | Laptop realista (tapa con bisel y lente, cubierta de aluminio con muesca) con navegador adentro. Mismo visor que browser. | Demos de producto y webs de escritorio con un toque más real que la ventana sola. | `engine/components/devices.js` |
 | `monitor` | Monitor de escritorio con pie, navegador adentro. Mismo visor que browser. | Dashboards, herramientas de escritorio. | `engine/components/devices.js` |
 | `globe` | Planeta de alambre (meridianos y paralelos) que gira, con planos orbitales y satélites en movimiento (se ocultan detrás del planeta), un receptor en la superficie, señales con pulsos que viajan del satélite al receptor, cota de altura, órbita elíptica opcional con perigeo/apogeo y cámara con keyframes. Estilo plano técnico. | Todo lo de espacio y satélites: GPS, órbitas, comunicaciones, estaciones, señales que viajan. | `engine/components/globe.js` |
-| `iso` | Isométrico 3D: bloques (servicios, capas, módulos) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader). | Explicar cómo funciona algo por dentro: arquitectura, flujo de datos, pipelines. | `engine/components/iso.js` |
+| `iso` | Isométrico 3D: piezas con forma del tema ("shape": doc, docs, folder, server, database, phone, laptop, monitor, chat, person, window, gear, box; sin shape = bloque) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader). | Explicar cómo funciona algo por dentro: arquitectura, flujo de datos, pipelines. Elige en el plan una forma que se parezca a lo que se explica (un documento es "doc", no un cubo). Si falta una forma, agrégala a ISO_SHAPES con su tarjeta. | `engine/components/iso.js` |
 | `story` | Escena ilustrada estilo recortes de papel y acuarela para contar historias: fondo de acuarela con textura de papel, personajes y objetos recortados (borde blanco, sombra, sombreado a lápiz) que entran como títeres de papel, se mueven por keyframes, con poses (stand, sit, write, think, point, walk, fall), escenarios (desk, chair, window, clocktower con reloj que avanza, clock, city, train, sun, moon, stars, planet, bulb, note, bubble, caption, arrow, door, roof) y cámara con paralaje por profundidad. | Historias y aprendizaje: recrear el momento real en que pasó algo (quién, dónde, qué estaba haciendo), metáforas narradas y experimentos mentales. Siempre con hechos verificados. | `engine/components/paper.js` |
 | `terminal` | Terminal simulada: comandos que se escriben con la cámara (resorte) siguiendo el cursor y salida coloreada; se aleja al salir el resultado. Fondo shader detrás. | Instalar y usar herramientas. Rotula "(ejemplo)" si la salida es ilustrativa. | `engine/components/terminal.js` |
 | `thumbnail` | Miniatura para YouTube (1920×1080, se exporta a 1280×720): fondo oscuro con cuadrícula y luz, cifra gigante con contorno, segunda línea, bloque de remate en color, antetítulo técnico y un visual de otro componente (globe, iso…) a un lado, más anillo de error opcional. Texto corto y legible en pantalla de teléfono. | Al terminar cada video: la miniatura sale del mismo motor y con la misma estética. | `engine/components/thumbnail.js` |
@@ -34,6 +34,8 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 
 | Función | Qué es | Cuándo | Archivo |
 |---|---|---|---|
+| `looks` | Paleta y tipografía de titulares por video ("look" en el spec): ingenieria (sans, hoja técnica), editorial (papel cálido + serif), noche (índigo oscuro + Bricolage), natural (verdes/ocres + Bricolage), tecno (negro y lima + Big Shoulders en mayúsculas). Los títulos grandes de richText usan DISPLAY. | Siempre: elígelo en el plan y no repitas el del video anterior. | `engine/core.js` |
+| `transiciones` | Transiciones motion graphics sin sonido ("tr" en la escena): rise (la nueva escena sube como hoja y la anterior se hunde), portal (un marco "portal":[x,y,w,h] de la escena actual crece y se convierte en la siguiente), slide (empuje lateral con paralaje), fade. Antiguas: zoom, whip, wipe, iris. | En cada cambio de escena; alterna y usa portal cuando un elemento de la escena lleva a la siguiente (p. ej. la ventana de la terminal se vuelve la página). | `engine/core.js` |
 | `richText` | Texto en máscara palabra por palabra con marcas: *concepto* (acento + subrayado fino), ~advertencia~ (coral), ^dato^ (ámbar). Tipografía Instrument Sans con tracking ajustado. | Cualquier titular o texto en pantalla que deba entrar al ritmo de la voz. | `engine/core.js` |
 | `pill` | Etiqueta técnica: línea fina + texto mono en mayúsculas que se revela (reemplaza a los badges; sin fondo ni puntos). | Antetítulos, rótulos de escena, etiquetas de conexiones. | `engine/core.js` |
 | `springCam` | Cámara con resorte (camarógrafo virtual): sigue un objetivo con inercia natural; determinista (mismo t = mismo cuadro). | Seguir la escritura, la punta del plumón o cualquier cosa que se mueva. | `engine/core.js` |
@@ -45,8 +47,21 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `stamp` | Estado técnico: marco rectangular que se traza + texto mono (sustituye al sello rotado). | Marcar un estado: PARCHEADO, NUEVO, CONFIRMADO. | `engine/components/basic.js` |
 | `DEVICES` | Registro de aparatos: cada uno define layout(sc), chrome() y glass(). Para un aparato nuevo (tablet, reloj, TV) agrega una entrada aquí y una línea DRAW.nombre. | Crear un aparato nuevo reutilizable. | `engine/components/devices.js` |
 | `browserBar` | Barra de navegador (pestaña, candado, URL que se puede escribir) para dentro de cualquier pantalla. | Al crear aparatos que muestran una web. | `engine/components/devices.js` |
+| `insets` | Panel que sube desde abajo hasta la mitad de la pantalla sobre la escena (que se oscurece y se hunde un poco). Dentro entran documentos en abanico o un dato. Tipos: doc (hojas con título, renglones y una línea marcada), stat (cifra grande con fuente), list (filas numeradas), quote (cita con autor), image (una captura). Sale bajando. | Cada vez que la voz da un ejemplo, un dato, una fecha o una cita. Funciona en cualquier escena: agrega "insets" a la escena. Úsalo en vez de cortar a otra escena para un dato suelto. | `engine/components/insets.js` |
 
 ## Ejemplos
+
+### looks
+
+```json
+{"format":"horizontal","look":"editorial","scenes":[…]}
+```
+
+### transiciones
+
+```json
+{"type":"laptop","tr":"portal","portal":[0.3,0.3,0.4,0.4]}
+```
 
 ### richText
 
@@ -81,7 +96,7 @@ const cam = springCam(sc, 'clave', t, tt => ({ x, y, z: 1.6, w: 7 }))
 ### hook
 
 ```json
-{"p":0,"type":"hook","num":1,"kicker":"Fundamentos","title":"¿Qué es una *expresión regular*?","sub":"Explicado en un minuto","measure":"60 s","punch":["regular"]}
+{"p":0,"type":"hook","num":1,"kicker":"Fundamentos","title":"¿Qué es una *expresión regular*?","sub":"Explicado en un minuto","measure":"60 s","punch":["regular"]}  ·  con visual: {"type":"hook","layout":"split","kicker":"Claude","title":"¿Qué es una *skill*?","visual":{"type":"iso","blocks":[{"id":"d","shape":"doc","x":0,"y":0,"label":"SKILL.md"}]}}
 ```
 
 ### section
@@ -210,10 +225,16 @@ browserBar(c, x, y, w, escala, sc, t)
 {"type":"globe","title":"Constelación *GPS*","orbits":{"planes":6,"perPlane":5,"incl":55,"ratio":4.17,"at":"satélites"},"receiver":{"lat":20,"lon":-20,"label":"Tú","at":0.3},"signals":{"n":4,"at":"escucha"},"altitude":{"label":"20 200 km","at":"altura"},"notes":[{"at":"centésimas","text":"t ≈ 0.067 s"}],"cam":[{"at":"receptor","x":0.45,"y":0.42,"z":1.6}]}
 ```
 
+### insets
+
+```json
+{"type":"iso", "insets":[{"at":"octubre","d":3.2,"kind":"doc","label":"Fuente","title":"Agent Skills","docs":[{"title":"Anuncio","meta":"Octubre 2025","mark":"Skills en Claude"},{"title":"Estándar abierto","meta":"Diciembre 2025","mark":"Estándar abierto"}]}, {"at":"usan","d":2.4,"kind":"stat","value":"3","unit":"niveles","label":"Carga progresiva","source":"Documentación de Anthropic"}]}
+```
+
 ### iso
 
 ```json
-{"type":"iso","title":"Las *3 piezas*","blocks":[{"id":"a","x":0,"y":0,"w":2,"d":2,"h":1.2,"label":"Recorrido","sub":"carpetas","at":"recorrido"}],"links":[{"from":"a","to":"b","label":"archivos"}],"focus":[{"at":"recorrido","id":"a"},{"at":"final","id":null}]}
+{"type":"iso","title":"Las *3 piezas*","blocks":[{"id":"a","shape":"doc","x":0,"y":0,"w":1.4,"label":"SKILL.md"},{"id":"b","shape":"server","x":3,"y":0,"label":"API"}],"_":[{"label":"Recorrido","sub":"carpetas","at":"recorrido"}],"links":[{"from":"a","to":"b","label":"archivos"}],"focus":[{"at":"recorrido","id":"a"},{"at":"final","id":null}]}
 ```
 
 ### story

@@ -25,6 +25,15 @@ Profesional, con inspiración de **ingeniería**:
 - **Nada de** badges o pastillas, emojis, puntos o cursores parpadeantes, partículas decorativas, sellos rotados ni marcadores fosforescentes.
 - **Fondos:** el **shader va solo detrás de pantallas** (navegador, teléfono, laptop, monitor, terminal, código). Isométricos, pizarra, diagramas y títulos van sobre fondo limpio (cuadrícula técnica o liso), para que se vea bien lo que se explica.
 
+## Plan de variedad (obligatorio: ningún video igual al anterior)
+Antes de escribir el spec, decide y anota en el plan:
+1. **Look** (`"look"` en el spec): `ingenieria` (hoja técnica, sans), `editorial` (papel cálido, serif Instrument Serif), `noche` (oscuro índigo, Bricolage), `natural` (verdes y ocres, Bricolage), `tecno` (negro y lima, Big Shoulders en mayúsculas). Elige según el tema y **no repitas el look del video anterior**.
+2. **Portada temática**: el `hook` lleva `"visual"` con una escena del tema (iso con formas temáticas, `story` de recortes, `globe`, `whiteboard`) y `"layout"`: `split`, `full`, `center` o `top`. La hoja de alambre (`layout: sheet`) solo si no hay nada mejor.
+3. **Objetos isométricos del tema**: en `iso` cada pieza lleva `"shape"` que se parezca a lo que representa (`doc`, `docs`, `folder`, `server`, `database`, `phone`, `laptop`, `monitor`, `chat`, `person`, `window`, `gear`; `box` solo para algo abstracto). Busca primero en `CATALOGO.md`; si falta una forma, agrégala a `ISO_SHAPES` en `engine/components/iso.js` con su descripción en la tarjeta y súbela.
+4. **Historia**: si hay una persona, un momento o una metáfora, usa al menos una escena `story` (recortes de papel y acuarela).
+5. **Ejemplos y datos en panel**: cada ejemplo, fecha, cifra o cita va como `"insets"` en la escena (panel que sube a mitad de pantalla con documentos), en vez de cortar a otra escena.
+6. **Transiciones motion graphics**: `rise` (la escena nueva sube como hoja), `portal` (un marco de la escena actual, `"portal":[x,y,w,h]` en fracciones, crece y se convierte en la siguiente), `slide` (empuje con paralaje), `fade`. Alterna; no repitas dos seguidas. Las transiciones no llevan sonido.
+
 ## Dos estilos de video (`"style"` en el spec)
 - **`educativo`** (por defecto): cámara clara y didáctica. Más ejemplos: pizarra a mano (`whiteboard`), isométrico (`iso`), código con notas, terminal. Las pantallas van planas.
 - **`demo`** (publicidad, lanzamiento o demo de producto): las pantallas se vuelven **objetos 3D en perspectiva** (`stage3d`). Entran girando, flotan, tienen sombra y brillo, y **se enderezan solas mientras se escribe o se resalta algo**. Cámara con más movimiento. Puedes mezclar los dos estilos por escena con `"stage": true|false` e indicar el giro con `"tilt"`.

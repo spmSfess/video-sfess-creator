@@ -40,4 +40,4 @@ Ejemplo probado: `templates/demo-recorrido/` (ripgrep: crates.io → 3 piezas en
 - El movimiento lo dispara la voz: ancla cada zoom, clic, resaltado y entrada a la palabra exacta (`"at": "palabra"`).
 - Al escribir: acercar y seguir la letra. Al salir el resultado: alejar.
 - `punch` (golpe de zoom) solo en 1–2 frases fuertes por escena.
-- Transición distinta en cada cambio de escena (`zoom`, `whip`, `wipe`, `iris`).
+- Transición distinta en cada cambio de escena (`rise`, `portal`, `slide`).

@@ -17,7 +17,7 @@ Dentro de una escena, toda clave `at`, las que terminan en `At` (`titleAt`, `sub
 - `"palabra"`, `"dos palabras"`, `"palabra#2"` (2.ª aparición), `"palabra+0.4"` / `"palabra-0.3"` → el instante en que la voz lo dice.
 Usa anclas de texto siempre que algo deba coincidir con la voz. `build.py` avisa si no encuentra una.
 
-Campos comunes: `tr` (transición de entrada: `zoom`, `whip`, `wipe`, `iris`, `fade`; no repitas la misma dos veces seguidas), `bg` (fondo de esa escena), `punch` (golpes de cámara en 1–2 frases clave por escena, máx. 8 por video), `title` (rótulo fijo arriba a la izquierda en browser/terminal/code), `cam` (keyframes `{at, x, y, z, d}` con x, y en fracción 0–1 de la pantalla).
+Campos comunes: `tr` (transición de entrada: `rise`, `portal` (+ `portal:[x,y,w,h]`), `slide`, `fade`; las antiguas `zoom`, `whip`, `wipe`, `iris` siguen disponibles; no repitas la misma dos veces seguidas), `insets` (paneles de ejemplo o dato, ver CATALOGO.md), `bg` (fondo de esa escena), `punch` (golpes de cámara en 1–2 frases clave por escena, máx. 8 por video), `title` (rótulo fijo arriba a la izquierda en browser/terminal/code), `cam` (keyframes `{at, x, y, z, d}` con x, y en fracción 0–1 de la pantalla).
 
 Texto rico en cualquier título o ítem: `*ámbar*` concepto, `~coral~` advertencia, `^azul^` dato.
 

@@ -1,8 +1,8 @@
 /** @componente hook
  *  @tipo escena
- *  @que Pantalla de título estilo plano de ingeniería: índice y etiqueta mono, titular grande alineado a la izquierda, cota bajo el título, objeto de alambre acotado y hoja técnica con reglas.
- *  @cuando Siempre al inicio (gancho). También para un remate fuerte.
- *  @ejemplo {"p":0,"type":"hook","num":1,"kicker":"Fundamentos","title":"¿Qué es una *expresión regular*?","sub":"Explicado en un minuto","measure":"60 s","punch":["regular"]}
+ *  @que Portada. Con "visual" dibuja un objeto del tema (cualquier escena: iso con formas temáticas, story de recortes, globe, whiteboard) que entra subiendo; layout split (visual a la derecha), full (visual a pantalla completa y título abajo), center o top (visual arriba, título centrado). Sin visual: hoja de ingeniería con objeto de alambre (layout sheet). El titular usa la tipografía del look.
+ *  @cuando Siempre al inicio (gancho). Cada video debe tener un visual distinto y relacionado con el tema; evita repetir la hoja de alambre.
+ *  @ejemplo {"p":0,"type":"hook","num":1,"kicker":"Fundamentos","title":"¿Qué es una *expresión regular*?","sub":"Explicado en un minuto","measure":"60 s","punch":["regular"]}  ·  con visual: {"type":"hook","layout":"split","kicker":"Claude","title":"¿Qué es una *skill*?","visual":{"type":"iso","blocks":[{"id":"d","shape":"doc","x":0,"y":0,"label":"SKILL.md"}]}}
  */
 /** @componente section
  *  @tipo escena
@@ -111,21 +111,41 @@ function wireHero(c, cx, cy, r, t, t0, k = 0) {
   c.beginPath(); c.arc(cx, cy, r * .78, 0, 7); c.strokeStyle = alpha(P.azul, .35); c.stroke(); c.restore();
   dimension(c, cx - r * .78, cx + r * .78, cy + r * 1.02, 'Ø ' + Math.round(r * 2 / U), t, t0 + .6);
 }
+/* visual temático de la portada: cualquier escena (iso, story, globe, whiteboard…) dibujada sin fondo en un lienzo aparte */
+const _visC = {};
+function hookVisual(sc, t) {
+  const v = sc.visual; if (!v || !DRAW[v.type]) return null;
+  const k = 'v' + sc.idx; if (!_visC[k]) { const cv = document.createElement('canvas'); cv.width = W; cv.height = H; _visC[k] = { cv, sc: { ...v, idx: 900 + sc.idx } }; }
+  const o = _visC[k], g = o.cv.getContext('2d'); o.sc._lt = t; o.sc._dur = sc._dur; o.sc.start = sc.start; o.sc.end = sc.end;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); const nb = NOBG; NOBG = v.type !== 'story'; g.save(); DRAW[v.type](g, o.sc, t); g.restore(); NOBG = nb;
+  return o.cv;
+}
 function drawHook(c, sc, t) {
   const cam = sceneCam(sc, t, { x: W / 2, y: H / 2, z: 1 + .025 * clamp(t / sc._dur) });
-  background(c, { ...sc, bg: sc.bg || '2d' }, t, cam); c.save(); applyCam(c, cam, t, sc);
-  const x0 = (VERT ? 90 : 150) * U; let y = VERT ? H * .3 : H * .3;
-  if (!VERT && sc.hero !== false) wireHero(c, W * .79, H * .47, 250 * U, t, .2, sc.idx || 0);
-  if (VERT && sc.hero !== false) wireHero(c, W * .72, H * .17, 170 * U, t, .2, sc.idx || 0);
+  const lay = sc.layout || (sc.visual ? (VERT ? 'top' : 'split') : 'sheet'), vis = hookVisual(sc, t);
+  background(c, { ...sc, bg: sc.bg || (S.look && S.look !== 'ingenieria' ? 'plain' : '2d') }, t, cam);
+  // visual temático: entra subiendo y se queda flotando
+  if (vis) { const e = eo(lin(t, sc.visualAt ?? 0, 1.1)), dy = (1 - e) * 60 * U; c.save(); c.globalAlpha = e;
+    if (lay === 'full') c.drawImage(vis, 0, dy);
+    else if (lay === 'top') c.drawImage(vis, 0, 0, W, H, 0, -H * .2 + dy, W, H);
+    else if (lay === 'center') c.drawImage(vis, W * .1, H * .02 + dy, W * .8, H * .8);
+    else c.drawImage(vis, W * .24, dy);
+    c.restore();
+    if (lay === 'full') { const g = c.createLinearGradient(0, H * .45, 0, H); const b = DARKBG ? '#0B1020' : P.bg0; g.addColorStop(0, alpha(b, 0)); g.addColorStop(1, alpha(b, .92)); c.fillStyle = g; c.fillRect(0, H * .45, W, H * .55); } }
+  c.save(); applyCam(c, cam, t, sc);
+  const center = lay === 'center' || lay === 'top';
+  const x0 = center ? W / 2 : (VERT ? 90 : 150) * U;
+  let y = lay === 'full' ? H * .6 : lay === 'center' ? H * .62 : lay === 'top' ? H * .58 : H * .3;
+  if (!vis && sc.hero !== false) wireHero(c, VERT ? W * .72 : W * .79, VERT ? H * .17 : H * .47, (VERT ? 170 : 250) * U, t, .2, sc.idx || 0);
   const idx = String(sc.num ?? 1).padStart(3, '0');
-  y += pill(c, `${idx}  /  ${sc.kicker || ''}`, x0, y, t, sc.kickerAt ?? .05, { color: sc.kickerColor, rule: 48 }) + 40 * U;
-  if (sc.big) { const p = eo(lin(t, sc.bigAt ?? .2, .6)); c.save(); c.globalAlpha = p; type(c, 700, (VERT ? 220 : 240) * U); c.fillStyle = COL(sc.bigColor || 'azul'); c.fillText(sc.big, x0, y + 200 * U + (1 - p) * 30 * U); c.restore(); y += 240 * U; }
-  const size = (sc.size || (VERT ? 100 : 104)) * U, maxW = VERT ? W * .82 : W * .56;
-  const h = richText(c, sc.title || '', x0, y + size * .85, t, { size, maxW, t0: sc.titleAt ?? .15, step: .07, lh: 1.04 });
-  L0 = layoutRich(c, sc.title || '', size, 700, maxW); const tw = Math.max(...L0.lines.map(l => l.reduce((a, w) => a + w.wd, 0) + L0.sp * (l.length - 1)));
-  dimension(c, x0, x0 + tw, y + h + 24 * U, sc.measure || '', t, (sc.titleAt ?? .15) + .6);
-  if (sc.sub) richText(c, sc.sub, x0, y + h + 110 * U, t, { size: (VERT ? 42 : 38) * U, weight: 400, color: P.sub, maxW: VERT ? W * .8 : W * .5, t0: sc.subAt ?? .9, step: .04 });
-  c.restore(); techSheet(c, t, { sheet: `SFESS · ${idx}` });
+  y += pill(c, sc.kicker ? (lay === 'sheet' ? `${idx}  /  ${sc.kicker}` : sc.kicker) : '', x0, y, t, sc.kickerAt ?? .05, { color: sc.kickerColor, rule: 48, align: center ? 'center' : 'left' }) + 40 * U;
+  if (sc.big) { const p = eo(lin(t, sc.bigAt ?? .2, .6)); c.save(); c.globalAlpha = p; type(c, LOOK.dw || 700, (VERT ? 220 : 240) * U, DISPLAY); c.fillStyle = COL(sc.bigColor || 'azul'); c.textAlign = center ? 'center' : 'left'; c.fillText(sc.big, x0, y + 200 * U + (1 - p) * 30 * U); c.restore(); y += 240 * U; }
+  const size = (sc.size || (VERT ? 100 : center ? 96 : 104)) * U, maxW = center ? W * (VERT ? .86 : .7) : VERT ? W * .82 : lay === 'split' ? W * .48 : W * .56;
+  const ttl = LOOK.upper ? (sc.title || '').toUpperCase() : (sc.title || '');
+  const h = richText(c, ttl, x0, y + size * .85, t, { size, maxW, t0: sc.titleAt ?? .15, step: .07, lh: 1.04, align: center ? 'center' : 'left' });
+  if (lay === 'sheet') { L0 = layoutRich(c, ttl, size, LOOK.dw || 700, maxW); const tw = Math.max(...L0.lines.map(l => l.reduce((a, w) => a + w.wd, 0) + L0.sp * (l.length - 1))); dimension(c, x0, x0 + tw, y + h + 24 * U, sc.measure || '', t, (sc.titleAt ?? .15) + .6); }
+  if (sc.sub) richText(c, sc.sub, x0, y + h + (lay === 'sheet' ? 110 : 64) * U, t, { size: (VERT ? 42 : 38) * U, weight: 400, color: P.sub, maxW: center ? W * .7 : VERT ? W * .8 : W * .46, t0: sc.subAt ?? .9, step: .04, align: center ? 'center' : 'left' });
+  c.restore(); if (lay === 'sheet') techSheet(c, t, { sheet: `SFESS · ${idx}` });
 }
 let L0;
 function drawSection(c, sc, t) {
