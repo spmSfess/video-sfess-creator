@@ -4,7 +4,7 @@
   python3 sfx.py <proyecto> [--voice voz.mp3] [--no-music]
 Lee <proyecto>/events.json (lo escribe build.py) y genera:
   <proyecto>/audio/music.wav, sfx.wav  y  <proyecto>/audio/mix.wav (voz + música con ducking + efectos, -14 LUFS)
-Niveles objetivo (RMS medido): voz ≈ -19 dB, música ≈ -28 dB, efectos ≈ -30 dB. Mídelos con el paso de verificación.
+Niveles objetivo (RMS medido): voz ≈ -19 dB, música (jazz suave, baja) ≈ -32 dB, efectos ≈ -30 dB. Mídelos con el paso de verificación.
 """
 import json, os, subprocess, sys, wave
 import numpy as np
@@ -52,27 +52,46 @@ def paint_swell(d=1.9):
     n = int(d * SR); x = band(rng.standard_normal(n), 600, 7000); t = np.linspace(0, 1, n)
     return x / (np.abs(x).max() + 1e-9) * np.sin(np.pi * t) ** 1.5 * .5
 
-def music(dur, start_drums=4.0):
-    n = int(dur * SR); out = np.zeros(n); bpm = 100; beat = 60 / bpm; bar = beat * 4
-    chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G
+def rhodes(f, d, vel=1.0):
+    """piano eléctrico suave (FM): ataque de campana corto, cuerpo cálido y trémolo leve"""
+    n = int(d * SR); t = np.arange(n) / SR
+    mod = np.sin(2 * np.pi * f * t) * (1.3 * np.exp(-t * 6) + .15)
+    x = np.sin(2 * np.pi * f * t + mod) * np.exp(-t * 1.6) + .25 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 4)
+    return x * (1 + .12 * np.sin(2 * np.pi * 4.5 * t)) * env(n, .006, .25) * vel
+
+def upright(f, d):
+    """contrabajo pulsado: fundamental + armónicos que se apagan rápido"""
+    n = int(d * SR); t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * f * t) + .35 * np.sin(4 * np.pi * f * t) * np.exp(-t * 9) + .12 * np.sin(6 * np.pi * f * t) * np.exp(-t * 14)
+    return x * np.exp(-t * 2.2) * env(n, .008, .08)
+
+def music(dur, start_drums=3.0):
+    """jazz suave (lo-fi): ii-V-I-vi en Fa con piano eléctrico, contrabajo caminando y escobillas, en swing"""
+    n = int(dur * SR); out = np.zeros(n); bpm = 84; beat = 60 / bpm; bar = beat * 4; sw = beat * 2 / 3  # corchea con swing
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    # acordes sin fundamental (voicings de jazz) y notas del bajo caminando
+    prog = [([58, 62, 65, 69], [43, 46, 50, 49]),   # Gm9
+            ([58, 62, 64, 69], [48, 52, 55, 54]),   # C13
+            ([57, 60, 64, 67], [41, 45, 48, 50]),   # Fmaj9
+            ([57, 60, 64, 65], [38, 41, 45, 44])]   # Dm9
+    comp = [(0, 1.0), (1 + 2 / 3 * 0 + .667, .7), (2.667, .55)]  # golpes del piano: 1, "y" del 2, "y" del 3
     nb = int(dur / bar) + 1
     for b in range(nb):
-        ch = chords[b % 4]; t0 = b * bar; seg = int(bar * SR) + int(.4 * SR); t = np.arange(seg) / SR
-        pad = sum(sum(np.sin(2 * np.pi * hz(m) * (1 + det) * t) / (k + 1) ** 1.6 for k, det in enumerate([0, .003, -.004])) for m in ch)
-        pad *= env(seg, .5, .6) * .09
-        bass = np.sin(2 * np.pi * hz(ch[0] - 24) * t) * env(seg, .02, .3) * .16
-        add(out, pad + bass, t0)
-        for s in range(8):  # arpegio pluck suave
-            m = ch[s % 3] + (12 if s >= 4 else 0); tt = np.arange(int(.35 * SR)) / SR
-            add(out, np.sin(2 * np.pi * hz(m) * tt) * np.exp(-tt * 12) * .05, t0 + s * beat / 2)
+        ch, bs = prog[b % 4]; t0 = b * bar
+        for pos, vel in comp[: (3 if b % 2 else 2)]:
+            for k, m in enumerate(ch): add(out, rhodes(hz(m), beat * 2.2, vel * .05), t0 + pos * beat + k * .012)
+        for k, m in enumerate(bs): add(out, upright(hz(m), beat * 1.05), t0 + k * beat, .16)
         if t0 >= start_drums:
-            for k in range(4):
-                tt = np.arange(int(.25 * SR)) / SR
-                if k % 2 == 0: add(out, np.sin(2 * np.pi * (55 * np.exp(-tt * 18) + 40) * tt) * np.exp(-tt * 14) * .22, t0 + k * beat)
-                add(out, band(rng.standard_normal(int(.05 * SR)), 6000, 14000) * np.exp(-np.linspace(0, 8, int(.05 * SR))) * .03, t0 + k * beat + beat / 2)
+            for k in range(4):  # ride suave con swing + escobilla en 2 y 4
+                tt = np.arange(int(.18 * SR)) / SR; ride = band(rng.standard_normal(len(tt)), 5000, 12000) * np.exp(-tt * 22)
+                add(out, ride, t0 + k * beat, .018)
+                if k % 2 == 1:
+                    add(out, ride * .8, t0 + k * beat + sw, .012)
+                    m2 = int(.22 * SR); br = band(rng.standard_normal(m2), 1200, 7000) * np.sin(np.pi * np.linspace(0, 1, m2)) ** 2
+                    add(out, br, t0 + k * beat, .02)
+    out = band(out, 40, 9000)  # cálido, sin brillo de más
     fade = np.ones(n); k = int(1.5 * SR); fade[:k] = np.linspace(0, 1, k); fade[-int(2.5 * SR):] = np.linspace(1, 0, int(2.5 * SR))
-    return out * fade
+    return out / (np.abs(out).max() + 1e-9) * .5 * fade
 
 def main(proj, voice=None, with_music=True):
     E = json.load(open(os.path.join(proj, 'events.json'))); dur = E['duration']; n = int(dur * SR) + SR
@@ -92,7 +111,7 @@ def main(proj, voice=None, with_music=True):
     mix = os.path.join(ad, 'mix.wav')
     if voice:
         fc = ('[0:a]aresample=48000,highpass=f=70,loudnorm=I=-16:TP=-2,asplit=2[v][sc];'
-              '[1:a]volume=0.55[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];'
+              '[1:a]volume=0.32[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];'
               '[2:a]volume=0.9[f];[v][md][f]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5[o]')
         cmd = ['ffmpeg', '-y', '-v', 'error', '-i', voice, '-i', os.path.join(ad, 'music.wav'), '-i', os.path.join(ad, 'sfx.wav'), '-filter_complex', fc, '-map', '[o]', '-ar', '48000', '-t', str(dur), mix]
     else:

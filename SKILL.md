@@ -26,7 +26,7 @@ Profesional, con inspiración de **ingeniería**:
 - **Fondos:** el **shader va solo detrás de pantallas** (navegador, teléfono, laptop, monitor, terminal, código). Isométricos, pizarra, diagramas y títulos van sobre fondo limpio (cuadrícula técnica o liso), para que se vea bien lo que se explica.
 
 ## Tipografía y títulos
-Letra siempre redondeada (Nunito o Fredoka, según el look). **Nada de etiquetas pequeñas encima de los títulos grandes**: el campo `kicker` se ignora (salvo en `thumbnail` o con `"kickers": true`). Los dibujos de `story` llevan contorno a lápiz, volumen pintado y detalles (botones, orejas, mejillas, nariz); si agregas personajes u objetos, mantén ese nivel de detalle.
+Sin subrayados en títulos ni textos: el concepto marcado con `*` solo cambia de color. Letra siempre redondeada (Nunito o Fredoka, según el look). **Nada de etiquetas pequeñas encima de los títulos grandes**: el campo `kicker` se ignora (salvo en `thumbnail` o con `"kickers": true`). Los dibujos de `story` llevan contorno a lápiz, volumen pintado y detalles (botones, orejas, mejillas, nariz); si agregas personajes u objetos, mantén ese nivel de detalle.
 
 ## Plan de variedad (obligatorio: ningún video igual al anterior)
 Antes de escribir el spec, decide y anota en el plan:
@@ -104,6 +104,9 @@ Antes de escribir el spec, decide y anota en el plan:
   - vuelve a empaquetar la skill para instalarla.
 
   Sin acceso a GitHub en la sesión, avisa a la persona y deja el commit local listo.
+
+## Música
+Jazz suave sintetizado (piano eléctrico, contrabajo caminando y escobillas, en swing) a volumen bajo, que baja aún más cuando habla la voz. Sin sonidos de transición.
 
 ## Subtítulos
 Grupos cortos que se cortan en pausas y en la puntuación. Caja negra semitransparente con esquinas redondeadas, pegada al texto, que crece con cada palabra; letras blancas. Cada palabra entra subiendo justo cuando se dice, y al final del grupo las palabras salen bajando una tras otra. **La palabra que se dice va en blanco pleno**; las demás, en blanco apenas atenuado (opacidad 0.8). Sin colores ni subrayados. En pantalla se ve lo de la derecha de `{voz|pantalla}`.

@@ -13,7 +13,7 @@
 /* SFESS Video Studio — núcleo: utilidades, tema, texto, fondos, shaders, cámara. Todo es función pura de t. */
 /** @componente richText
  *  @tipo ayuda
- *  @que Texto en máscara palabra por palabra con marcas: *concepto* (acento + subrayado fino), ~advertencia~ (coral), ^dato^ (ámbar). Tipografía Instrument Sans con tracking ajustado.
+ *  @que Texto en máscara palabra por palabra con marcas: *concepto* (solo color de acento, sin subrayado), ~advertencia~ (coral), ^dato^ (ámbar). Tipografía redondeada (Nunito) con tracking ajustado.
  *  @cuando Cualquier titular o texto en pantalla que deba entrar al ritmo de la voz.
  *  @ejemplo richText(c, "Esto es un *embedding*", x, y, t, { size: 72 * U, t0: .2, maxW: W * .6 })
  */
@@ -139,9 +139,7 @@ function richText(c, s, x, y, t, o = {}) {
       c.save(); c.beginPath(); c.rect(cx - 4, by - size * 1.0, wd.wd + 8, size * 1.32); c.clip();
       let col = o.color === P.sub && DARKBG ? '#CBD5E1' : (o.color || defCol);
       if (wd.st === '*') {
-        col = DARKBG ? '#8FA8FF' : P.azul;   // concepto: color de acento + subrayado fino que se traza
-        const hp = eo((t - ta - .3) / .5);
-        c.fillStyle = col; c.fillRect(cx, by + size * .14 + dy, wd.wd * hp, Math.max(2, size * .045));
+        col = DARKBG ? '#8FA8FF' : P.azul;   // concepto: solo color de acento, sin subrayado
       } else if (wd.st === '~') col = P.coral; else if (wd.st === '^') col = P.ambarT;
       type(c, weight, size, fam); c.fillStyle = col; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
       c.fillText(wd.w, cx, by + dy); c.restore();
