@@ -66,14 +66,20 @@ function drawSubs(t) {
   words.forEach(w => { w.wd = ctx.measureText(w.d).width; if (lw > 0 && lw + sp + w.wd > maxW) { lines.push([]); lw = 0; } lines[lines.length - 1].push(w); lw += (lw ? sp : 0) + w.wd; });
   const lh = fs * 1.2, totalH = lines.length * lh, baseY = VERT ? H * .74 : H - 64 * U - totalH;
   const fade = eo(lin(t, g.s - .05, .2)), widths = lines.map(l => l.reduce((a, w) => a + w.wd, 0) + sp * (l.length - 1));
-  // caja negra semitransparente pegada al texto (sin margen extra), una por línea y unidas entre sí
-  ctx.globalAlpha = fade; const px = 14 * U;
-  lines.forEach((ln, li) => { const y0 = baseY + li * lh + (1 - fade) * 8 * U; ctx.fillStyle = 'rgba(0,0,0,0.62)'; ctx.fillRect(Math.round(W / 2 - widths[li] / 2 - px), Math.round(y0), Math.round(widths[li] + 2 * px), Math.ceil(lh)); });
-  let ai = -1; words.forEach((w, k) => { if (t >= w.s - .03) ai = k; }); if (ai >= 0 && t > words[ai].e + .35 && ai === words.length - 1) ai = -1;
-  // la palabra que se dice: blanco pleno; las demás: blanco apenas atenuado
+  // caja negra semitransparente redondeada que crece con cada palabra; las palabras entran subiendo y salen bajando
+  const px = 16 * U, py = 4 * U, rad = 16 * U, out = eio(lin(t, g.e - .24, .24));
+  const rv = w => eo(lin(t, w.s - .06, .2));        // entrada de cada palabra
+  let ai = -1; words.forEach((w, k) => { if (t >= w.s - .03) ai = k; });
   lines.forEach((ln, li) => {
-    let x = W / 2 - widths[li] / 2; const y = baseY + li * lh + fs * .95 + (1 - fade) * 8 * U;
-    ln.forEach(w => { const k = words.indexOf(w); ctx.fillStyle = k === ai ? '#FFFFFF' : 'rgba(255,255,255,0.8)'; ctx.fillText(w.d, x, y); x += w.wd + sp; });
+    const x0 = W / 2 - widths[li] / 2, y0 = baseY + li * lh;
+    let rw = 0; ln.forEach((w, j) => { rw += (w.wd + (j ? sp : 0)) * rv(w); }); if (rw <= .5) return;
+    ctx.globalAlpha = 1 - out; ctx.fillStyle = 'rgba(0,0,0,0.62)'; rrect(ctx, x0 - px, y0 - py + out * 6 * U, rw + 2 * px, lh + 2 * py, rad); ctx.fill(); ctx.save(); ctx.clip();
+    let x = x0; const y = y0 + fs * .95;
+    ln.forEach((w, j) => { const k = words.indexOf(w), p = rv(w), q = clamp(out * 1.6 - j * .08); if (p > 0) {
+        ctx.globalAlpha = p * (1 - q); ctx.fillStyle = k === ai ? '#FFFFFF' : 'rgba(255,255,255,0.8)';
+        ctx.fillText(w.d, x, y + (1 - p) * fs * .4 + q * fs * .35); }
+      x += w.wd + sp; });
+    ctx.restore();
   });
   ctx.restore(); ctx.letterSpacing = '0px';
 }
