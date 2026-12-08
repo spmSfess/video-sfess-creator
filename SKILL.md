@@ -25,6 +25,9 @@ Profesional, con inspiración de **ingeniería**:
 - **Nada de** badges o pastillas, emojis, puntos o cursores parpadeantes, partículas decorativas, sellos rotados ni marcadores fosforescentes.
 - **Fondos:** el **shader va solo detrás de pantallas** (navegador, teléfono, laptop, monitor, terminal, código). Isométricos, pizarra, diagramas y títulos van sobre fondo limpio (cuadrícula técnica o liso), para que se vea bien lo que se explica.
 
+## Tipografía y títulos
+Letra siempre redondeada (Nunito o Fredoka, según el look). **Nada de etiquetas pequeñas encima de los títulos grandes**: el campo `kicker` se ignora (salvo en `thumbnail` o con `"kickers": true`). Los dibujos de `story` llevan contorno a lápiz, volumen pintado y detalles (botones, orejas, mejillas, nariz); si agregas personajes u objetos, mantén ese nivel de detalle.
+
 ## Plan de variedad (obligatorio: ningún video igual al anterior)
 Antes de escribir el spec, decide y anota en el plan:
 1. **Look** (`"look"` en el spec): `ingenieria` (hoja técnica, sans), `editorial` (papel cálido, serif Instrument Serif), `noche` (oscuro índigo, Bricolage), `natural` (verdes y ocres, Bricolage), `tecno` (negro y lima, Big Shoulders en mayúsculas). Elige según el tema y **no repitas el look del video anterior**.

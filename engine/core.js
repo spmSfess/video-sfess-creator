@@ -1,6 +1,6 @@
 /** @componente looks
  *  @tipo ayudante
- *  @que Paleta y tipografía de titulares por video ("look" en el spec): ingenieria (sans, hoja técnica), editorial (papel cálido + serif), noche (índigo oscuro + Bricolage), natural (verdes/ocres + Bricolage), tecno (negro y lima + Big Shoulders en mayúsculas). Los títulos grandes de richText usan DISPLAY.
+ *  @que Paleta y tipografía de titulares por video ("look" en el spec): ingenieria (hoja técnica), editorial (papel cálido), noche (índigo oscuro), natural (verdes y ocres), tecno (negro y lima). Letra siempre redondeada: Nunito (ingenieria, editorial, tecno) o Fredoka (noche, natural). Los títulos grandes de richText usan DISPLAY.
  *  @cuando Siempre: elígelo en el plan y no repitas el del video anterior.
  *  @ejemplo {"format":"horizontal","look":"editorial","scenes":[…]}
  */
@@ -59,7 +59,7 @@ const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s
 const rgb = h => h[0] === '#' ? [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) : (h.match(/\d+(\.\d+)?/g) || [0, 0, 0]).slice(0, 3).map(Number);
 const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], clamp(t)))).join(',')})`; };
 const alpha = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${a})`; };
-const SANS = '"ISans", "Instrument Sans", system-ui, sans-serif';
+const SANS = '"Round", "Nunito", "ISans", system-ui, sans-serif';
 const LABEL = '"GMono", "Geist Mono", monospace';   // etiquetas técnicas
 const HAND = '"Marker", cursive';                      // pizarra
 const MONO = '"JBM", "JetBrains Mono", "DejaVu Sans Mono", monospace';
@@ -78,14 +78,14 @@ const TH = {
 };
 /* LOOKS: cada video elige paleta y tipografía de titulares ("look" en el spec) */
 const LOOKS = {
-  ingenieria: { theme: 'claro', display: SANS, dw: 700 },
-  editorial: { theme: 'claro', display: '"ISerif", "Instrument Serif", serif', dw: 400, track: -.01,
+  ingenieria: { theme: 'claro', display: SANS, dw: 800 },
+  editorial: { theme: 'claro', display: SANS, dw: 800,
     c: { bg0: '#F6F1E7', tints: ['#EFE6D6', '#F3E9DA', '#EDE7DA', '#F1EADF', '#EFE4D5'], ink: '#1F1B16', sub: '#6B6258', azul: '#B4442A', violeta: '#7A5C3E', verde: '#3D6B4F', verdeT: '#3D6B4F', ambar: '#C98A2B', ambarT: '#9A5B12', coral: '#B4442A', grid: 'rgba(31,27,22,0.06)' } },
-  noche: { theme: 'oscuro', display: '"Bricolage", "Bricolage Grotesque", sans-serif', dw: 700, track: -.03,
+  noche: { theme: 'oscuro', display: '"Fred", "Fredoka", sans-serif', dw: 700,
     c: { bg0: '#0D1020', tints: ['#171A35', '#1B1433', '#0F2233', '#181A2E', '#1E1530'], azul: '#8EA2FF', violeta: '#B79CFF', verde: '#3DD9B3', verdeT: '#3DD9B3' } },
-  natural: { theme: 'claro', display: '"Bricolage", "Bricolage Grotesque", sans-serif', dw: 700, track: -.03,
+  natural: { theme: 'claro', display: '"Fred", "Fredoka", sans-serif', dw: 700,
     c: { bg0: '#F3F4EE', tints: ['#E7EEDF', '#EEF0E2', '#E3ECE4', '#F2EEDD', '#E8EDE6'], ink: '#18261E', sub: '#5E6B62', azul: '#2F6B4F', violeta: '#5E7D3A', verde: '#2F6B4F', verdeT: '#2F6B4F', ambar: '#D49A2E', ambarT: '#8E5E0E', coral: '#C2533B', grid: 'rgba(24,38,30,0.06)' } },
-  tecno: { theme: 'oscuro', display: '"BigSh", "Big Shoulders Display", sans-serif', dw: 700, track: .0, upper: true,
+  tecno: { theme: 'oscuro', display: SANS, dw: 800,
     c: { bg0: '#07090C', tints: ['#0E1216', '#10140F', '#0C1117', '#12110C', '#0E0F14'], azul: '#C6F432', violeta: '#7CE7FF', verde: '#C6F432', verdeT: '#C6F432', ambar: '#FFB547', ambarT: '#FFB547' } }
 };
 const LOOK = LOOKS[S.look] || LOOKS.ingenieria;

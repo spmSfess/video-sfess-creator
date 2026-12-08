@@ -202,6 +202,6 @@ window.RENDER = t => {
 window.READY = (async () => {
   const srcs = new Set(); S.scenes.forEach(s => { if (s.img) srcs.add(s.img); if (s.avatar) srcs.add(s.avatar); (s.insets || []).forEach(o => o.img && srcs.add(o.img)); });
   await Promise.all([...srcs].map(src => new Promise(res => { const im = new Image(); im.onload = () => { IMG[src] = im; res(); }; im.onerror = () => { console.warn('no carga', src); res(); }; im.src = src; })));
-  await Promise.all(['400 20px ISans', '700 20px ISans', '400 20px GMono', '700 20px GMono', '400 20px JBM', '700 20px JBM', '400 20px Marker', '400 20px ISerif', 'italic 400 20px ISerif', '700 20px Bricolage', '700 20px BigSh'].map(f => document.fonts.load(f)));
+  await Promise.all(['400 20px ISans', '700 20px ISans', '400 20px GMono', '700 20px GMono', '400 20px JBM', '700 20px JBM', '400 20px Marker', '400 20px ISerif', 'italic 400 20px ISerif', '700 20px Bricolage', '700 20px BigSh', '400 20px Round', '600 20px Round', '800 20px Round', '500 20px Fred', '700 20px Fred'].map(f => document.fonts.load(f)));
   window.RENDER(S.poster ?? 1.2); return true;
 })();

@@ -83,6 +83,10 @@ def main(proj):
         elif isinstance(o, list):
             for x in o: resolve(sc, x)
     for sc in scenes: resolve(sc, sc)
+    # sin etiquetas pequeñas encima de los títulos (salvo miniatura o si el spec pide "kickers": true)
+    if not spec.get('kickers'):
+        for sc in scenes:
+            if sc.get('type') != 'thumbnail': sc.pop('kicker', None)
     # --- capturas: rutas y objetivos ---
     rd = os.path.join(proj, 'render'); os.makedirs(rd, exist_ok=True)
     for sc in scenes:

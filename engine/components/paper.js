@@ -34,9 +34,18 @@ function cut(c, path, fill, o = {}) {
   c.save(); path(); c.shadowColor = 'rgba(50,32,16,.35)'; c.shadowBlur = o.blur ?? 10; c.shadowOffsetX = 5; c.shadowOffsetY = 7;
   c.lineJoin = 'round'; c.lineWidth = o.edge ?? 7; c.strokeStyle = o.edgeCol || '#FBF6EA'; c.stroke(); c.restore();
   c.save(); path(); c.fillStyle = fill; c.fill();
-  c.clip(); c.globalAlpha = .5; c.globalCompositeOperation = 'multiply'; c.fillStyle = c.createPattern(paperTexture(), 'repeat'); c.fillRect(-4000, -4000, 8000, 8000);
-  if (o.hatch !== false) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = .13; c.strokeStyle = '#1E140A'; c.lineWidth = 1.2; c.beginPath(); for (let k = -60; k < 60; k++) { c.moveTo(k * 9, 600); c.lineTo(k * 9 + 600, 0); } c.stroke(); }
+  c.clip();
+  // volumen pintado: luz arriba a la izquierda, sombra abajo a la derecha (como acuarela sobre el recorte)
+  const g = c.createLinearGradient(-300, -500, 300, 200); g.addColorStop(0, 'rgba(255,250,235,.22)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(40,24,10,.22)');
+  c.fillStyle = g; c.fillRect(-4000, -4000, 8000, 8000);
+  c.globalAlpha = .5; c.globalCompositeOperation = 'multiply'; c.fillStyle = c.createPattern(paperTexture(), 'repeat'); c.fillRect(-4000, -4000, 8000, 8000);
+  if (o.hatch !== false) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = .13; c.strokeStyle = '#1E140A'; c.lineWidth = 1.2; c.beginPath(); for (let k = -60; k < 60; k++) { c.moveTo(k * 9, 600); c.lineTo(k * 9 + 600, 0); } c.stroke();
+    c.globalAlpha = .07; c.beginPath(); for (let k = -60; k < 60; k++) { c.moveTo(k * 13, 0); c.lineTo(k * 13 + 500, 600); } c.stroke(); }
   c.restore();
+  // contorno a lápiz, doble trazo ligeramente desfasado para que se vea dibujado a mano
+  if (o.sketch !== false) { c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = o.ink || '#2A1E14';
+    c.globalAlpha = .55; c.lineWidth = 1.8; path(); c.stroke();
+    c.globalAlpha = .25; c.lineWidth = 1.2; c.translate(1.6, -1.1); path(); c.stroke(); c.restore(); }
 }
 const rr = (c, x, y, w, h, r) => () => rrect(c, x, y, w, h, r);
 function poly(c, pts) { return () => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); }; }
@@ -61,9 +70,13 @@ function paperPerson(c, it, pal, t) {
   cut(c, poly(c, [[-58, by], [58, by], [48, by - 190], [-48, by - 190]]), coat);
   cut(c, poly(c, [[-16, by - 188], [16, by - 188], [0, by - 130]]), '#F4EFE3', { edge: 3, hatch: false });
   cut(c, poly(c, [[-6, by - 176], [6, by - 176], [9, by - 128], [0, by - 118], [-9, by - 128]]), it.tie || pal.accent, { edge: 2, hatch: false });
+  // detalles del saco: botones, bolsillo y costuras
+  c.fillStyle = alpha('#1A120A', .55); [by - 100, by - 60].forEach(y => { c.beginPath(); c.arc(0, y, 4.5, 0, 7); c.fill(); });
+  c.strokeStyle = alpha('#1A120A', .35); c.lineWidth = 2; c.beginPath(); c.moveTo(22, by - 70); c.lineTo(46, by - 70); c.moveTo(-50, by - 8); c.lineTo(50, by - 8); c.moveTo(0, by - 120); c.lineTo(0, by); c.stroke();
   // cabeza
   const hy = by - 250; c.save(); if (pose === 'think') { c.translate(0, hy); c.rotate(-.12); c.translate(0, -hy); }
   cut(c, rr(c, -14, by - 205, 28, 22, 6), skin, { edge: 3, hatch: false });
+  [-50, 50].forEach(x => cut(c, ell(c, x, hy + 2, 10, 15), skin, { edge: 3, hatch: false }));
   cut(c, ell(c, 0, hy, 50, 58), skin, { hatch: false });
   const hair = it.hair || 'short';
   if (hair === 'wild') { const pts = []; for (let k = 0; k <= 22; k++) { const a = Math.PI * (1.05 + k / 22 * .9), r = 66 + (k % 2 ? 18 : -2) + Math.sin(t * 1.5 + k) * 2.5; pts.push([Math.cos(a) * r, hy - 8 + Math.sin(a) * r * .9]); }
@@ -73,6 +86,9 @@ function paperPerson(c, it, pal, t) {
   else if (hair !== 'bald') cut(c, poly(c, [[-52, hy - 8], [-46, hy - 46], [0, hy - 64], [46, hy - 46], [52, hy - 8], [30, hy - 28], [-30, hy - 28]]), hairC);
   // rostro mínimo: ojos, cejas, bigote
   const f = it.facing || 1; c.fillStyle = '#2A1E14'; [-17, 17].forEach(x => { c.beginPath(); c.ellipse(x + f * 6, hy - 4, 4.5, 5.5, 0, 0, 7); c.fill(); });
+  c.fillStyle = 'rgba(255,255,255,.85)'; [-17, 17].forEach(x => { c.beginPath(); c.arc(x + f * 6 + 1.5, hy - 6, 1.6, 0, 7); c.fill(); });
+  c.fillStyle = 'rgba(214,110,90,.28)'; [-30, 30].forEach(x => { c.beginPath(); c.ellipse(x + f * 6, hy + 12, 10, 6, 0, 0, 7); c.fill(); });
+  c.strokeStyle = alpha('#2A1E14', .6); c.lineWidth = 2.2; c.lineCap = 'round'; c.beginPath(); c.moveTo(f * 8, hy + 2); c.quadraticCurveTo(f * 14, hy + 10, f * 6, hy + 11); c.stroke();
   c.strokeStyle = '#2A1E14'; c.lineWidth = 3; c.lineCap = 'round'; [-17, 17].forEach(x => { c.beginPath(); c.moveTo(x + f * 6 - 9, hy - 18 - (pose === 'think' ? 4 : 0)); c.lineTo(x + f * 6 + 9, hy - 20); c.stroke(); });
   if (it.mustache) cut(c, poly(c, [[f * 6 - 26, hy + 24], [f * 6, hy + 14], [f * 6 + 26, hy + 24], [f * 6 + 14, hy + 30], [f * 6, hy + 24], [f * 6 - 14, hy + 30]]), hairC, { edge: 3, hatch: false });
   else { c.beginPath(); c.arc(f * 6, hy + 18, 12, .2, Math.PI - .2); c.stroke(); }

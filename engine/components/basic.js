@@ -138,7 +138,7 @@ function drawHook(c, sc, t) {
   let y = lay === 'full' ? H * .6 : lay === 'center' ? H * .62 : lay === 'top' ? H * .58 : H * .3;
   if (!vis && sc.hero !== false) wireHero(c, VERT ? W * .72 : W * .79, VERT ? H * .17 : H * .47, (VERT ? 170 : 250) * U, t, .2, sc.idx || 0);
   const idx = String(sc.num ?? 1).padStart(3, '0');
-  y += pill(c, sc.kicker ? (lay === 'sheet' ? `${idx}  /  ${sc.kicker}` : sc.kicker) : '', x0, y, t, sc.kickerAt ?? .05, { color: sc.kickerColor, rule: 48, align: center ? 'center' : 'left' }) + 40 * U;
+  if (sc.kicker) y += pill(c, (lay === 'sheet' ? `${idx}  /  ${sc.kicker}` : sc.kicker), x0, y, t, sc.kickerAt ?? .05, { color: sc.kickerColor, rule: 48, align: center ? 'center' : 'left' }) + 40 * U;
   if (sc.big) { const p = eo(lin(t, sc.bigAt ?? .2, .6)); c.save(); c.globalAlpha = p; type(c, LOOK.dw || 700, (VERT ? 220 : 240) * U, DISPLAY); c.fillStyle = COL(sc.bigColor || 'azul'); c.textAlign = center ? 'center' : 'left'; c.fillText(sc.big, x0, y + 200 * U + (1 - p) * 30 * U); c.restore(); y += 240 * U; }
   const size = (sc.size || (VERT ? 100 : center ? 96 : 104)) * U, maxW = center ? W * (VERT ? .86 : .7) : VERT ? W * .82 : lay === 'split' ? W * .48 : W * .56;
   const ttl = LOOK.upper ? (sc.title || '').toUpperCase() : (sc.title || '');
