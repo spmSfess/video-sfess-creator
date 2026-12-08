@@ -5,8 +5,10 @@
 set -e
 SK="$(cd "$(dirname "$0")/.." && pwd)"; P="$(cd "$1" && pwd)"; MODE="${2:-preview}"; VOZ="${3:-}"
 [ -z "$VOZ" ] && [ -f "$P/voz.mp3" ] && VOZ="$P/voz.mp3"
+# correcciones manuales de cortes de párrafo (p. ej. "7=66.75"), una línea en $P/starts.txt
+STARTS=""; [ -f "$P/starts.txt" ] && STARTS="$(tr -d '\n ' < "$P/starts.txt")"
 if [ -f "$P/alignment.json" ] && [ -n "$VOZ" ]; then python3 "$SK/scripts/timing.py" "$P/guion.txt" --audio "$VOZ" --alignment "$P/alignment.json" -o "$P/words.json"
-elif [ -n "$VOZ" ]; then python3 "$SK/scripts/timing.py" "$P/guion.txt" --audio "$VOZ" -o "$P/words.json"
+elif [ -n "$VOZ" ]; then python3 "$SK/scripts/timing.py" "$P/guion.txt" --audio "$VOZ" ${STARTS:+--starts "$STARTS"} -o "$P/words.json"
 else python3 "$SK/scripts/timing.py" "$P/guion.txt" --estimate -o "$P/words.json"; fi
 python3 "$SK/scripts/build.py" "$P" | tee "$P/timeline.txt"
 # instantes de revisión: inicio, mitad y transición de cada escena + cierre

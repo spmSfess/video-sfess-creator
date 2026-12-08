@@ -82,7 +82,7 @@ def pauses(x, sr, min_len=.12):
         else: i += 1
     return out, n * .01
 
-def align_audio(paras, audio):
+def align_audio(paras, audio, fixed=None):
     x, sr = load_audio(audio); P, dur = pauses(x, sr)
     lead = P[0][1] if P and P[0][0] < .05 else 0.0
     tail = P[-1][0] if P and P[-1][1] > dur - .05 else dur
@@ -95,6 +95,8 @@ def align_audio(paras, audio):
         cand = [q for q in P if abs((q[0] + q[1]) / 2 - guess) < 2.5 and q[0] > cuts[-1] + .5]
         cuts.append(max(cand, key=lambda q: q[1] - q[0])[1] if cand else guess)
     cuts.append(tail)
+    for i, v in (fixed or {}).items():  # inicios de párrafo fijados a mano (--starts)
+        if 0 < i < len(cuts) - 1: cuts[i] = v
     words = []; PP = []
     for i, units in enumerate(paras):
         a, b = cuts[i], cuts[i + 1]
@@ -164,10 +166,10 @@ def align_eleven(paras, audio, alignment):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('guion'); ap.add_argument('--audio'); ap.add_argument('--alignment')
-    ap.add_argument('--estimate', action='store_true'); ap.add_argument('--cps', type=float, default=14.0); ap.add_argument('-o', '--out', default='words.json')
+    ap.add_argument('--estimate', action='store_true'); ap.add_argument('--starts', help='fija inicios de párrafo a mano: "7=66.75,9=80.2" (segundos)'); ap.add_argument('--cps', type=float, default=14.0); ap.add_argument('-o', '--out', default='words.json')
     a = ap.parse_args(); paras = parse(a.guion)
     if a.alignment: r = align_eleven(paras, a.audio, a.alignment)
-    elif a.audio: r = align_audio(paras, a.audio)
+    elif a.audio: r = align_audio(paras, a.audio, {int(k): float(v) for k, v in (x.split('=') for x in a.starts.split(','))} if a.starts else None)
     else: r = estimate(paras, a.cps)
     json.dump(r, open(a.out, 'w'), ensure_ascii=False, indent=1)
     print(f"{len(r['words'])} palabras, {len(r['paragraphs'])} párrafos, {r['duration']:.1f} s -> {a.out}")

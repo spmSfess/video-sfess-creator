@@ -75,6 +75,7 @@ Profesional, con inspiración de **ingeniería**:
    - Con voz por API: `tts_elevenlabs.py $P/guion.txt $P --voice ID` (antes, `--models`).
    - Si no, pon el `voz.mp3` de la persona en `$P`.
    - Después corre `make_video.sh $P final`: tiempos, render, mezcla, MP4 y verificación de sonoridad y QR.
+   - Si el reporte de tiempos marca un párrafo fuera de rango ("revisar corte"), busca la pausa real y fija su inicio en `$P/starts.txt` (p. ej. `7=66.75`); `make_video.sh` lo respeta.
 8. **Entregar:** envía el MP4 con una línea de contexto. Di:
    - si los tiempos son estimados;
    - qué salidas son ilustrativas;
