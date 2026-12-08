@@ -103,7 +103,7 @@ Antes de escribir el spec, decide y anota en el plan:
   Sin acceso a GitHub en la sesión, avisa a la persona y deja el commit local listo.
 
 ## Subtítulos
-Grupos cortos que se cortan en pausas y en la puntuación. Velo degradado abajo, sin cajas. Lo ya dicho va en blanco, lo que falta atenuado y **la palabra que se dice en ámbar con un subrayado fino**. En pantalla se ve lo de la derecha de `{voz|pantalla}`.
+Grupos cortos que se cortan en pausas y en la puntuación. Caja negra semitransparente pegada al texto (sin margen extra) y letras blancas. **La palabra que se dice va en blanco pleno**; las demás, en blanco apenas atenuado (opacidad 0.8). Sin colores ni subrayados. En pantalla se ve lo de la derecha de `{voz|pantalla}`.
 
 ## Cierre de marca (automático, 8 s)
 1. El fondo se pinta de caqui con brochazos ASCII.

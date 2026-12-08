@@ -59,23 +59,21 @@ function transition(kind, p, from, to, scB) {
 /* ---------- subtítulos ---------- */
 function drawSubs(t) {
   const G = S.subs || []; let g = null; for (const x of G) { if (t >= x.s - .05 && t < x.e) { g = x; break; } } if (!g) return;
-  // estilo profesional: velo degradado abajo (sin caja), palabras dichas en blanco, por decir atenuadas, activa en ámbar con subrayado fino
+  // estilo: caja negra semitransparente pegada al texto, letras blancas; la palabra que se dice en blanco pleno y las demás un poco atenuadas
   const fs = (VERT ? 64 : 46) * U, maxW = W * (VERT ? .84 : .7);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); type(ctx, 700, fs, SANS, -.01); ctx.textBaseline = 'alphabetic';
   const words = g.words.map(w => ({ ...w, d: w.w })); const sp = ctx.measureText(' ').width; const lines = [[]]; let lw = 0;
   words.forEach(w => { w.wd = ctx.measureText(w.d).width; if (lw > 0 && lw + sp + w.wd > maxW) { lines.push([]); lw = 0; } lines[lines.length - 1].push(w); lw += (lw ? sp : 0) + w.wd; });
   const lh = fs * 1.2, totalH = lines.length * lh, baseY = VERT ? H * .74 : H - 64 * U - totalH;
   const fade = eo(lin(t, g.s - .05, .2)), widths = lines.map(l => l.reduce((a, w) => a + w.wd, 0) + sp * (l.length - 1));
-  const sg = ctx.createLinearGradient(0, baseY - fs * 1.6, 0, Math.min(H, baseY + totalH + fs * 1.2)); sg.addColorStop(0, 'rgba(8,12,24,0)'); sg.addColorStop(.55, 'rgba(8,12,24,.5)'); sg.addColorStop(1, 'rgba(8,12,24,.62)');
-  ctx.fillStyle = sg; ctx.fillRect(0, baseY - fs * 1.6, W, totalH + fs * 2.8);
+  // caja negra semitransparente pegada al texto (sin margen extra), una por línea y unidas entre sí
+  ctx.globalAlpha = fade; const px = 14 * U;
+  lines.forEach((ln, li) => { const y0 = baseY + li * lh + (1 - fade) * 8 * U; ctx.fillStyle = 'rgba(0,0,0,0.62)'; ctx.fillRect(Math.round(W / 2 - widths[li] / 2 - px), Math.round(y0), Math.round(widths[li] + 2 * px), Math.ceil(lh)); });
   let ai = -1; words.forEach((w, k) => { if (t >= w.s - .03) ai = k; }); if (ai >= 0 && t > words[ai].e + .35 && ai === words.length - 1) ai = -1;
-  ctx.globalAlpha = fade; shadow(ctx, true, 12, 2, 'rgba(0,0,0,.45)');
+  // la palabra que se dice: blanco pleno; las demás: blanco apenas atenuado
   lines.forEach((ln, li) => {
     let x = W / 2 - widths[li] / 2; const y = baseY + li * lh + fs * .95 + (1 - fade) * 8 * U;
-    ln.forEach(w => { const k = words.indexOf(w), act = k === ai, done = k < ai;
-      ctx.fillStyle = act ? '#FBBF24' : (done ? '#FFFFFF' : 'rgba(255,255,255,0.6)'); ctx.fillText(w.d, x, y);
-      if (act) { const u = eo(lin(t, w.s, Math.max(.12, w.e - w.s))); ctx.fillRect(x, y + fs * .16, w.wd * u, Math.max(2, fs * .05)); }
-      x += w.wd + sp; });
+    ln.forEach(w => { const k = words.indexOf(w); ctx.fillStyle = k === ai ? '#FFFFFF' : 'rgba(255,255,255,0.8)'; ctx.fillText(w.d, x, y); x += w.wd + sp; });
   });
   ctx.restore(); ctx.letterSpacing = '0px';
 }
