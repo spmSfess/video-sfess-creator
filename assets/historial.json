@@ -304,5 +304,41 @@
   "props": [
    "box"
   ]
+ },
+ {
+  "id": "2026-12-12-agente-sfess-promo",
+  "fecha": "2026-12-12",
+  "titulo": "",
+  "idea": "Todo lo que hoy vive regado (notas, chats, hojas, memoria) cae dentro de una sola app que se mueve sola cuando se lo pides",
+  "format": "horizontal",
+  "look": "editorial",
+  "art": "motion",
+  "portada": "bento::",
+  "tipos": [
+   "bento",
+   "browser",
+   "laptop",
+   "browser",
+   "monitor",
+   "browser",
+   "laptop",
+   "browser",
+   "monitor",
+   "browser"
+  ],
+  "trans": [
+   "portal",
+   "rise",
+   "slide",
+   "portal",
+   "rise",
+   "slide",
+   "portal",
+   "rise",
+   "portal"
+  ],
+  "personajes": [],
+  "formas": [],
+  "props": []
  }
 ]

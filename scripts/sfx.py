@@ -103,9 +103,15 @@ def main(proj, voice=None, with_music=True):
     for a, b, cps in E['typing']:
         t = a
         while t < b and t < E['outro']: add(fx, click(), t, .22 + .1 * rng.random()); t += (1 / cps) * (.6 + .8 * rng.random())
-    o = E['outro']; add(fx, paint_swell(), o, .5)
-    for L in range(5): add(fx, whoosh(.45, 1200, 7000), o + 1.0 + L * .34, .22)  # un brochazo por letra de SFESS
-    add(fx, bell(880), o + 3.05, .22); add(fx, bell(1318.5, 1.8), o + 3.9, .12)       # logo completo y QR
+    o = E['outro']
+    if E.get('outroKind') == 'promo':   # cierre de anuncio: tecleo de la URL, clic y campanita al aparecer el QR
+        t = o + .7
+        while t < o + 2.3: add(fx, click(), t, .3 + .1 * rng.random()); t += .07 + .05 * rng.random()
+        add(fx, pop(1100), o + 2.6, .35); add(fx, bell(1318.5, 1.8), o + 5.0, .14)
+    else:
+        add(fx, paint_swell(), o, .5)
+        for L in range(5): add(fx, whoosh(.45, 1200, 7000), o + 1.0 + L * .34, .22)  # un brochazo por letra de SFESS
+        add(fx, bell(880), o + 3.05, .22); add(fx, bell(1318.5, 1.8), o + 3.9, .12)       # logo completo y QR
     write(os.path.join(ad, 'sfx.wav'), fx * .7)
     write(os.path.join(ad, 'music.wav'), music(dur) * .9 if with_music else np.zeros(n))
     mix = os.path.join(ad, 'mix.wav')

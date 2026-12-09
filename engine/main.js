@@ -202,7 +202,8 @@ function drift(cv, sc, t) {
 const TW0 = .4, TW1 = .55;
 window.RENDER = t => {
   const sc = S.scenes, o0 = S.outro.start;
-  if (t >= o0 + 1.9) { drawOutro(t - o0); return; }
+  const promo = S.outro.kind === 'promo';
+  if (t >= o0 + (promo ? .6 : 1.9)) { promo ? drawPromoOutro(t - o0) : drawOutro(t - o0); return; }
   let i = 0; for (let k = 0; k < sc.length; k++) if (t >= sc[k].start) i = k;
   const nx = sc[i + 1];
   let a = -1, b = -1, p = 0;
@@ -212,12 +213,13 @@ window.RENDER = t => {
   else { drawScene(ca, i, t); drift(offA, sc[i], t); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(offA, 0, 0); ctx.restore(); }
   artOverlay(t); overlays(t);
   if (t < o0 + .2) drawSubs(t);
-  if (t >= o0) drawOutro(t - o0);
+  if (t >= o0) { if (promo) { ctx.save(); ctx.globalAlpha = eo(lin(t - o0, 0, .6)); drawPromoOutro(t - o0); ctx.restore(); } else drawOutro(t - o0); }
 };
 
 /* ---------- precarga ---------- */
 window.READY = (async () => {
-  const srcs = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { for (const k in o) { if ((k === 'img' || k === 'avatar') && typeof o[k] === 'string') srcs.add(o[k]); else walk(o[k]); } } }; walk(S.scenes);
+  const srcs = new Set(); if (S.outro && S.outro.img) srcs.add(S.outro.img);
+  const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { for (const k in o) { if ((k === 'img' || k === 'avatar') && typeof o[k] === 'string') srcs.add(o[k]); else walk(o[k]); } } }; walk(S.scenes);
   await Promise.all([...srcs].map(src => new Promise(res => { const im = new Image(); im.onload = () => { IMG[src] = im; res(); }; im.onerror = () => { console.warn('no carga', src); res(); }; im.src = src; })));
   await Promise.all(['400 20px ISans', '700 20px ISans', '400 20px GMono', '700 20px GMono', '400 20px JBM', '700 20px JBM', '400 20px Marker', '400 20px ISerif', 'italic 400 20px ISerif', '700 20px Bricolage', '700 20px BigSh', '400 20px Round', '600 20px Round', '800 20px Round', '500 20px Fred', '700 20px Fred'].map(f => document.fonts.load(f)));
   window.RENDER(S.poster ?? 1.2); return true;

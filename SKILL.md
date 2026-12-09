@@ -175,6 +175,9 @@ Jazz suave sintetizado (piano eléctrico, contrabajo caminando y escobillas, en 
 ## Subtítulos
 Grupos cortos que se cortan en pausas y en la puntuación. Caja negra semitransparente con esquinas redondeadas, pegada al texto, que crece con cada palabra; letras blancas. Cada palabra entra subiendo justo cuando se dice, y al final del grupo las palabras salen bajando una tras otra. **La palabra que se dice va en blanco pleno**; las demás, en blanco apenas atenuado (opacidad 0.8). Sin colores ni subrayados. En pantalla se ve lo de la derecha de `{voz|pantalla}`.
 
+## Cierre de anuncios (publicidad, demos de producto, clientes)
+En vez del cierre de SFESS usa `"outro":{"kind":"promo","url":"…","cta":"Pruébalo gratis hoy","sub":"…","img":"caps/…png"}` y `"brand":{"qr_url":"https://…"}`: se escribe la URL en una barra de navegador, el cursor da clic, la página real crece a pantalla completa, la cámara se aleja y entra la tarjeta con el QR y el llamado ("Visítalos ya", "Contrátalos", "Pruébalo gratis", según el video). En anuncios pon también `"watermark": false`.
+
 ## Cierre de marca (automático, 8 s)
 1. El fondo se pinta de caqui con brochazos ASCII.
 2. **SFESS se pinta letra por letra** con brocha, salpicaduras y chorreados; luego se seca la sombra 3D, pasa un brillo y el color sigue cambiando en una ola.

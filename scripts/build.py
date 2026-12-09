@@ -48,6 +48,7 @@ def main(proj):
         sc['start'] = 0.0 if i == 0 else round(max(0, paras[p]['s'] - .12), 3)
     last_word = words[-1]['e'] if words else W['duration']
     outro = spec.get('outro', {}); outro.setdefault('dur', 8.0)
+    if outro.get('img') and not outro['img'].startswith(('http', '../', 'data:')): outro['img'] = '../' + outro['img']
     outro['start'] = round(outro.get('start', last_word + outro.get('gap', .7)), 3)
     for i, sc in enumerate(scenes):
         sc['end'] = scenes[i + 1]['start'] if i + 1 < len(scenes) else outro['start']
@@ -188,7 +189,7 @@ def main(proj):
     for g in subs:  # limpia marcas de énfasis
         for x in g['words']: x['w'] = re.sub(r'[*~^]', '', x['w'])
     # --- eventos para el sonido ---
-    ev = {'duration': round(outro['start'] + outro['dur'], 3), 'outro': outro['start'], 'transitions': [s['start'] for s in scenes[1:]], 'typing': [], 'pops': [], 'impacts': []}
+    ev = {'duration': round(outro['start'] + outro['dur'], 3), 'outro': outro['start'], 'outroKind': outro.get('kind', 'sfess'), 'transitions': [s['start'] for s in scenes[1:]], 'typing': [], 'pops': [], 'impacts': []}
     for sc in scenes:
         S0 = sc['start']
         for p in sc.get('punch', []): ev['impacts'].append(S0 + p)

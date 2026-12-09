@@ -53,6 +53,7 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `DEVICES` | Registro de aparatos: cada uno define layout(sc), chrome() y glass(). Para un aparato nuevo (tablet, reloj, TV) agrega una entrada aquí y una línea DRAW.nombre. | Crear un aparato nuevo reutilizable. | `engine/components/devices.js` |
 | `browserBar` | Barra de navegador (pestaña, candado, URL que se puede escribir) para dentro de cualquier pantalla. | Al crear aparatos que muestran una web. | `engine/components/devices.js` |
 | `insets` | Tipo link: dirección oficial grande + código QR que se arma módulo a módulo + pasos numerados (dónde picarle, qué escribir). Panel que sube desde abajo hasta la mitad de la pantalla sobre la escena (que se oscurece y se hunde un poco). Dentro entran documentos en abanico o un dato. Tipos: doc (hojas con título, renglones y una línea marcada), stat (cifra grande con fuente), list (filas numeradas), quote (cita con autor), image (una captura). Sale bajando. | Cada vez que la voz da un ejemplo, un dato, una fecha o una cita. Funciona en cualquier escena: agrega "insets" a la escena. Úsalo en vez de cortar a otra escena para un dato suelto. | `engine/components/insets.js` |
+| `promo-outro` | Cierre para PUBLICIDAD (reemplaza el cierre de SFESS): aparece una barra de navegador, la URL se escribe letra por letra, el cursor da clic, la página real crece hasta llenar la pantalla, la cámara se aleja y la página queda como ventana mientras entra la tarjeta del QR con el llamado a la acción ("Pruébalo gratis hoy", "Visítalos ya", "Contrátalos"). | Siempre en anuncios, demos de producto y videos de una marca o cliente. En el spec: "outro":{"kind":"promo","url":"agente.sfess.com","cta":"Pruébalo gratis hoy","sub":"Empieza gratis, sin tarjeta","img":"caps/hero.png"} (+ "brand":{"qr_url":"https://…"}). | `engine/components/promo.js` |
 | `ctas` | Llamado a la acción en tarjeta redondeada que entra deslizando arriba a la izquierda (no tapa subtítulos): texto corto, línea secundaria opcional e icono oficial opcional. Sale solo. | En los primeros segundos ("quédate al final: te regalo…", "comenta X") y antes del cierre. Máximo 2 por video. Agrega "ctas" a cualquier escena. | `engine/components/roadmap.js` |
 
 ## Ejemplos
@@ -271,6 +272,12 @@ browserBar(c, x, y, w, escala, sc, t)
 
 ```json
 {"type":"story","palette":"sepia","items":[{"kind":"window","x":0.72,"y":0.35,"s":1},{"kind":"desk","x":0.42,"y":0.82,"s":1.1},{"kind":"person","pose":"write","hair":"wild","mustache":true,"x":0.38,"y":0.84,"at":0.3},{"kind":"caption","text":"Berna, Suiza · 1907","x":0.06,"y":0.1,"at":0.2},{"kind":"bubble","text":"¿Y si caigo?","x":0.5,"y":0.3,"at":"pensó"}],"cam":[{"at":0,"x":0.5,"y":0.5,"z":1},{"at":"escritorio","x":0.42,"y":0.6,"z":1.35}]}
+```
+
+### promo-outro
+
+```json
+{"outro":{"kind":"promo","url":"agente.sfess.com","cta":"Pruébalo gratis hoy","sub":"Toda tu empresa en un solo lugar","img":"caps/ok/hero.png","dur":8}}
 ```
 
 ### roadmap
