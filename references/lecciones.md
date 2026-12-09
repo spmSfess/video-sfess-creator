@@ -15,3 +15,8 @@ Después de cada video agrega 2–3 líneas: qué funcionó, qué se vio mal y q
 - Funcionó: capturas oficiales con QR y pasos; código real por archivo; "Paso n de 5" arriba.
 - Se vio mal: títulos invisibles en el look oscuro (bug del tema); tres escenas de código seguidas; voz local con anglicismos mal dichos.
 - Mejorar: alternar código con otra escena cada dos; ampliar references/pronunciacion.json; personajes distintos en cada video.
+
+## 2026-12-10 · AWS Amplify gratis y sin tarjeta
+- Funcionó: datos verificados en la página oficial y el anuncio (frase "no credit card required" resaltada); acuarela para un tema técnico se ve distinta; formas nuevas (nube, candado).
+- Se vio mal: el personaje de la portada se encimaba con el título (layout full); las capturas de AWS necesitan permitir *.awsstatic.com para tener estilos.
+- Mejorar: en layout full, deja libre la mitad izquierda; verifica con capture.js que no salga "AVISO SIN ESTILOS" antes de usar una captura.
