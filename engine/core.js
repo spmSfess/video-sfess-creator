@@ -229,8 +229,23 @@ const POLY = (() => {
   const octE = []; for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) if (!(Math.floor(i / 2) === Math.floor(j / 2))) octE.push([i, j]);
   return [{ v: ico, e: icoE }, { v: cube, e: cubeE }, { v: oct, e: octE }];
 })();
+/* fondo de portada: degradado sobrio por look + halo detrás del visual + grano fino (nunca colores al azar) */
+const HERO = { ingenieria: ['#FBFCFE', '#E6ECF6', '#7C98FF'], editorial: ['#FBF7F0', '#EEE3D2', '#C98A5B'], noche: ['#161B36', '#090C18', '#8EA2FF'],
+  natural: ['#FAFBF6', '#E5ECE1', '#6FA58A'], tecno: ['#12161D', '#06080B', '#C6F432'] };
+let HEROGRAIN = null;
+function heroBg(c, sc, t) {
+  const [a, b, glow] = sc.heroColors || HERO[S.look] || HERO.ingenieria, g = c.createLinearGradient(0, 0, W * .35, H);
+  g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const gx = (sc.layout === 'center' || sc.layout === 'top' || VERT) ? W / 2 : W * .7, gy = sc.layout === 'top' || VERT ? H * .3 : H * .45, br = Math.max(W, H) * .5;
+  const r = c.createRadialGradient(gx, gy, 0, gx, gy, br); r.addColorStop(0, alpha(glow, .16 + .03 * Math.sin(t * .8))); r.addColorStop(1, alpha(glow, 0)); c.fillStyle = r; c.fillRect(0, 0, W, H);
+  if (!HEROGRAIN) { HEROGRAIN = document.createElement('canvas'); HEROGRAIN.width = HEROGRAIN.height = 256; const q = HEROGRAIN.getContext('2d');
+    for (let i = 0; i < 5000; i++) { q.fillStyle = `rgba(${hash(i) > .5 ? 255 : 0},${hash(i) > .5 ? 255 : 0},${hash(i) > .5 ? 255 : 0},${hash(i * 7.1) * .05})`; q.fillRect(hash(i * 1.3) * 256, hash(i * 2.9) * 256, 1, 1); } }
+  c.fillStyle = c.createPattern(HEROGRAIN, 'repeat'); c.fillRect(0, 0, W, H);
+  const v = c.createRadialGradient(W / 2, H / 2, H * .5, W / 2, H / 2, H * 1.1); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, alpha(S.theme === 'oscuro' ? '#000000' : '#1E2430', .12)); c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
 function background(c, sc, t, cam) {
-  if (NOBG) return;   // escenario 3D: el fondo lo pone el orquestador, la escena va transparente
+  if (NOBG) return;
+  if (sc.type === 'hook' || sc.hero) { heroBg(c, sc, t); return; }   // escenario 3D: el fondo lo pone el orquestador, la escena va transparente
   const sm =SCREENS.has(sc.type) ? (SHADERS[sc.bg] != null ? sc.bg : (S.codeBg || 'aurora')) : null;  // shader SOLO detrás de pantallas
   if (sm && SHADERS[sm] != null && shaderBg(c, sm, t + (sc.idx || 0) * 13.7, cam ? cam.x - W / 2 : 0, cam ? cam.y - H / 2 : 0, sc.bgColors)) return;
   if (S.art === 'acuarela' && typeof watercolor === 'function') { const pal = { ...(PAL[S.paperPalette || sc.palette || 'sepia'] || PAL.sepia) }; const bg = watercolor({ ...sc, palette: S.paperPalette || sc.palette }, pal), px = cam ? (cam.x - W / 2) * .12 : 0, py = cam ? (cam.y - H / 2) * .12 : 0; c.drawImage(bg, -px - 40, -py - 40, W + 80, H + 80); return; }

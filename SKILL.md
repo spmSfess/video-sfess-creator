@@ -37,7 +37,7 @@ Hay una biblioteca de personajes (dueña de negocio, dev joven, cafetera, señor
 - El pelo nunca tapa la cara: la parte de atrás va detrás de la cabeza y el fleco queda arriba de las cejas. Revisa la hoja de contactos de cerca: ojos, cejas y boca deben verse.
 
 ## Iconos solo oficiales
-Logos e iconos de marcas: siempre los oficiales con `scripts/icono.py` (Simple Icons) o el press kit de la marca. Nunca dibujados ni recreados con IA. Ver `references/iconos.md`.
+Logos e iconos de marcas: siempre los oficiales con `scripts/icono.py` (Simple Icons o `assets/logos/`, p. ej. `aws-logo`) o el press kit de la marca; cada logo oficial nuevo se guarda en `assets/logos/` con su fuente. Nunca dibujados ni recreados con IA. Ver `references/iconos.md`.
 
 ## Inicio que retiene: promesa, CTA y "lo que vas a ver"
 Estructura de los primeros 15 s (estilo de los grandes canales):
@@ -46,6 +46,12 @@ Estructura de los primeros 15 s (estilo de los grandes canales):
 3. **Roadmap (3–12 s):** escena `roadmap` "En este video" con los pasos numerados que suben uno a uno; el último puede ir tapado (`"tease": true`) para dejar la intriga del final.
 4. **Cada parte** lleva `"step": n` y aparece arriba "Paso n de N · título". Al empezar cada paso, la voz lo anuncia ("Paso dos: …").
 5. **Cumple la promesa** al final, antes del cierre: lo que se prometió en el CTA tiene que aparecer.
+
+## Calidad visual (obligatorio)
+- **Portada estética y sin personas** (salvo videos de historia): visual temático (iso, mapa, gráfica), "logo" oficial si el tema es una marca (`"logo":{"img":"icons/aws-logo.svg"}`), título grande. El fondo de portada lo pone el look (degradado sobrio con halo); nunca colores al azar.
+- **Nada quieto:** toda escena tiene una deriva de cámara lenta automática, pero además cada 3–4 s debe aparecer algo nuevo (resaltado, inset, foco de cámara, dato). `validar.py` avisa cuando una escena pasa más de 5 s sin novedades.
+- **Mapas y gráficas cuando el tema lo pide** (no a la fuerza): `map` (mapa vectorial estilo Mapbox con marcadores, países, arcos y vuelo de cámara) y `chart` (barras, líneas o áreas estilo Recharts con dato resaltado y fuente).
+- **El final se escucha completo:** la mezcla rellena la voz antes de normalizar; si cambias `sfx.py`, mide el volumen de los últimos 5 s del MP4 contra `voz.mp3`.
 
 ## Tipografía y títulos
 Sin subrayados en títulos ni textos: el concepto marcado con `*` solo cambia de color. Letra siempre redondeada (Nunito o Fredoka, según el look). **Nada de etiquetas pequeñas encima de los títulos grandes**: el campo `kicker` se ignora (salvo en `thumbnail` o con `"kickers": true`). Los dibujos de `story` llevan contorno a lápiz, volumen pintado y detalles (botones, orejas, mejillas, nariz); si agregas personajes u objetos, mantén ese nivel de detalle.

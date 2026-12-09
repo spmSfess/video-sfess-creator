@@ -1,7 +1,7 @@
 /** @componente hook
  *  @tipo escena
  *  @que Portada. Con "visual" dibuja un objeto del tema (cualquier escena: iso con formas temáticas, story de recortes, globe, whiteboard) que entra subiendo; layout split (visual a la derecha), full (visual a pantalla completa y título abajo), center o top (visual arriba, título centrado). Sin visual: hoja de ingeniería con objeto de alambre (layout sheet). El titular usa la tipografía del look.
- *  @cuando Siempre al inicio (gancho). Cada video debe tener un visual distinto y relacionado con el tema; evita repetir la hoja de alambre.
+ *  @cuando Siempre al inicio (gancho). Cada video debe tener un visual distinto y relacionado con el tema; evita repetir la hoja de alambre. Portada estética: sin personas (salvo historias), "logo" oficial opcional arriba del título, fondo del look (degradado con halo, nunca colores al azar).
  *  @ejemplo {"p":0,"type":"hook","num":1,"kicker":"Fundamentos","title":"¿Qué es una *expresión regular*?","sub":"Explicado en un minuto","measure":"60 s","punch":["regular"]}  ·  con visual: {"type":"hook","layout":"split","kicker":"Claude","title":"¿Qué es una *skill*?","visual":{"type":"iso","blocks":[{"id":"d","shape":"doc","x":0,"y":0,"label":"SKILL.md"}]}}
  */
 /** @componente section
@@ -128,15 +128,18 @@ function drawHook(c, sc, t) {
   if (vis) { const e = eo(lin(t, sc.visualAt ?? 0, 1.1)), dy = (1 - e) * 60 * U; c.save(); c.globalAlpha = e;
     if (lay === 'full') c.drawImage(vis, 0, dy);
     else if (lay === 'top') c.drawImage(vis, 0, 0, W, H, 0, -H * .2 + dy, W, H);
-    else if (lay === 'center') c.drawImage(vis, W * .1, H * .02 + dy, W * .8, H * .8);
+    else if (lay === 'center') c.drawImage(vis, W * .18, -H * .06 + dy, W * .64, H * .64);
     else c.drawImage(vis, W * .24, dy);
     c.restore();
     if (lay === 'full') { const g = c.createLinearGradient(0, H * .45, 0, H); const b = DARKBG ? '#0B1020' : P.bg0; g.addColorStop(0, alpha(b, 0)); g.addColorStop(1, alpha(b, .92)); c.fillStyle = g; c.fillRect(0, H * .45, W, H * .55); } }
   c.save(); applyCam(c, cam, t, sc);
   const center = lay === 'center' || lay === 'top';
   const x0 = center ? W / 2 : (VERT ? 90 : 150) * U;
-  let y = lay === 'full' ? H * .6 : lay === 'center' ? H * .62 : lay === 'top' ? H * .58 : H * .3;
+  let y = lay === 'full' ? H * .6 : lay === 'center' ? H * .56 : lay === 'top' ? H * .58 : H * .3;
   if (!vis && sc.hero !== false) wireHero(c, VERT ? W * .72 : W * .79, VERT ? H * .17 : H * .47, (VERT ? 170 : 250) * U, t, .2, sc.idx || 0);
+  // logo oficial arriba del título (p. ej. {"logo":{"img":"icons/aws-logo.svg","h":70}})
+  if (sc.logo && IMG[sc.logo.img]) { const im = IMG[sc.logo.img], lh = (sc.logo.h || 64) * U, lw = lh * im.width / im.height, e = eo(lin(t, sc.logo.t ?? .05, .6));
+    const ly = center ? H * .07 : y - lh - 24 * U; c.save(); c.globalAlpha = e; c.drawImage(im, center ? x0 - lw / 2 : x0, ly + (1 - e) * 20 * U, lw, lh); c.restore(); if (!center) y += 10 * U; }
   const idx = String(sc.num ?? 1).padStart(3, '0');
   if (sc.kicker) y += pill(c, (lay === 'sheet' ? `${idx}  /  ${sc.kicker}` : sc.kicker), x0, y, t, sc.kickerAt ?? .05, { color: sc.kickerColor, rule: 48, align: center ? 'center' : 'left' }) + 40 * U;
   if (sc.big) { const p = eo(lin(t, sc.bigAt ?? .2, .6)); c.save(); c.globalAlpha = p; type(c, LOOK.dw || 700, (VERT ? 220 : 240) * U, DISPLAY); c.fillStyle = COL(sc.bigColor || 'azul'); c.textAlign = center ? 'center' : 'left'; c.fillText(sc.big, x0, y + 200 * U + (1 - p) * 30 * U); c.restore(); y += 240 * U; }

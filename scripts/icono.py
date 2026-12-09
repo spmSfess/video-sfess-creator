@@ -53,7 +53,10 @@ def main():
         i = a.index('--color'); color = a[i + 1]; del a[i:i + 2]
     proj, names = a[0], a[1:]
     out = os.path.join(proj, 'icons'); os.makedirs(out, exist_ok=True)
+    logos = os.path.join(SK, 'assets', 'logos')
     for n in names:
+        if os.path.exists(os.path.join(logos, n + '.svg')):   # logos oficiales guardados (marcas que Simple Icons no tiene)
+            import shutil; shutil.copy(os.path.join(logos, n + '.svg'), os.path.join(out, n + '.svg')); print(f'icons/{n}.svg  (assets/logos, oficial)'); continue
         x = find(icons, n)
         if not x:
             print(f'NO ENCONTRADO: {n}. Prueba --buscar {n} o usa el press kit oficial de la marca.'); continue

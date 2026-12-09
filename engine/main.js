@@ -183,11 +183,21 @@ function overlays(t) {
 }
 /* modo acuarela: grano de papel y viñeta cálida sobre todo el cuadro (no sobre pantallas) */
 function artOverlay(t) {
-  if (S.art !== 'acuarela') return; let cur = S.scenes[0]; S.scenes.forEach(x => { if (t >= x.start) cur = x; }); if (SCREENS.has(cur.type)) return;
+  if (S.art !== 'acuarela') return; let cur = S.scenes[0]; S.scenes.forEach(x => { if (t >= x.start) cur = x; }); if (SCREENS.has(cur.type) || cur.type === 'hook') return;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .55; ctx.fillStyle = ctx.createPattern(paperTexture(), 'repeat'); ctx.fillRect(0, 0, W, H);
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; const v = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * 1.05); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(70,45,20,.18)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 
+/* ---------- deriva de cámara: nada se queda quieto (zoom y paneo lentos en toda escena; "drift": 0 lo apaga) ---------- */
+const offD = mk(), cd = offD.getContext('2d');
+function drift(cv, sc, t) {
+  const k = sc.drift ?? S.drift ?? 1; if (!k) return;
+  const p = clamp((t - sc.start) / Math.max(1, sc.end - sc.start)), e = p * p * (3 - 2 * p), dir = (sc.idx || 0) % 2 ? 1 : -1;
+  const z = 1 + .045 * k * e, dx = dir * 16 * U * k * (e - .5), dy = -8 * U * k * (e - .5);
+  cd.setTransform(1, 0, 0, 1, 0, 0); cd.clearRect(0, 0, W, H); cd.drawImage(cv, 0, 0);
+  const g = cv.getContext('2d'); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  g.translate(W / 2 + dx, H / 2 + dy); g.scale(z, z); g.translate(-W / 2, -H / 2); g.drawImage(offD, 0, 0); g.restore();
+}
 /* ---------- RENDER(t) ---------- */
 const TW0 = .4, TW1 = .55;
 window.RENDER = t => {
@@ -198,8 +208,8 @@ window.RENDER = t => {
   let a = -1, b = -1, p = 0;
   if (nx && t > nx.start - TW0) { a = i; b = i + 1; p = (t - (nx.start - TW0)) / (TW0 + TW1); }
   else if (i > 0 && t < sc[i].start + TW1) { a = i - 1; b = i; p = (t - (sc[i].start - TW0)) / (TW0 + TW1); }
-  if (a >= 0) { drawScene(ca, a, t); drawScene(cb, b, t); transition(sc[b].tr || TR[b % TR.length], clamp(p), offA, offB, sc[b]); }
-  else drawScene(ctx, i, t);
+  if (a >= 0) { drawScene(ca, a, t); drift(offA, sc[a], t); drawScene(cb, b, t); drift(offB, sc[b], t); transition(sc[b].tr || TR[b % TR.length], clamp(p), offA, offB, sc[b]); }
+  else { drawScene(ca, i, t); drift(offA, sc[i], t); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(offA, 0, 0); ctx.restore(); }
   artOverlay(t); overlays(t);
   if (t < o0 + .2) drawSubs(t);
   if (t >= o0) drawOutro(t - o0);

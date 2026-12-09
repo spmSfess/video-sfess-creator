@@ -110,12 +110,12 @@ def main(proj, voice=None, with_music=True):
     write(os.path.join(ad, 'music.wav'), music(dur) * .9 if with_music else np.zeros(n))
     mix = os.path.join(ad, 'mix.wav')
     if voice:
-        fc = ('[0:a]aresample=48000,highpass=f=70,loudnorm=I=-16:TP=-2,asplit=2[v][sc];'
+        fc = ('[0:a]aresample=48000,apad=pad_dur=30,highpass=f=70,loudnorm=I=-16:TP=-2,asplit=2[v][sc];'  # apad: loudnorm mira 3 s adelante y sin relleno se comía el final de la voz
               '[1:a]volume=0.32[m];[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md];'
-              '[2:a]volume=0.9[f];[v][md][f]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5[o]')
+              '[2:a]volume=0.9[f];[v][md][f]amix=inputs=3:normalize=0:duration=longest,volume=1.45,alimiter=limit=0.85:level=false[o]')  # sin loudnorm final: su lookahead dejaba en silencio los últimos 3 s
         cmd = ['ffmpeg', '-y', '-v', 'error', '-i', voice, '-i', os.path.join(ad, 'music.wav'), '-i', os.path.join(ad, 'sfx.wav'), '-filter_complex', fc, '-map', '[o]', '-ar', '48000', '-t', str(dur), mix]
     else:
-        fc = '[0:a]volume=0.8[m];[1:a]volume=0.9[f];[m][f]amix=inputs=2:normalize=0,loudnorm=I=-18:TP=-1.5[o]'
+        fc = '[0:a]volume=0.8[m];[1:a]volume=0.9[f];[m][f]amix=inputs=2:normalize=0,volume=1.4,alimiter=limit=0.85:level=false[o]'
         cmd = ['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(ad, 'music.wav'), '-i', os.path.join(ad, 'sfx.wav'), '-filter_complex', fc, '-map', '[o]', '-ar', '48000', '-t', str(dur), mix]
     subprocess.run(cmd, check=True); print('->', mix, '(sin voz: solo música y efectos)' if not voice else '')
 

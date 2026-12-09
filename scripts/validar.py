@@ -88,6 +88,27 @@ def main(proj):
         if s.get('codeFile') and s.get('lines') and os.path.exists(os.path.join(proj, s['codeFile'])):
             nl = len(open(os.path.join(proj, s['codeFile']), encoding='utf-8').read().splitlines())
             if s['lines'][1] > nl: err(f'escena {n}: lines {s["lines"]} pero {s["codeFile"]} tiene {nl} líneas')
+    # huecos: segundos sin que aparezca nada nuevo en una escena (con words.json, aproximado por posición de la palabra)
+    wj = os.path.join(proj, 'words.json')
+    if os.path.exists(wj):
+        PD = {q['i']: q['e'] - q['s'] for q in json.load(open(wj, encoding='utf-8')).get('paragraphs', [])}
+        for n, s in enumerate(S):
+            i = s.get('p'); dur = PD.get(i)
+            if dur is None or i is None or not (0 <= i < len(paras)): continue
+            ws = txt[i].split(); ts = [0.0, dur]
+            def tiempos(o):
+                if isinstance(o, dict):
+                    for k, v in o.items():
+                        if (k == 'at' or k.endswith('At')) and isinstance(v, str):
+                            q = norm(v.split('+')[0]).split()
+                            for j in range(len(ws)):
+                                if ws[j:j + len(q)] == q: ts.append(dur * j / max(1, len(ws))); break
+                        elif (k == 'at' or k == 't') and isinstance(v, (int, float)): ts.append(float(v))
+                        else: tiempos(v)
+                elif isinstance(o, list):
+                    for x in o: tiempos(x)
+            tiempos(s); ts = sorted(ts); gap = max(b - a for a, b in zip(ts, ts[1:]))
+            if gap > 5 and s.get('type') not in ('terminal', 'code'): avi(f'escena {n} ({s.get("type")}): ~{gap:.0f} s sin nada nuevo; agrega un inset, un resaltado, un movimiento de cámara o divide la escena')
     if S and S[0].get('type') == 'hook' and not S[0].get('visual'): avi('la portada no tiene "visual" temático')
     if iso_total and iso_cubos == iso_total: avi('el isométrico usa solo cubos: pon "shape" con objetos del tema')
     if ctas > 2: avi(f'{ctas} CTA: máximo 2 (uno al inicio y otro al final)')

@@ -8,7 +8,7 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 
 | Componente | Qué es | Cuándo | Archivo |
 |---|---|---|---|
-| `hook` | Portada. Con "visual" dibuja un objeto del tema (cualquier escena: iso con formas temáticas, story de recortes, globe, whiteboard) que entra subiendo; layout split (visual a la derecha), full (visual a pantalla completa y título abajo), center o top (visual arriba, título centrado). Sin visual: hoja de ingeniería con objeto de alambre (layout sheet). El titular usa la tipografía del look. | Siempre al inicio (gancho). Cada video debe tener un visual distinto y relacionado con el tema; evita repetir la hoja de alambre. | `engine/components/basic.js` |
+| `hook` | Portada. Con "visual" dibuja un objeto del tema (cualquier escena: iso con formas temáticas, story de recortes, globe, whiteboard) que entra subiendo; layout split (visual a la derecha), full (visual a pantalla completa y título abajo), center o top (visual arriba, título centrado). Sin visual: hoja de ingeniería con objeto de alambre (layout sheet). El titular usa la tipografía del look. | Siempre al inicio (gancho). Cada video debe tener un visual distinto y relacionado con el tema; evita repetir la hoja de alambre. Portada estética: sin personas (salvo historias), "logo" oficial opcional arriba del título, fondo del look (degradado con halo, nunca colores al azar). | `engine/components/basic.js` |
 | `section` | Capítulo o remate: número de sección en contorno, regla graduada que se traza y título. | Para separar partes de un video largo o para la frase final antes del cierre. | `engine/components/basic.js` |
 | `bullets` | Lista numerada estilo técnico (01, 02…) con líneas divisorias que se trazan; cada punto entra cuando la voz lo dice. | Trucos, pasos, ventajas. Máx. 4 en horizontal, 3 en vertical. | `engine/components/basic.js` |
 | `stat` | Cifra grande que cuenta hacia arriba, con unidad, etiqueta y fuente. | Un dato duro con fuente (benchmark, severidad, usuarios). | `engine/components/basic.js` |
@@ -18,6 +18,7 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `flow` | Diagrama de nodos con flechas que se dibujan. | Procesos lineales simples (si es arquitectura, mejor iso). | `engine/components/basic.js` |
 | `image` | Imagen propia con movimiento Ken Burns y pie de foto. | Solo imágenes que dio la persona o capturas propias. | `engine/components/basic.js` |
 | `browser` | Visor de páginas reales (captura de capture.js) dentro de una ventana de navegador: zoom con cámara a objetivos, scroll, escritura con la cámara siguiendo cada letra, resaltado con anotación y cursor con clic. | Mostrar una web, repo, documentación o anuncio real. | `engine/components/browser.js` |
+| `chart` | Gráfica animada estilo Recharts: barras redondeadas que crecen, líneas suaves que se trazan con puntos, o áreas con degradado; ejes y guías finas, valores sobre cada dato, una barra o punto resaltado con globo de dato, y fuente abajo. Cada dato puede entrar cuando la voz lo dice. | Comparar cifras (precios, planes, crecimiento, encuestas) o mostrar una tendencia en el tiempo. Datos siempre reales y con "source". | `engine/components/chart.js` |
 | `clocks` | Comparador de relojes: dos esferas técnicas lado a lado (p. ej. Tierra vs. satélite) con aguja que barre, contador digital de la diferencia acumulada (µs, ns…) y cuña que muestra el adelanto o atraso (exagerado para que se vea). Las fases cambian al ritmo de la voz: cada una tiene su valor final, su etiqueta y su color. | Dilatación del tiempo, relojes desincronizados, latencias, cualquier "este tiempo vs. aquel tiempo". | `engine/components/clocks.js` |
 | `code` | Editor con resaltado de sintaxis. Modo escribir (la cámara sigue la escritura) o código real de un archivo (codeFile + lines) con notas explicativas junto a las líneas resaltadas. | Enseñar código: tutorial desde cero o explicar el código real de un repo. | `engine/components/code.js` |
 | `phone` | Teléfono realista genérico (marco de aluminio, cámara perforada, botones, barra de estado, indicador de inicio, reflejo). Mismo visor que browser: typing, cam, highlight; el cursor es un dedo con onda al tocar. | Apps y webs móviles; videos verticales. Captura con capture.js --mobile. | `engine/components/devices.js` |
@@ -25,6 +26,7 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `monitor` | Monitor de escritorio con pie, navegador adentro. Mismo visor que browser. | Dashboards, herramientas de escritorio. | `engine/components/devices.js` |
 | `globe` | Planeta de alambre (meridianos y paralelos) que gira, con planos orbitales y satélites en movimiento (se ocultan detrás del planeta), un receptor en la superficie, señales con pulsos que viajan del satélite al receptor, cota de altura, órbita elíptica opcional con perigeo/apogeo y cámara con keyframes. Estilo plano técnico. | Todo lo de espacio y satélites: GPS, órbitas, comunicaciones, estaciones, señales que viajan. | `engine/components/globe.js` |
 | `iso` | Isométrico 3D: piezas con forma del tema ("shape": doc, docs, folder, server, database, phone, laptop, monitor, chat, person, window, gear, cloud, lock, box; sin shape = bloque) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader). | Explicar cómo funciona algo por dentro: arquitectura, flujo de datos, pipelines. Elige en el plan una forma que se parezca a lo que se explica (un documento es "doc", no un cubo). Si falta una forma, agrégala a ISO_SHAPES con su tarjeta. | `engine/components/iso.js` |
+| `map` | Mapa vectorial del mundo estilo Mapbox (Natural Earth, proyección Natural Earth): océano, países con bordes finos, retícula tenue; cámara que vuela a un lugar (lon, lat, zoom); países resaltados que se pintan al nombrarse; marcadores con pulso y etiqueta; arcos animados entre dos puntos (rutas, envíos, latencia); leyenda opcional. Claro u oscuro según el look. | Cuando el tema tiene geografía real: regiones de un servicio, dónde pasó algo, rutas, países con un dato. No lo fuerces si no hay lugares. | `engine/components/map.js` |
 | `story` | Escena ilustrada estilo recortes de papel y acuarela para contar historias: fondo de acuarela con textura de papel, personajes y objetos recortados (borde blanco, sombra, sombreado a lápiz) que entran como títeres de papel, se mueven por keyframes, con poses (stand, sit, write, think, point, wave, present, walk, fall), ropa (suit, shirt, hoodie, apron, blouse, sweater), peinados que nunca tapan la cara (short, bun, long, ponytail, curly, wild, buzz, bald), ojos con iris y parpadeo, cejas, nariz, boca que habla (talk), lentes, barba, aretes, escenarios (logo con icono oficial "img", desk, chair, window, clocktower con reloj que avanza, clock, city, train, sun, moon, stars, planet, bulb, note, bubble, caption, arrow, door, roof) y cámara con paralaje por profundidad. | Historias y aprendizaje: recrear el momento real en que pasó algo (quién, dónde, qué estaba haciendo), metáforas narradas y experimentos mentales. Siempre con hechos verificados. | `engine/components/paper.js` |
 | `roadmap` | "En este video vas a ver…" al estilo de los grandes canales: título grande, camino que se traza y tarjetas redondeadas numeradas (paso 1, 2, 3…) que suben una a una cuando la voz las nombra, cada una con un icono oficial o una mini escena opcional. El último paso puede ir tapado ("tease": true) para dejar la intriga del final. Los pasos alimentan el indicador "Paso 2 de 3" que se ve arriba al centro en las escenas con "step". | Justo después del gancho (segundos 3 a 10) en videos de explicación, tutoriales y listas. Luego marca cada escena con "step": n para que el espectador sepa dónde va. | `engine/components/roadmap.js` |
 | `terminal` | Terminal simulada: comandos que se escriben con la cámara (resorte) siguiendo el cursor y salida coloreada; se aleja al salir el resultado. Fondo shader detrás. | Instalar y usar herramientas. Rotula "(ejemplo)" si la salida es ilustrativa. | `engine/components/terminal.js` |
@@ -179,6 +181,12 @@ stamp(c, "Parcheado", x, y, t, t0, "verde")
 {"type":"browser","img":"caps/x.png","cam":[{"at":"palabra","focus":"objetivo"}],"typing":[{"at":0.3,"target":"buscador","text":"ripgrep"}],"highlight":[{"at":"palabra","target":"objetivo","label":"Qué hace"}],"cursor":[{"at":"clic","target":"boton","click":true}]}
 ```
 
+### chart
+
+```json
+{"type":"chart","kind":"bar","title":"Precio por *mes*","unit":"USD","data":[{"label":"Básico","value":0,"at":"cero"},{"label":"Pro","value":20,"at":"veinte"},{"label":"Pro Plus","value":45,"at":"cuarenta"}],"highlight":{"index":0,"at":"gratis","note":"$0, sin límite de tiempo"},"source":"aws.amazon.com/amplify/pricing"}
+```
+
 ### clocks
 
 ```json
@@ -237,6 +245,12 @@ browserBar(c, x, y, w, escala, sc, t)
 
 ```json
 {"type":"iso","title":"Las *3 piezas*","blocks":[{"id":"a","shape":"doc","x":0,"y":0,"w":1.4,"label":"SKILL.md"},{"id":"b","shape":"server","x":3,"y":0,"label":"API"}],"_":[{"label":"Recorrido","sub":"carpetas","at":"recorrido"}],"links":[{"from":"a","to":"b","label":"archivos"}],"focus":[{"at":"recorrido","id":"a"},{"at":"final","id":null}]}
+```
+
+### map
+
+```json
+{"type":"map","title":"Regiones de *AWS Amplify*","view":{"lon":-40,"lat":25,"zoom":1.3},"cam":[{"at":"Latinoamérica","lon":-75,"lat":10,"zoom":2.4}],"countries":[{"name":"Mexico","color":"coral","at":"Latinoamérica"}],"markers":[{"lon":-77.5,"lat":38.9,"label":"N. Virginia","at":"regiones"}],"arcs":[{"from":[-99.1,19.4],"to":[-77.5,38.9],"at":"cercana","label":"la más cercana"}]}
 ```
 
 ### story

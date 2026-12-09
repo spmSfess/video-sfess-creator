@@ -162,7 +162,7 @@ def main(proj):
             st = sc.get('typeAt', .4); ev['typing'].append([S0 + st, S0 + st + type_dur(sc.get('code', ''), sc.get('cps', 28)), sc.get('cps', 28)])
         for ty in sc.get('typing', []):
             ev['typing'].append([S0 + ty['t'], S0 + ty['t'] + type_dur(ty['text'], ty.get('cps', 14)), ty.get('cps', 14)])
-        for hl in sc.get('highlight', []): ev['pops'].append(S0 + hl.get('t', 0))
+        for hl in (sc.get('highlight') if isinstance(sc.get('highlight'), list) else []): ev['pops'].append(S0 + hl.get('t', 0))
         for it in sc.get('items', []):
             if isinstance(it, dict) and 't' in it: ev['pops'].append(S0 + it['t'])
         if sc.get('stamp'): ev['impacts'].append(S0 + sc.get('stampAt', 1.6) + .3)
