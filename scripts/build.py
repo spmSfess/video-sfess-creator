@@ -122,6 +122,16 @@ def main(proj):
     import qrcode
     q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0); q.add_data(brand.get('qr_url') or 'https://' + brand['url']); q.make(fit=True)
     qr = [[1 if v else 0 for v in row] for row in q.get_matrix()]
+    # QR para cualquier enlace en escenas o paneles: {"qr":"https://nodejs.org"} -> matriz en "qrm"
+    def add_qr(o):
+        if isinstance(o, dict):
+            if isinstance(o.get('qr'), str):
+                qq = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0); qq.add_data(o['qr']); qq.make(fit=True)
+                o['qrm'] = [[1 if v else 0 for v in row] for row in qq.get_matrix()]
+            for v in o.values(): add_qr(v)
+        elif isinstance(o, list):
+            for x in o: add_qr(x)
+    add_qr(scenes)
     # --- subtítulos: grupos cortos que respetan pausas y puntuación ---
     maxc = 22 if fmt == 'vertical' else 38
     subs = []; cur = []
@@ -158,7 +168,7 @@ def main(proj):
         if sc.get('stamp'): ev['impacts'].append(S0 + sc.get('stampAt', 1.6) + .3)
     json.dump(ev, open(os.path.join(proj, 'events.json'), 'w'), indent=1)
     # --- salida ---
-    out = {'w': w, 'h': h, 'fps': spec.get('fps', 30), 'theme': spec.get('theme', 'claro'), 'bg': spec.get('bg', '2d'),
+    out = {'w': w, 'h': h, 'fps': spec.get('fps', 30), 'theme': spec.get('theme'), 'bg': spec.get('bg', '2d'),
            'style': spec.get('style', 'educativo'), 'subStyle': spec.get('subStyle'), 'codeBg': spec.get('codeBg', 'aurora'), 'look': spec.get('look', 'ingenieria'), 'art': spec.get('art', 'motion'), 'paperPalette': spec.get('paperPalette'), 'progress': spec.get('progress', fmt == 'vertical'), 'watermark': spec.get('watermark', True),
            'brand': brand, 'qr': qr, 'scenes': scenes, 'subs': subs if spec.get('subs', True) else [], 'outro': outro,
            'duration': ev['duration'], 'poster': spec.get('poster', 1.2)}

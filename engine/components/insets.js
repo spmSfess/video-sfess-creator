@@ -1,8 +1,8 @@
 /** @componente insets
  *  @tipo ayudante
- *  @que Panel que sube desde abajo hasta la mitad de la pantalla sobre la escena (que se oscurece y se hunde un poco). Dentro entran documentos en abanico o un dato. Tipos: doc (hojas con título, renglones y una línea marcada), stat (cifra grande con fuente), list (filas numeradas), quote (cita con autor), image (una captura). Sale bajando.
+ *  @que Tipo link: dirección oficial grande + código QR que se arma módulo a módulo + pasos numerados (dónde picarle, qué escribir). Panel que sube desde abajo hasta la mitad de la pantalla sobre la escena (que se oscurece y se hunde un poco). Dentro entran documentos en abanico o un dato. Tipos: doc (hojas con título, renglones y una línea marcada), stat (cifra grande con fuente), list (filas numeradas), quote (cita con autor), image (una captura). Sale bajando.
  *  @cuando Cada vez que la voz da un ejemplo, un dato, una fecha o una cita. Funciona en cualquier escena: agrega "insets" a la escena. Úsalo en vez de cortar a otra escena para un dato suelto.
- *  @ejemplo {"type":"iso", "insets":[{"at":"octubre","d":3.2,"kind":"doc","label":"Fuente","title":"Agent Skills","docs":[{"title":"Anuncio","meta":"Octubre 2025","mark":"Skills en Claude"},{"title":"Estándar abierto","meta":"Diciembre 2025","mark":"Estándar abierto"}]}, {"at":"usan","d":2.4,"kind":"stat","value":"3","unit":"niveles","label":"Carga progresiva","source":"Documentación de Anthropic"}]}
+ *  @ejemplo {"type":"iso", "insets":[{"at":"oficial","d":5,"kind":"link","title":"Descarga Node.js","url":"nodejs.org/es/download","qr":"https://nodejs.org/es/download","items":["Elige *LTS*","Descarga el instalador","Siguiente → Finalizar"]}, {"at":"octubre","d":3.2,"kind":"doc","label":"Fuente","title":"Agent Skills","docs":[{"title":"Anuncio","meta":"Octubre 2025","mark":"Skills en Claude"},{"title":"Estándar abierto","meta":"Diciembre 2025","mark":"Estándar abierto"}]}, {"at":"usan","d":2.4,"kind":"stat","value":"3","unit":"niveles","label":"Carga progresiva","source":"Documentación de Anthropic"}]}
  */
 function insetPaper(c, x, y, w, h, d, t0, t, k) {
   const p = eo(lin(t, t0, .55)); if (p <= 0) return;
@@ -31,11 +31,11 @@ function drawInsets(c, sc, t) {
     shadow(c, true, 80, 30, 'rgba(6,9,18,.45)'); rrect(c, px, py, pw, ph, 26 * U); c.fillStyle = bg; c.fill(); shadow(c, false);
     // cabecera del panel: asa + etiqueta mono + regla
     c.fillStyle = alpha(ink, .18); rrect(c, W / 2 - 34 * U, py + 14 * U, 68 * U, 6 * U, 3 * U); c.fill();
-    const hx = px + 44 * U, hy = py + 40 * U; DARKBG = dark; pill(c, o.label || ({ doc: 'Ejemplo', stat: 'Dato', list: 'En concreto', quote: 'Cita', image: 'Ejemplo' }[o.kind] || 'Ejemplo'), hx, hy, t, t0 + .2, { color: o.color || 'azul' });
+    const hx = px + 44 * U, hy = py + 40 * U; DARKBG = dark; pill(c, o.label || ({ doc: 'Ejemplo', stat: 'Dato', list: 'En concreto', quote: 'Cita', image: 'Ejemplo', link: 'Página oficial' }[o.kind] || 'Ejemplo'), hx, hy, t, t0 + .2, { color: o.color || 'azul' });
     c.strokeStyle = alpha(ink, .1); c.lineWidth = 1; c.beginPath(); c.moveTo(px + 30 * U, hy + 52 * U); c.lineTo(px + pw - 30 * U, hy + 52 * U); c.stroke();
     const bx = px + 44 * U, by = hy + 76 * U, bw = pw - 88 * U, bh = py + ph - by - 36 * U; c.beginPath(); c.rect(px, hy + 54 * U, pw, ph - (hy + 54 * U - py)); c.clip();
-    if (o.title && o.kind !== 'stat') richText(c, o.title, bx, by + 40 * U, t, { size: 40 * U, maxW: bw, t0: t0 + .3, color: ink });
-    const ty = by + (o.title && o.kind !== 'stat' ? 76 * U : 0), th = bh - (ty - by);
+    if (o.title && o.kind !== 'stat' && o.kind !== 'link') richText(c, o.title, bx, by + 40 * U, t, { size: 40 * U, maxW: bw, t0: t0 + .3, color: ink });
+    const ty = by + (o.title && o.kind !== 'stat' && o.kind !== 'link' ? 76 * U : 0), th = bh - (ty - by);
     if (o.kind === 'stat') {
       const p = eo(lin(t, t0 + .35, .5)); c.globalAlpha = p; type(c, LOOK.dw || 700, (VERT ? 170 : 190) * U, DISPLAY); c.fillStyle = COL(o.color || 'azul'); c.textAlign = 'center'; c.textBaseline = 'alphabetic';
       const vw = c.measureText(o.value || '').width; c.fillText(o.value || '', W / 2 - (o.unit ? 60 * U : 0), by + th * .55 + (1 - p) * 30 * U);
@@ -47,6 +47,15 @@ function drawInsets(c, sc, t) {
         type(c, 500, 22 * U, LABEL, .08); c.fillStyle = COL(o.color || 'azul'); c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(String(i + 1).padStart(2, '0'), bx + (1 - p) * 40 * U, iy + 24 * U); c.letterSpacing = '0px';
         richText(c, it, bx + 70 * U + (1 - p) * 40 * U, iy + 36 * U, t, { size: 34 * U, weight: 500, color: ink, maxW: bw - 80 * U, t0: t0 + .35 + i * .18, step: 0 });
         c.globalAlpha = p * .12; c.fillStyle = ink; c.fillRect(bx, iy + 64 * U, bw, 1); c.globalAlpha = 1; });
+    } else if (o.kind === 'link') { // enlace oficial + QR + pasos
+      const qs = Math.min(th * .92, (VERT ? bw * .6 : 330 * U)), qx = VERT ? W / 2 - qs / 2 : bx + bw - qs, qy = VERT ? ty + th - qs : ty + (th - qs) / 2, m = o.qrm;
+      if (m) { const n = m.length, pd = qs * .08, md = (qs - 2 * pd) / n, pq = eo(lin(t, t0 + .4, .5)); c.save(); c.globalAlpha = pq; shadow(c, true, 24, 8); rrect(c, qx, qy, qs, qs, 18 * U); c.fillStyle = '#FFFFFF'; c.fill(); shadow(c, false); c.fillStyle = '#0B0F19';
+        for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) { if (!m[r][k]) continue; const ts = t0 + .45 + (r + k) / (2 * n) * .7; if (t < ts) continue; c.fillRect(qx + pd + k * md, qy + pd + r * md, md + .6, md + .6); } c.restore(); }
+      const lw = VERT ? bw : bw - qs - 40 * U; let yy = ty + 10 * U;
+      type(c, 800, (VERT ? 40 : 44) * U, SANS); c.fillStyle = COL(o.color || 'azul'); c.textAlign = 'left'; c.textBaseline = 'top'; c.globalAlpha = eo(lin(t, t0 + .3, .4)); c.fillText(o.url || '', bx, yy, lw); c.globalAlpha = 1; yy += 80 * U;
+      (o.items || []).forEach((it, i) => { const p = eo(lin(t, t0 + .7 + i * .35, .45)); if (p <= 0) return; c.globalAlpha = p; c.fillStyle = COL(o.color || 'azul'); c.beginPath(); c.arc(bx + 20 * U, yy + i * 70 * U + 20 * U, 20 * U, 0, 7); c.fill();
+        type(c, 800, 22 * U, SANS); c.fillStyle = '#FFFFFF'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(i + 1), bx + 20 * U, yy + i * 70 * U + 21 * U);
+        richText(c, it, bx + 58 * U, yy + i * 70 * U + 32 * U, t, { size: 32 * U, weight: 600, color: ink, maxW: lw - 60 * U, t0: t0 + .7 + i * .35, step: 0 }); c.globalAlpha = 1; });
     } else if (o.kind === 'quote') {
       const qx = W / 2; type(c, 400, 160 * U, '"ISerif", serif'); c.fillStyle = alpha(COL(o.color || 'azul'), .35); c.textAlign = 'center'; c.fillText('“', qx, by + 90 * U);
       const qh = richText(c, o.text || '', qx, by + 150 * U, t, { size: 46 * U, weight: 400, fam: '"ISerif", serif', color: ink, align: 'center', maxW: bw * .9, t0: t0 + .35, step: .04 });

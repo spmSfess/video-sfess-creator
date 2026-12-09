@@ -3,7 +3,7 @@
 
   node capture.js --url https://github.com/owner/repo --out caps/repo.png \
      --find titulo=css:strong[itemprop=name] --find estrellas=text:Star --find readme=css:article.markdown-body \
-     [--mobile] [--width 1440 --height 900] [--max 6000] [--wait 1500] [--hide css:selector] [--scroll 0]
+     [--mobile] [--width 1440 --height 900] [--max 6000] [--wait 1500] [--hide css:selector] [--scroll 0] [--ua windows|mac]
 
   Escribe caps/repo.png (captura de página completa a 2x, o 3x en --mobile) y caps/repo.json:
   { url, url_display, title, vw, vh, dsf, pageH, targets:{nombre:{x,y,w,h}}, meta:{description, h1} }
@@ -20,7 +20,7 @@ const all = k => args.reduce((a, v, i) => (v === '--' + k ? a.concat(args[i + 1]
   const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: dsf, isMobile: mobile, hasTouch: mobile, locale: 'es-MX',
     colorScheme: args.includes('--dark') ? 'dark' : 'light',
-    userAgent: mobile ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' : undefined });
+    userAgent: get('ua') === 'windows' ? 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' : get('ua') === 'mac' ? 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' : mobile ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' : undefined });
   const page = await ctx.newPage();
   const failed = []; page.on('requestfailed', r => failed.push([r.resourceType(), r.url().slice(0, 90)]));
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });

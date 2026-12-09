@@ -1,6 +1,6 @@
 /** @componente roadmap
  *  @tipo escena
- *  @que "En este video vas a ver…" al estilo de los grandes canales: título grande, camino que se traza y tarjetas redondeadas numeradas (paso 1, 2, 3…) que suben una a una cuando la voz las nombra, cada una con un icono oficial o una mini escena opcional. El último paso puede ir tapado ("tease": true) para dejar la intriga del final. Los pasos alimentan el indicador "Paso 2 de 3" que se ve arriba en las escenas con "step".
+ *  @que "En este video vas a ver…" al estilo de los grandes canales: título grande, camino que se traza y tarjetas redondeadas numeradas (paso 1, 2, 3…) que suben una a una cuando la voz las nombra, cada una con un icono oficial o una mini escena opcional. El último paso puede ir tapado ("tease": true) para dejar la intriga del final. Los pasos alimentan el indicador "Paso 2 de 3" que se ve arriba al centro en las escenas con "step".
  *  @cuando Justo después del gancho (segundos 3 a 10) en videos de explicación, tutoriales y listas. Luego marca cada escena con "step": n para que el espectador sepa dónde va.
  *  @ejemplo {"type":"roadmap","title":"En este video","steps":[{"title":"Qué es una skill","at":"qué","img":"icons/claude.svg"},{"title":"Cómo la usa el agente","at":"cómo"},{"title":"La tuya, gratis","at":"final","tease":true}]}
  */
@@ -13,7 +13,7 @@
 function drawRoadmap(c, sc, t) {
   const cam = sceneCam(sc, t, { x: W / 2, y: H / 2, z: 1 + .02 * clamp(t / sc._dur) });
   background(c, { ...sc, bg: sc.bg || 'plain' }, t, cam); c.save(); applyCam(c, cam, t, sc);
-  const steps = sc.steps || [], n = steps.length || 1, ink = DARKBG ? '#F1F5F9' : P.ink;
+  const steps = sc.steps || [], n = steps.length || 1, dk = DARKBG || S.theme === 'oscuro', ink = dk ? '#F1F5F9' : P.ink;
   const tsize = (VERT ? 86 : 92) * U; richText(c, sc.title || 'En este video', W / 2, (VERT ? H * .16 : H * .2), t, { size: tsize, align: 'center', maxW: W * .86, t0: .05 });
   const ta = (s, i) => s.t ?? (.5 + i * .6);
   // posiciones: fila en horizontal, columna en vertical
@@ -27,7 +27,7 @@ function drawRoadmap(c, sc, t) {
     const p = lin(t, ta(s, i), .6); if (p <= 0) return; const e = eback(p), [x, y] = pos[i], cx = x - cw / 2, cy = y - ch / 2 + (1 - Math.min(1, e)) * 80 * U;
     const now = (sc.steps[i + 1] ? t < ta(sc.steps[i + 1], i + 1) : true) && t >= ta(s, i), col = COL(s.color || ['azul', 'coral', 'verde', 'violeta', 'ambar'][i % 5]);
     c.save(); c.globalAlpha = clamp(p * 2);
-    shadow(c, true, now ? 50 : 30, now ? 18 : 10, 'rgba(15,23,42,.18)'); rrect(c, cx, cy, cw, ch, 28 * U); c.fillStyle = DARKBG ? '#141B2E' : '#FFFFFF'; c.fill(); shadow(c, false);
+    shadow(c, true, now ? 50 : 30, now ? 18 : 10, 'rgba(15,23,42,.18)'); rrect(c, cx, cy, cw, ch, 28 * U); c.fillStyle = dk ? '#151A21' : '#FFFFFF'; c.fill(); shadow(c, false); if (dk) { c.strokeStyle = 'rgba(255,255,255,.08)'; c.lineWidth = 1.5; rrect(c, cx, cy, cw, ch, 28 * U); c.stroke(); }
     if (now) { c.strokeStyle = col; c.lineWidth = 4 * U; rrect(c, cx, cy, cw, ch, 28 * U); c.stroke(); }
     // número grande en círculo
     const r = (VERT ? 44 : 50) * U, nx = VERT ? cx + 40 * U + r : x, ny = VERT ? y : cy + 34 * U + r;
@@ -49,10 +49,10 @@ DRAW.roadmap = drawRoadmap;
 function drawStepTracker(sc, t) {
   const rm = S.scenes.find(s => s.type === 'roadmap'); if (!rm || !sc.step) return;
   const n = rm.steps.length, k = sc.step, st = rm.steps[k - 1] || {}, a = eo(lin(sc._lt, .3, .5)) * (1 - eio(lin(sc._lt, sc._dur - .4, .3)));
-  if (a <= 0) return; const x = (VERT ? 60 : 56) * U, y = (VERT ? 150 : 40) * U, fs = 22 * U;
+  if (a <= 0) return; let x = 0; const y = (VERT ? 150 : 28) * U, fs = 22 * U;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; type(ctx, 700, fs, SANS);
   const label = `Paso ${k} de ${n}` + (st.title && !st.tease ? `  ·  ${String(st.title).replace(/[*~^]/g, '')}` : ''), tw = ctx.measureText(label).width, dots = n * 16 * U, w = tw + dots + 60 * U, h = 48 * U;
-  ctx.fillStyle = 'rgba(0,0,0,.55)'; rrect(ctx, x, y, w, h, h / 2); ctx.fill();
+  x = W / 2 - w / 2;   ctx.fillStyle = 'rgba(0,0,0,.55)'; rrect(ctx, x, y, w, h, h / 2); ctx.fill();
   for (let i = 0; i < n; i++) { ctx.fillStyle = i < k ? '#FFFFFF' : 'rgba(255,255,255,.3)'; ctx.beginPath(); ctx.arc(x + 26 * U + i * 16 * U, y + h / 2, 5 * U, 0, 7); ctx.fill(); }
   ctx.fillStyle = '#FFFFFF'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(label, x + 26 * U + dots + 8 * U, y + h / 2 + 1);
   ctx.restore();
