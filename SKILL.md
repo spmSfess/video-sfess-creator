@@ -47,6 +47,9 @@ Estructura de los primeros 15 s (estilo de los grandes canales):
 4. **Cada parte** lleva `"step": n` y aparece arriba "Paso n de N · título". Al empezar cada paso, la voz lo anuncia ("Paso dos: …").
 5. **Cumple la promesa** al final, antes del cierre: lo que se prometió en el CTA tiene que aparecer.
 
+## Estilo de las partes de plan y explicación
+Cuando el video explica el plan, qué se va a construir, qué incluye un sistema o un resumen (no los componentes técnicos), usa la escena `bento`: fondo blanco, tarjetas color hueso con esquinas muy redondeadas, titular en dos tonos (`head` en negro + `rest` en gris), botón de flecha y una mini interfaz por tarjeta (`list` con estados de color, `chat`, `bars`, `plan`, `calendar`, `browser`, `phone`, `checks`, `steps`, `stat`, `icon`) con acento verde menta. El "En este video" (`roadmap`) usa este mismo estilo por defecto. Texto corto, una idea por tarjeta, tarjetas que entran al nombrarse.
+
 ## Retención: los primeros 15 segundos (obligatorio)
 La gente decide en los primeros segundos; ahí se pierde la mitad. Reglas:
 1. **0–3 s: cumple la promesa del título ya.** Muestra el resultado (la app funcionando, el coche moviéndose, el plan de $0 en la página oficial), no un logo ni un saludo. La primera frase repite la promesa con otras palabras y algo concreto en juego.

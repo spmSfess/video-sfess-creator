@@ -1,6 +1,6 @@
 /** @componente roadmap
  *  @tipo escena
- *  @que "En este video vas a ver…" al estilo de los grandes canales: título grande, camino que se traza y tarjetas redondeadas numeradas (paso 1, 2, 3…) que suben una a una cuando la voz las nombra, cada una con un icono oficial o una mini escena opcional. El último paso puede ir tapado ("tease": true) para dejar la intriga del final. Los pasos alimentan el indicador "Paso 2 de 3" que se ve arriba al centro en las escenas con "step".
+ *  @que Por defecto se dibuja con el estilo bento (tarjetas hueso, titular en dos tonos, mini interfaz por paso: "mock" o "img"); "style":"clasico" usa las tarjetas anteriores. "En este video vas a ver…" al estilo de los grandes canales: título grande, camino que se traza y tarjetas redondeadas numeradas (paso 1, 2, 3…) que suben una a una cuando la voz las nombra, cada una con un icono oficial o una mini escena opcional. El último paso puede ir tapado ("tease": true) para dejar la intriga del final. Los pasos alimentan el indicador "Paso 2 de 3" que se ve arriba al centro en las escenas con "step".
  *  @cuando Justo después del gancho (segundos 3 a 10) en videos de explicación, tutoriales y listas. Luego marca cada escena con "step": n para que el espectador sepa dónde va.
  *  @ejemplo {"type":"roadmap","title":"En este video","steps":[{"title":"Qué es una skill","at":"qué","img":"icons/claude.svg"},{"title":"Cómo la usa el agente","at":"cómo"},{"title":"La tuya, gratis","at":"final","tease":true}]}
  */
@@ -11,6 +11,7 @@
  *  @ejemplo {"type":"hook","ctas":[{"at":"skill","d":3.2,"text":"Quédate al final","sub":"te regalo la skill","img":"icons/claude.svg"}]}
  */
 function drawRoadmap(c, sc, t) {
+  if ((sc.style || S.planStyle || 'bento') === 'bento' && typeof drawRoadmapBento === 'function') return drawRoadmapBento(c, sc, t);  // estilo de plan por defecto
   const cam = sceneCam(sc, t, { x: W / 2, y: H / 2, z: 1 + .02 * clamp(t / sc._dur) });
   background(c, { ...sc, bg: sc.bg || 'plain' }, t, cam); c.save(); applyCam(c, cam, t, sc);
   const steps = sc.steps || [], n = steps.length || 1, dk = DARKBG || S.theme === 'oscuro', ink = dk ? '#F1F5F9' : P.ink;
