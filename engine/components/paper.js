@@ -158,7 +158,7 @@ function paperPerson(c, it, pal, t) {
   c.restore();
   // brazo de adelante según la pose
   if (pose === 'write') arm(38, by - 172, -1.05 + Math.sin(t * 9) * .05, 140);
-  else if (pose === 'think') arm(30, by - 176, 2.62, 66);   // mano en la barbilla
+  else if (pose === 'think') arm(38, by - 172, 1.0, 70);    // brazo cruzado: pensando (no tapa la cara)
   else if (pose === 'point') arm(38, by - 172, -1.9, 150);
   else if (pose === 'wave') arm(38, by - 172, -2.7 + Math.sin(t * 6) * .25, 130);
   else if (pose === 'present') arm(38, by - 172, -1.35, 140);
@@ -199,12 +199,12 @@ const PROPS = {
     cut(c, ell(c, 0, -100, 70, 80), '#FFF1B8'); cut(c, rr(c, -30, -30, 60, 40, 8), '#8A8F99', { edge: 4 }); },
   note(c, it, pal) { const w = it.w || 360, h = it.h || 240; c.save(); c.rotate(it.rot ?? -.04); cut(c, poly(c, [[-w / 2, -h], [w / 2, -h + 6], [w / 2 - 4, 0], [-w / 2 + 3, -4]]), '#F8F3E6', { hatch: false });
     c.strokeStyle = 'rgba(80,110,160,.25)'; c.lineWidth = 1.5; for (let y = -h + 50; y < -10; y += 34) { c.beginPath(); c.moveTo(-w / 2 + 20, y); c.lineTo(w / 2 - 20, y); c.stroke(); }
-    c.font = `400 ${it.size || 40}px ${HAND}`; c.fillStyle = pal.ink; c.textBaseline = 'alphabetic'; String(it.text || '').split('\n').forEach((ln, i) => c.fillText(ln, -w / 2 + 26, -h + 58 + i * 46)); c.restore(); },
+    c.font = `400 ${it.size || 40}px ${HAND}`; c.fillStyle = "#2A1E14"; c.textBaseline = 'alphabetic'; String(it.text || '').split('\n').forEach((ln, i) => c.fillText(ln, -w / 2 + 26, -h + 58 + i * 46)); c.restore(); },
   bubble(c, it, pal) { const w = it.w || 380, h = it.h || 150; cut(c, ell(c, 0, -h / 2, w / 2, h / 2), '#FFFDF6', { hatch: false }); [[-w * .32, 30, 22], [-w * .42, 66, 13]].forEach(([x, y, r]) => cut(c, ell(c, x, y, r, r), '#FFFDF6', { hatch: false, edge: 4 }));
-    c.font = `400 ${it.size || 44}px ${HAND}`; c.fillStyle = pal.ink; c.textAlign = 'center'; c.textBaseline = 'middle'; String(it.text || '').split('\n').forEach((ln, i, a) => c.fillText(ln, 0, -h / 2 + (i - (a.length - 1) / 2) * 48)); c.textAlign = 'left'; },
+    c.font = `400 ${it.size || 44}px ${HAND}`; c.fillStyle = "#2A1E14"; c.textAlign = 'center'; c.textBaseline = 'middle'; String(it.text || '').split('\n').forEach((ln, i, a) => c.fillText(ln, 0, -h / 2 + (i - (a.length - 1) / 2) * 48)); c.textAlign = 'left'; },
   caption(c, it, pal) { c.font = `400 ${it.size || 46}px ${HAND}`; const tw = c.measureText(it.text || '').width, w = tw + 70, h = (it.size || 46) * 1.7; const pts = [];
     for (let k = 0; k <= 12; k++) pts.push([k / 12 * w, (hash(k + 3) - .5) * 6]); for (let k = 12; k >= 0; k--) pts.push([k / 12 * w, h + (hash(k + 30) - .5) * 8]);
-    c.save(); c.rotate(it.rot ?? -.03); cut(c, poly(c, pts), it.color || '#F6EBCF', { hatch: false, edge: 4 }); c.fillStyle = pal.ink; c.textBaseline = 'middle'; c.fillText(it.text || '', 35, h / 2 + 2); c.restore(); },
+    c.save(); c.rotate(it.rot ?? -.03); cut(c, poly(c, pts), it.color || '#F6EBCF', { hatch: false, edge: 4 }); c.fillStyle = "#2A1E14"; c.textBaseline = 'middle'; c.fillText(it.text || '', 35, h / 2 + 2); c.restore(); },
   arrow(c, it, pal) { const L = it.len || 220; c.save(); c.rotate(it.rot || 0); c.strokeStyle = it.color || pal.accent; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(L * .5, -40, L, 0); c.stroke(); c.beginPath(); c.moveTo(L - 34, -24); c.lineTo(L, 0); c.lineTo(L - 30, 28); c.stroke(); c.restore(); }
 };
 function paperClock(c, x, y, r, t, pal) { cut(c, ell(c, x, y, r, r), '#F7EFD9', { hatch: false }); c.strokeStyle = pal.ink; c.lineWidth = 3; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; c.beginPath(); c.moveTo(x + Math.sin(a) * r * .78, y - Math.cos(a) * r * .78); c.lineTo(x + Math.sin(a) * r * .9, y - Math.cos(a) * r * .9); c.stroke(); }
