@@ -7,6 +7,7 @@ Cada carpeta es un video real o de ejemplo con **guion.txt + spec.json** que pas
 | `tutorial-codigo/` | 16:9, ~8 min | look tecno, motion | portada iso, roadmap + pasos + CTA, capturas oficiales con QR (`insets` link), terminal, código real por archivo con notas, compare, stat, section, iso de capas, whiteboard, bullets, story con personajes |
 | `explicacion-negocio/` | 16:9, 90 s | look editorial | portada con visual iso, story (personaje), iso con formas temáticas, código, panel de fechas (`insets` doc), terminal, laptop con captura |
 | `historia-ciencia/` | 16:9, ~1.5 min | look natural, **acuarela** | portada full con story, roadmap con final tapado, personajes de época, pizarra, dato con fuente (`insets` stat), atardecer animado |
+| `circuito-coche/` | 16:9, ~25 s | look noche | escena `circuit`: LiPo, variador (box), motor, regulador, Raspberry Pi Zero y servo reales; cables con corriente, rayo de pico, etiqueta 3,3 V, círculo a mano y zoom a la Pi |
 | `noticia-vertical/` | 9:16, 45 s | look noche | portada top, CTA temprano, news con documento fuente, bullets, iso de pasos |
 
 ## Cómo se usa (también para una IA)

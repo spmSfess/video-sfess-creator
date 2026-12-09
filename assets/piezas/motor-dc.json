@@ -1,0 +1,20 @@
+{
+ "nombre": "motor-dc",
+ "titulo": "DC Motor",
+ "aspect": 2.1563,
+ "pins": {
+  "pin 1": [
+   0.165,
+   0.2342,
+   "Pin 1"
+  ],
+  "pin 2": [
+   0.1642,
+   0.7853,
+   "Pin 2"
+  ]
+ },
+ "_pins": "nombre: [x, y, descripción] en fracción del dibujo",
+ "fuente": "Fritzing parts · core/dc_motor.fzp",
+ "licencia": "CC BY-SA 3.0 (Fritzing)"
+}

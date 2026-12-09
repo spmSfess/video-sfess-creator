@@ -10,7 +10,7 @@ Anclas de tiempo: cualquier clave "at" (o que termine en "At", o la lista "punch
   número  -> segundos desde el inicio de la escena
   "palabra" / "dos palabras" / "palabra#2" / "palabra+0.4" -> el segundo en que la voz dice eso (dentro de la escena)
 """
-import json, os, re, shutil, sys, unicodedata
+import json, shutil, os, re, shutil, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); SKILL = os.path.dirname(HERE)
 
 def norm(s):
@@ -95,6 +95,46 @@ def main(proj):
             for x in o: use_chars(x)
     use_chars(scenes)
     for sc in scenes: resolve(sc, sc)
+    # --- piezas reales de circuitos (assets/piezas): tamaño, imagen y pines por nombre o descripción ---
+    PZ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'piezas')
+    def pnorm(x):
+        x = str(x).lower().replace('3.3v', '3v3').replace('3,3v', '3v3').replace('ground', 'gnd').replace('power', '')
+        x = re.sub(r'gpio\s*(\d+)', r'bcm\1', x); return re.sub(r'[^a-z0-9+\-]', '', x)
+    def find_pin(part, q):
+        if part.get('kind') == 'box':
+            v = (part.get('pins') or {}).get(q); return v and {'part': part['id'], 'px': v[0], 'py': v[1]}
+        pins = part.get('_pins', {}); nq = pnorm(q)
+        for k, v in pins.items():
+            if k == q or pnorm(k) == nq: return {'part': part['id'], 'px': v[0], 'py': v[1]}
+        for k, v in pins.items():
+            d = pnorm(v[2]) if len(v) > 2 else ''
+            if d and (d == nq or d.startswith(nq) or re.match(re.escape(nq) + r'(?![0-9])', d)): return {'part': part['id'], 'px': v[0], 'py': v[1]}
+        return None
+    for i, sc in enumerate(scenes):
+        if sc.get('type') != 'circuit': continue
+        P = {}
+        for part in sc.get('parts', []):
+            P[part['id']] = part
+            if part.get('pieza'):
+                f = os.path.join(PZ, part['pieza'] + '.json')
+                if not os.path.exists(f): print(f"AVISO: pieza '{part['pieza']}' no existe; bájala con scripts/pieza.py", file=sys.stderr); continue
+                m = json.load(open(f, encoding='utf-8')); part['aspect'] = m['aspect']; part['_pins'] = m['pins']
+                os.makedirs(os.path.join(proj, 'render', 'piezas'), exist_ok=True); shutil.copy(os.path.join(PZ, part['pieza'] + '.svg'), os.path.join(proj, 'render', 'piezas', part['pieza'] + '.svg'))
+                part['img'] = '../render/piezas/' + part['pieza'] + '.svg'
+        def ref(r):
+            if not r or ':' not in r: return None
+            pid, q = r.split(':', 1); part = P.get(pid)
+            out = find_pin(part, q) if part else None
+            if not out: print(f"AVISO: escena {i}: no encontré el pin '{r}'", file=sys.stderr)
+            return out
+        for wr in sc.get('wires', []): wr['_from'] = ref(wr.get('from')); wr['_to'] = ref(wr.get('to'))
+        for l in sc.get('labels', []):
+            if ':' in str(l.get('to', '')): l['_to'] = ref(l['to'])
+        for m in sc.get('marks', []):
+            if ':' in str(m.get('on', '')): m['_on'] = ref(m['on'])
+        for k in sc.get('cam', []):
+            if ':' in str(k.get('focus') or ''): k['focusPin'] = ref(k['focus']); k['focus'] = None
+        for part in sc.get('parts', []): part.pop('_pins', None)
     # sin etiquetas pequeñas encima de los títulos (salvo miniatura o si el spec pide "kickers": true)
     if not spec.get('kickers'):
         for sc in scenes:

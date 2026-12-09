@@ -47,6 +47,13 @@ Estructura de los primeros 15 s (estilo de los grandes canales):
 4. **Cada parte** lleva `"step": n` y aparece arriba "Paso n de N · título". Al empezar cada paso, la voz lo anuncia ("Paso dos: …").
 5. **Cumple la promesa** al final, antes del cierre: lo que se prometió en el CTA tiene que aparecer.
 
+## Electrónica y hardware: diagramas con piezas reales
+Para robótica, IoT, Raspberry Pi o Arduino usa la escena `circuit`: piezas reales de Fritzing y Adafruit (`assets/piezas/`, ver su LEEME), cables del color correcto con conectores, corriente que fluye (`flow`), picos de corriente como rayo (`spikes`), etiquetas de voltaje con línea guía (`labels`), círculos a mano (`marks`), brillo en piezas (`glow`) y cámara a una pieza o a un pin (`cam` con `focus: "pi:GPIO18"`).
+- Pines por nombre o descripción: `pi:5V`, `pi:GND`, `pi:GPIO18`, `reg:IN+`, `srv:pulse`. Si un pin no se encuentra, build.py lo avisa.
+- Pieza que falte: búscala (`python3 scripts/pieza.py --buscar …` o `--adafruit --buscar …`), guárdala y súbela. Si no existe en ninguna librería, usa `"kind":"box"` con nombre, color y pines propios. Nunca la dibujes a mano si existe.
+- Combínala con `terminal` y `code` para mostrar la instalación en la Raspberry Pi (SSH, `apt`, servicios) y con `iso` para la arquitectura del servidor.
+- Las piezas son CC BY-SA: la escena pone el crédito "Piezas: Fritzing (CC BY-SA)" sola.
+
 ## Calidad visual (obligatorio)
 - **Portada estética y sin personas** (salvo videos de historia): visual temático (iso, mapa, gráfica), "logo" oficial si el tema es una marca (`"logo":{"img":"icons/aws-logo.svg"}`), título grande. El fondo de portada lo pone el look (degradado sobrio con halo); nunca colores al azar.
 - **Nada quieto:** toda escena tiene una deriva de cámara lenta automática, pero además cada 3–4 s debe aparecer algo nuevo (resaltado, inset, foco de cámara, dato). `validar.py` avisa cuando una escena pasa más de 5 s sin novedades.

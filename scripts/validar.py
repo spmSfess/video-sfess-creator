@@ -62,6 +62,7 @@ def main(proj):
                 if k in ('img', 'avatar', 'codeFile') and isinstance(v, str) and not v.startswith(('http', 'data:')):
                     if not os.path.exists(os.path.join(proj, v)): err(f'escena {where}: no existe {v} (captúralo, descárgalo con icono.py o créalo)')
                 elif k == 'shape' and v not in FORMAS: err(f'escena {where}: forma iso "{v}" no existe ({", ".join(sorted(FORMAS))})')
+                elif k == 'pieza' and not os.path.exists(os.path.join(SK, 'assets', 'piezas', v + '.json')): err(f'escena {where}: pieza "{v}" no existe (bájala con scripts/pieza.py)')
                 elif k == 'char' and v not in PERS: err(f'escena {where}: personaje "{v}" no existe en assets/personajes (créalo y guárdalo)')
                 else: archivos(v, where)
         elif isinstance(o, list):

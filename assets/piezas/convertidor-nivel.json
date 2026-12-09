@@ -1,0 +1,58 @@
+{
+ "nombre": "convertidor-nivel",
+ "titulo": "Adafruit 4-channel I2C-safe Bi-directional Logic Level Converter",
+ "aspect": 0.7454,
+ "pins": {
+  "LV": [
+   0.1667,
+   0.1925
+  ],
+  "A1": [
+   0.1667,
+   0.3168
+  ],
+  "A2": [
+   0.1667,
+   0.441
+  ],
+  "A3": [
+   0.1667,
+   0.5652
+  ],
+  "A4": [
+   0.1667,
+   0.6894
+  ],
+  "HV": [
+   0.8333,
+   0.1925
+  ],
+  "B1": [
+   0.8333,
+   0.3168
+  ],
+  "B2": [
+   0.8333,
+   0.441
+  ],
+  "B3": [
+   0.8333,
+   0.5652
+  ],
+  "B4": [
+   0.8333,
+   0.6894
+  ],
+  "GND": [
+   0.1667,
+   0.8137
+  ],
+  "GND#2": [
+   0.8333,
+   0.8137
+  ]
+ },
+ "_pins": "nombre: [x, y, descripción] en fracción del dibujo",
+ "fuente": "Adafruit Fritzing Library · parts/Adafruit 4-channel I2C-safe Bi-directional Logic Level Converter.fzpz",
+ "licencia": "CC BY-SA 3.0 (Fritzing / Adafruit)"
+}

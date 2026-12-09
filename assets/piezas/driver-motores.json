@@ -1,0 +1,115 @@
+{
+ "nombre": "driver-motores",
+ "titulo": "Dual VNH2SP30 Motor Driver",
+ "aspect": 1.0,
+ "pins": {
+  "Pin 1": [
+   0.036,
+   0.1201,
+   "1DIAG/EN Status of High-Side and Low-Side Switches; Open Drain Output"
+  ],
+  "Pin 2": [
+   0.036,
+   0.1743,
+   "1INa Clockwise Input 1"
+  ],
+  "Pin 3": [
+   0.036,
+   0.2285,
+   "1INb Counter Clockwise Input 1"
+  ],
+  "Pin 4": [
+   0.036,
+   0.2827,
+   "1PWM PWM Input 1"
+  ],
+  "Pin 5": [
+   0.036,
+   0.3369,
+   "1CS Output of Current sense 1"
+  ],
+  "Pin 6": [
+   0.036,
+   0.3911,
+   "VIN(+) Battery+"
+  ],
+  "Pin 7": [
+   0.036,
+   0.4453,
+   "GND Ground"
+  ],
+  "Pin 8": [
+   0.036,
+   0.4995,
+   "+5V(IN) 5V power input"
+  ],
+  "Pin 9": [
+   0.036,
+   0.5537,
+   "GND Ground"
+  ],
+  "Pin 10": [
+   0.036,
+   0.6079,
+   "VIN(+) Battery+"
+  ],
+  "Pin 11": [
+   0.036,
+   0.6621,
+   "2CS Output of Current sense 2"
+  ],
+  "Pin 12": [
+   0.036,
+   0.7163,
+   "2PWM PWM Input 2"
+  ],
+  "Pin 13": [
+   0.036,
+   0.7705,
+   "2INb Clockwise Input 2"
+  ],
+  "Pin 14": [
+   0.036,
+   0.8247,
+   "2INa Counter Clockwise Input 2"
+  ],
+  "Pin 15": [
+   0.036,
+   0.8789,
+   "2DIAG/EN Status of High-Side and Low-Side Switche; Open Drain Output"
+  ],
+  "Pin 16": [
+   0.9185,
+   0.7716,
+   "OUT2B Power connections to the motor 1.&#13;\nSource of High-Side Switch B / Drain of Low-Side Switch B"
+  ],
+  "Pin 17": [
+   0.9185,
+   0.6632,
+   "OUT2A Power connections to the motor 2.&#13;\nSource of High-Side Switch A / Drain of Low-Side Switch A"
+  ],
+  "Pin 18": [
+   0.9185,
+   0.5548,
+   "VIN(+) Battery+"
+  ],
+  "pin 19": [
+   0.9185,
+   0.4464,
+   "GND Ground"
+  ],
+  "Pin 20": [
+   0.9185,
+   0.338,
+   "OUT1B Power connections to the motor 1.&#13;\nSource of High-Side Switch B / Drain of Low-Side Switch B"
+  ],
+  "Pin 21": [
+   0.9185,
+   0.2296,
+   "OUT1A Power connections to the motor 1.&#13;\nSource of High-Side Switch A / Drain of Low-Side Switch A"
+  ]
+ },
+ "_pins": "nombre: [x, y, descripción] en fracción del dibujo",
+ "fuente": "Fritzing parts · core/Dual_VNH2SP30_Motor_Driver_23a2baa_2.fzp",
+ "licencia": "CC BY-SA 3.0 (Fritzing)"
+}

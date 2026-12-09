@@ -1,0 +1,1 @@
+La batería alimenta todo el coche. Por un lado va al variador, que mueve el motor. Por otro, al regulador, que baja el voltaje a cinco voltios para la Raspberry Pi. El servo de dirección recibe la señal del pin dieciocho. El problema es que el Pi saca tres coma tres voltios de salida. Y cuando el motor arranca de golpe, chupa un montón de corriente.

@@ -1,0 +1,30 @@
+{
+ "nombre": "regulador-lm2596",
+ "titulo": "RioRand LM2596",
+ "aspect": 2.0879,
+ "pins": {
+  "Pin 1": [
+   0.0322,
+   0.0666,
+   "In+"
+  ],
+  "Pin 2": [
+   0.0326,
+   0.9298,
+   "In-"
+  ],
+  "Pin 3": [
+   0.968,
+   0.0668,
+   "Out+"
+  ],
+  "Pin 4": [
+   0.9682,
+   0.9328,
+   "Out-"
+  ]
+ },
+ "_pins": "nombre: [x, y, descripción] en fracción del dibujo",
+ "fuente": "Fritzing parts · core/RioRand_LM2596_94ce9810d0922bc731e2f315085d46ab_1.fzp",
+ "licencia": "CC BY-SA 3.0 (Fritzing)"
+}

@@ -1,0 +1,18 @@
+{
+ "nombre": "lipo",
+ "titulo": "LIPO-2000mAh",
+ "aspect": 0.9177,
+ "pins": {
+  "+": [
+   0.9627,
+   0.1127
+  ],
+  "-": [
+   0.9627,
+   0.1513
+  ]
+ },
+ "_pins": "nombre: [x, y, descripción] en fracción del dibujo",
+ "fuente": "Fritzing parts · core/sparkfun-electromechanical-lipo-outline-2000.fzp",
+ "licencia": "CC BY-SA 3.0 (Fritzing)"
+}

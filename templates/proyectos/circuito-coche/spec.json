@@ -1,0 +1,199 @@
+{
+ "format": "horizontal",
+ "look": "noche",
+ "idea": "Seguir la energía: de la batería a cada pieza del coche, y dónde se rompe",
+ "scenes": [
+  {
+   "p": 0,
+   "type": "circuit",
+   "title": "Cómo se conecta el *coche*",
+   "parts": [
+    {
+     "id": "bat",
+     "pieza": "lipo",
+     "x": 0.47,
+     "y": 0.24,
+     "w": 0.13,
+     "rot": 90,
+     "at": "batería",
+     "label": "LiPo 2S"
+    },
+    {
+     "id": "esc",
+     "kind": "box",
+     "name": "VARIADOR",
+     "color": "#D6264A",
+     "x": 0.16,
+     "y": 0.5,
+     "w": 0.17,
+     "h": 0.14,
+     "pins": {
+      "BAT+": [
+       0.98,
+       0.3
+      ],
+      "BAT-": [
+       0.98,
+       0.45
+      ],
+      "SIG": [
+       0.98,
+       0.8
+      ],
+      "M1": [
+       0.3,
+       0.98
+      ],
+      "M2": [
+       0.6,
+       0.98
+      ]
+     },
+     "at": "variador"
+    },
+    {
+     "id": "mot",
+     "pieza": "motor-dc",
+     "x": 0.14,
+     "y": 0.82,
+     "w": 0.16,
+     "at": "motor"
+    },
+    {
+     "id": "reg",
+     "pieza": "regulador-lm2596",
+     "x": 0.55,
+     "y": 0.5,
+     "w": 0.15,
+     "at": "regulador"
+    },
+    {
+     "id": "pi",
+     "pieza": "raspberry-pi-zero",
+     "x": 0.8,
+     "y": 0.76,
+     "w": 0.3,
+     "at": "Raspberry"
+    },
+    {
+     "id": "srv",
+     "pieza": "servo",
+     "x": 0.42,
+     "y": 0.8,
+     "w": 0.12,
+     "at": "servo"
+    }
+   ],
+   "wires": [
+    {
+     "from": "bat:+",
+     "to": "esc:BAT+",
+     "color": "red",
+     "at": "variador",
+     "flow": {
+      "at": "mueve"
+     }
+    },
+    {
+     "from": "bat:-",
+     "to": "esc:BAT-",
+     "color": "black",
+     "at": "variador"
+    },
+    {
+     "from": "esc:M1",
+     "to": "mot:pin 1",
+     "color": "orange",
+     "at": "motor",
+     "sag": 0.05
+    },
+    {
+     "from": "esc:M2",
+     "to": "mot:pin 2",
+     "color": "blue",
+     "at": "motor",
+     "sag": 0.05
+    },
+    {
+     "from": "bat:+",
+     "to": "reg:IN+",
+     "color": "red",
+     "at": "regulador"
+    },
+    {
+     "from": "bat:-",
+     "to": "reg:IN-",
+     "color": "black",
+     "at": "regulador"
+    },
+    {
+     "from": "reg:OUT+",
+     "to": "pi:5V",
+     "color": "red",
+     "at": "cinco",
+     "flow": {
+      "at": "voltios"
+     }
+    },
+    {
+     "from": "reg:OUT-",
+     "to": "pi:GND",
+     "color": "black",
+     "at": "cinco"
+    },
+    {
+     "from": "pi:GPIO18",
+     "to": "srv:pulse",
+     "color": "yellow",
+     "at": "dieciocho"
+    },
+    {
+     "from": "pi:GPIO12",
+     "to": "esc:SIG",
+     "color": "white",
+     "at": "señal",
+     "sag": 0.1
+    }
+   ],
+   "labels": [
+    {
+     "at": "tres",
+     "to": "pi:3V3",
+     "text": "3,3 V",
+     "dx": 90,
+     "dy": -120
+    }
+   ],
+   "marks": [
+    {
+     "at": "problema",
+     "on": "esc"
+    },
+    {
+     "at": "corriente",
+     "on": "srv"
+    }
+   ],
+   "spikes": [
+    {
+     "at": "golpe",
+     "wire": 0,
+     "d": 2.2
+    }
+   ],
+   "cam": [
+    {
+     "at": "Raspberry",
+     "focus": "pi",
+     "z": 1.35,
+     "d": 1.2
+    },
+    {
+     "at": "problema",
+     "focus": null,
+     "d": 1
+    }
+   ]
+  }
+ ]
+}

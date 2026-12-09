@@ -20,6 +20,7 @@ def huella(proj):
         if isinstance(o, dict):
             if o.get('char'): chars.add(o['char'])
             if o.get('shape'): shapes.add(o['shape'])
+            if o.get('pieza'): shapes.add('pieza:' + o['pieza'])
             if o.get('kind') and o.get('kind') != 'person' and ('x' in o or 'y' in o): props.add(o['kind'])
             for v in o.values(): walk(v)
         elif isinstance(o, list):

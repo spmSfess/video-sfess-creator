@@ -1,0 +1,23 @@
+{
+ "nombre": "servo",
+ "titulo": "Basic Servo",
+ "aspect": 1.2428,
+ "pins": {
+  "gnd": [
+   0.8896,
+   0.8017,
+   "ground"
+  ],
+  "vcc": [
+   0.8906,
+   0.7709
+  ],
+  "pulse": [
+   0.8896,
+   0.7406
+  ]
+ },
+ "_pins": "nombre: [x, y, descripción] en fracción del dibujo",
+ "fuente": "Fritzing parts · core/servo.fzp",
+ "licencia": "CC BY-SA 3.0 (Fritzing / Adafruit)"
+}
