@@ -1,0 +1,1200 @@
+{
+ "format": "horizontal",
+ "style": "educativo",
+ "look": "tecno",
+ "art": "motion",
+ "codeBg": "aurora",
+ "scenes": [
+  {
+   "p": 0,
+   "type": "hook",
+   "layout": "split",
+   "title": "Tu propio *servidor* para negocios, en una tarde",
+   "sub": "Node.js · Express · Supabase · Next.js",
+   "subAt": "pedidos",
+   "punch": [
+    "cobrar"
+   ],
+   "visual": {
+    "type": "iso",
+    "scale": 0.8,
+    "grid": 0,
+    "blocks": [
+     {
+      "id": "w",
+      "shape": "window",
+      "x": 0,
+      "y": 0,
+      "color": "azul",
+      "label": "Tu página",
+      "t": 0.3
+     },
+     {
+      "id": "s",
+      "shape": "server",
+      "x": 3.2,
+      "y": 0.4,
+      "color": "verde",
+      "label": "Node + Express",
+      "t": 0.7
+     },
+     {
+      "id": "d",
+      "shape": "database",
+      "x": 6.2,
+      "y": 0.6,
+      "color": "violeta",
+      "label": "Supabase",
+      "t": 1.1
+     }
+    ],
+    "links": [
+     {
+      "from": "w",
+      "to": "s",
+      "t": 1.5
+     },
+     {
+      "from": "s",
+      "to": "d",
+      "t": 1.8
+     }
+    ]
+   }
+  },
+  {
+   "p": 1,
+   "type": "roadmap",
+   "tr": "rise",
+   "title": "En este video",
+   "steps": [
+    {
+     "title": "Instalar *Node*",
+     "at": "Uno",
+     "img": "icons/nodedotjs.svg"
+    },
+    {
+     "title": "Servidor con *Express*",
+     "at": "Dos",
+     "img": "icons/express.svg"
+    },
+    {
+     "title": "Proyecto en *capas*",
+     "at": "Tres"
+    },
+    {
+     "title": "Conectar *Supabase*",
+     "at": "Cuatro",
+     "img": "icons/supabase.svg"
+    },
+    {
+     "title": "Frontend con *Next.js*",
+     "at": "cinco",
+     "img": "icons/nextdotjs.svg"
+    }
+   ],
+   "ctas": [
+    {
+     "at": "Quédate",
+     "d": 4,
+     "text": "Quédate al final",
+     "sub": "te dejo el proyecto completo",
+     "img": "icons/nodedotjs.svg"
+    }
+   ]
+  },
+  {
+   "p": 2,
+   "type": "iso",
+   "tr": "portal",
+   "step": 1,
+   "title": "Qué es *Node.js*",
+   "blocks": [
+    {
+     "id": "n",
+     "shape": "window",
+     "x": 0,
+     "y": 0,
+     "color": "azul",
+     "label": "Navegador",
+     "sub": "lo que ves",
+     "at": "JavaScript"
+    },
+    {
+     "id": "s",
+     "shape": "server",
+     "x": 3.6,
+     "y": 0,
+     "color": "verde",
+     "label": "Servidor · Node",
+     "sub": "lo que nadie ve",
+     "at": "servidor"
+    },
+    {
+     "id": "d",
+     "shape": "database",
+     "x": 7,
+     "y": 0.2,
+     "color": "violeta",
+     "label": "Datos",
+     "at": "guarda"
+    }
+   ],
+   "links": [
+    {
+     "from": "n",
+     "to": "s",
+     "at": "servidor+0.4"
+    },
+    {
+     "from": "s",
+     "to": "d",
+     "at": "guarda+0.2"
+    }
+   ],
+   "focus": [
+    {
+     "at": "servidor",
+     "id": "s",
+     "z": 1.25,
+     "hold": 3
+    },
+    {
+     "at": "responde",
+     "id": null
+    }
+   ]
+  },
+  {
+   "p": 3,
+   "type": "browser",
+   "tr": "slide",
+   "step": 1,
+   "img": "caps/node.png",
+   "title": "nodejs.org (página oficial)",
+   "cam": [
+    {
+     "at": "oficial",
+     "focus": "titulo",
+     "d": 1.1
+    },
+    {
+     "at": "LTS",
+     "focus": "lts",
+     "d": 1.0
+    },
+    {
+     "at": "Instálala",
+     "focus": "instalador",
+     "d": 1.0
+    }
+   ],
+   "highlight": [
+    {
+     "at": "LTS",
+     "target": "lts",
+     "label": "Versión estable",
+     "d": 2.6
+    },
+    {
+     "at": "Instálala",
+     "target": "instalador",
+     "label": "Instalador (Windows)",
+     "d": 2.6
+    }
+   ],
+   "cursor": [
+    {
+     "at": "descargar",
+     "target": "instalador",
+     "click": true
+    }
+   ],
+   "insets": [
+    {
+     "at": "Escanea",
+     "d": 5.2,
+     "kind": "link",
+     "label": "Página oficial",
+     "url": "nodejs.org/es/download",
+     "qr": "https://nodejs.org/es/download",
+     "color": "verde",
+     "items": [
+      "Elige la versión *LTS*",
+      "Descarga el instalador de tu sistema",
+      "Siguiente → Siguiente → Finalizar"
+     ]
+    }
+   ]
+  },
+  {
+   "p": 4,
+   "type": "terminal",
+   "tr": "rise",
+   "step": 1,
+   "title": "Terminal (ejemplo)",
+   "prompt": "~ ❯",
+   "lines": [
+    {
+     "cmd": "node -v",
+     "at": "Escribe",
+     "cps": 12
+    },
+    {
+     "out": "v26.15.0"
+    },
+    {
+     "cmd": "npm -v",
+     "at": "mismo",
+     "cps": 12
+    },
+    {
+     "out": "11.6.2"
+    }
+   ]
+  },
+  {
+   "p": 5,
+   "type": "terminal",
+   "tr": "slide",
+   "step": 2,
+   "title": "Terminal (ejemplo)",
+   "prompt": "~ ❯",
+   "lines": [
+    {
+     "cmd": "mkdir mi-servidor && cd mi-servidor",
+     "at": "carpeta",
+     "cps": 22
+    },
+    {
+     "cmd": "npm init -y",
+     "at": "adentro",
+     "cps": 14
+    },
+    {
+     "out": "Wrote to ~/mi-servidor/package.json\n\n{\n  \"name\": \"mi-servidor\",\n  \"version\": \"1.0.0\",\n  \"main\": \"index.js\"\n}"
+    }
+   ]
+  },
+  {
+   "p": 6,
+   "type": "code",
+   "tr": "portal",
+   "step": 2,
+   "title": "package.json",
+   "file": "package.json",
+   "codeFile": "repo/servidor-negocio/package.json",
+   "lines": [
+    1,
+    8
+   ],
+   "highlight": [
+    {
+     "at": "agregas",
+     "lines": [
+      4,
+      4
+     ],
+     "note": "*type: module* → usa import / export",
+     "d": 3.2
+    }
+   ],
+   "insets": [
+    {
+     "at": "forzarlo",
+     "d": 5.5,
+     "kind": "list",
+     "label": "Dos tipos de módulos",
+     "color": "verde",
+     "items": [
+      "*CommonJS*: require() · archivos .cjs",
+      "*ES Modules*: import / export · archivos .mjs",
+      "Con *\"type\": \"module\"* todo el proyecto usa import"
+     ]
+    }
+   ]
+  },
+  {
+   "p": 7,
+   "type": "compare",
+   "tr": "rise",
+   "step": 2,
+   "title": "Node *http* vs *Express*",
+   "left": {
+    "title": "Solo Node (http)",
+    "items": [
+     "Lees cada ruta a mano",
+     "Parseas el cuerpo tú",
+     "Errores a mano"
+    ]
+   },
+   "right": {
+    "title": "Express",
+    "items": [
+     "Rutas en una línea",
+     "Middlewares",
+     "Respuestas JSON"
+    ]
+   }
+  },
+  {
+   "p": 8,
+   "type": "terminal",
+   "tr": "slide",
+   "step": 2,
+   "title": "Terminal (ejemplo)",
+   "prompt": "~/mi-servidor ❯",
+   "lines": [
+    {
+     "cmd": "npm install express cors express-rate-limit",
+     "at": "comando",
+     "cps": 22
+    },
+    {
+     "out": "added 72 packages in 3s"
+    }
+   ]
+  },
+  {
+   "p": 9,
+   "type": "iso",
+   "tr": "portal",
+   "step": 2,
+   "title": "*cors*: quién puede llamar",
+   "blocks": [
+    {
+     "id": "a",
+     "shape": "window",
+     "x": 0,
+     "y": 0,
+     "color": "verde",
+     "label": "tu-sitio.com",
+     "sub": "permitido",
+     "at": "navegador"
+    },
+    {
+     "id": "b",
+     "shape": "window",
+     "x": 0,
+     "y": 4.2,
+     "color": "coral",
+     "label": "otro-sitio.com",
+     "sub": "bloqueado",
+     "at": "bloqueada"
+    },
+    {
+     "id": "s",
+     "shape": "server",
+     "x": 4.6,
+     "y": 1.8,
+     "color": "azul",
+     "label": "Tu API",
+     "at": "servidor"
+    }
+   ],
+   "links": [
+    {
+     "from": "a",
+     "to": "s",
+     "color": "verde",
+     "at": "exactamente"
+    }
+   ],
+   "insets": [
+    {
+     "at": "cualquiera",
+     "d": 3.4,
+     "kind": "quote",
+     "label": "Regla",
+     "text": "Di *exactamente* qué dominio sí puede entrar.",
+     "by": "cors({ origin: tu dominio })",
+     "color": "verde"
+    }
+   ]
+  },
+  {
+   "p": 10,
+   "type": "stat",
+   "tr": "rise",
+   "step": 2,
+   "value": "100",
+   "unit": "peticiones",
+   "label": "cada 15 minutos por persona",
+   "source": "express-rate-limit (npm)",
+   "countAt": "cien"
+  },
+  {
+   "p": 11,
+   "type": "code",
+   "tr": "slide",
+   "step": 2,
+   "title": ".env (ejemplo)",
+   "file": ".env",
+   "codeFile": "repo/servidor-negocio/.env.example",
+   "lines": [
+    1,
+    4
+   ],
+   "highlight": [
+    {
+     "at": "llaves",
+     "lines": [
+      3,
+      4
+     ],
+     "note": "Las *llaves* viven aquí, nunca en el código",
+     "d": 3
+    }
+   ],
+   "insets": [
+    {
+     "at": "Helmet",
+     "d": 3.2,
+     "kind": "list",
+     "label": "Seguridad gratis",
+     "color": "verde",
+     "items": [
+      "*helmet()*: encabezados de seguridad",
+      "*--env-file*: lee .env sin instalar nada"
+     ]
+    }
+   ]
+  },
+  {
+   "p": 12,
+   "type": "code",
+   "tr": "portal",
+   "step": 2,
+   "title": "src/app.js",
+   "file": "app.js",
+   "codeFile": "repo/servidor-negocio/src/app.js",
+   "lines": [
+    1,
+    19
+   ],
+   "highlight": [
+    {
+     "at": "activas",
+     "lines": [
+      10,
+      10
+     ],
+     "note": "Lee *JSON*",
+     "d": 1.6
+    },
+    {
+     "at": "helmet",
+     "lines": [
+      11,
+      11
+     ],
+     "note": "*helmet*",
+     "d": 1.4
+    },
+    {
+     "at": "cors",
+     "lines": [
+      12,
+      12
+     ],
+     "note": "*cors* con tu dominio",
+     "d": 1.6
+    },
+    {
+     "at": "límite",
+     "lines": [
+      13,
+      13
+     ],
+     "note": "*Rate limit*",
+     "d": 1.6
+    },
+    {
+     "at": "ruta",
+     "lines": [
+      15,
+      16
+     ],
+     "note": "Tus *rutas*",
+     "d": 2.2
+    }
+   ]
+  },
+  {
+   "p": 13,
+   "type": "section",
+   "tr": "rise",
+   "num": 3,
+   "title": "El proyecto en *capas*",
+   "sub": "Cada capa, un solo trabajo"
+  },
+  {
+   "p": 14,
+   "type": "code",
+   "tr": "slide",
+   "step": 3,
+   "title": "routes · los endpoints",
+   "file": "pedidos.routes.js",
+   "codeFile": "repo/servidor-negocio/src/routes/pedidos.routes.js",
+   "lines": [
+    1,
+    11
+   ],
+   "highlight": [
+    {
+     "at": "GET",
+     "lines": [
+      8,
+      9
+     ],
+     "note": "*Método + dirección* → a quién le toca",
+     "d": 3.4
+    }
+   ]
+  },
+  {
+   "p": 15,
+   "type": "code",
+   "tr": "portal",
+   "step": 3,
+   "title": "middlewares · los filtros",
+   "file": "validar.js",
+   "codeFile": "repo/servidor-negocio/src/middlewares/validar.js",
+   "lines": [
+    1,
+    9
+   ],
+   "highlight": [
+    {
+     "at": "validar",
+     "lines": [
+      3,
+      6
+     ],
+     "note": "Si falla, *corta* y responde 400",
+     "d": 2.8
+    },
+    {
+     "at": "cortan",
+     "lines": [
+      8,
+      8
+     ],
+     "note": "*next()* → sigue el camino",
+     "d": 2
+    }
+   ]
+  },
+  {
+   "p": 16,
+   "type": "code",
+   "tr": "rise",
+   "step": 3,
+   "title": "controllers · arman la respuesta",
+   "file": "pedidos.controller.js",
+   "codeFile": "repo/servidor-negocio/src/controllers/pedidos.controller.js",
+   "lines": [
+    1,
+    11
+   ],
+   "highlight": [
+    {
+     "at": "llaman",
+     "lines": [
+      4,
+      4
+     ],
+     "note": "Llama al *servicio*",
+     "d": 2.2
+    },
+    {
+     "at": "doscientos",
+     "lines": [
+      10,
+      10
+     ],
+     "note": "*201*: creado",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "p": 17,
+   "type": "code",
+   "tr": "slide",
+   "step": 3,
+   "title": "schemas · la forma de los datos",
+   "file": "pedido.schema.js",
+   "codeFile": "repo/servidor-negocio/src/schemas/pedido.schema.js",
+   "lines": [
+    1,
+    9
+   ],
+   "highlight": [
+    {
+     "at": "campos",
+     "lines": [
+      4,
+      9
+     ],
+     "note": "Campos, *tipos* y obligatorios",
+     "d": 3
+    },
+    {
+     "at": "Zod",
+     "lines": [
+      1,
+      1
+     ],
+     "note": "Librería *Zod*",
+     "d": 2
+    }
+   ]
+  },
+  {
+   "p": 18,
+   "type": "code",
+   "tr": "portal",
+   "step": 3,
+   "title": "services · la base de datos",
+   "file": "pedidos.service.js",
+   "codeFile": "repo/servidor-negocio/src/services/pedidos.service.js",
+   "lines": [
+    1,
+    14
+   ],
+   "highlight": [
+    {
+     "at": "leen",
+     "lines": [
+      4,
+      8
+     ],
+     "note": "*Leer*",
+     "d": 1.8
+    },
+    {
+     "at": "guardan",
+     "lines": [
+      10,
+      14
+     ],
+     "note": "*Guardar*",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "p": 19,
+   "type": "iso",
+   "tr": "rise",
+   "step": 3,
+   "title": "El viaje de una *petición*",
+   "blocks": [
+    {
+     "id": "r",
+     "shape": "window",
+     "x": 0,
+     "y": 0,
+     "s": 0.8,
+     "color": "azul",
+     "label": "Ruta",
+     "at": "ruta"
+    },
+    {
+     "id": "m",
+     "shape": "gear",
+     "x": 2.8,
+     "y": 0,
+     "s": 0.8,
+     "color": "ambar",
+     "label": "Middleware",
+     "at": "middleware"
+    },
+    {
+     "id": "c",
+     "shape": "docs",
+     "x": 5.4,
+     "y": 0,
+     "s": 0.75,
+     "color": "violeta",
+     "label": "Controlador",
+     "at": "controlador"
+    },
+    {
+     "id": "s",
+     "shape": "server",
+     "x": 8,
+     "y": 0,
+     "s": 0.7,
+     "color": "verde",
+     "label": "Servicio",
+     "at": "servicio"
+    },
+    {
+     "id": "d",
+     "shape": "database",
+     "x": 10.6,
+     "y": 0,
+     "s": 0.75,
+     "color": "coral",
+     "label": "Base de datos",
+     "at": "datos"
+    }
+   ],
+   "links": [
+    {
+     "from": "r",
+     "to": "m",
+     "at": "middleware"
+    },
+    {
+     "from": "m",
+     "to": "c",
+     "at": "controlador"
+    },
+    {
+     "from": "c",
+     "to": "s",
+     "at": "servicio"
+    },
+    {
+     "from": "s",
+     "to": "d",
+     "at": "datos"
+    }
+   ]
+  },
+  {
+   "p": 20,
+   "type": "code",
+   "tr": "slide",
+   "step": 3,
+   "title": "middlewares/errores.js",
+   "file": "errores.js",
+   "codeFile": "repo/servidor-negocio/src/middlewares/errores.js",
+   "lines": [
+    1,
+    5
+   ],
+   "highlight": [
+    {
+     "at": "cuatro",
+     "lines": [
+      2,
+      2
+     ],
+     "note": "*Cuatro* parámetros = manejador de errores",
+     "d": 3
+    },
+    {
+     "at": "Nunca",
+     "lines": [
+      4,
+      4
+     ],
+     "note": "Al cliente, *solo* lo necesario",
+     "d": 3
+    }
+   ]
+  },
+  {
+   "p": 21,
+   "type": "browser",
+   "tr": "portal",
+   "step": 4,
+   "img": "caps/supabase.png",
+   "title": "supabase.com (página oficial)",
+   "cam": [
+    {
+     "at": "Supabase",
+     "focus": "titulo",
+     "d": 1.1
+    },
+    {
+     "at": "crea",
+     "focus": "empezar",
+     "d": 1.0
+    }
+   ],
+   "highlight": [
+    {
+     "at": "crea",
+     "target": "empezar",
+     "label": "Crear proyecto",
+     "d": 2.6
+    }
+   ],
+   "insets": [
+    {
+     "at": "Postgres",
+     "d": 4.6,
+     "kind": "link",
+     "label": "Página oficial",
+     "url": "supabase.com",
+     "qr": "https://supabase.com",
+     "color": "verde",
+     "items": [
+      "Crea una cuenta y un *proyecto*",
+      "Crea la tabla *pedidos*",
+      "Copia la URL y la llave"
+     ]
+    }
+   ]
+  },
+  {
+   "p": 22,
+   "type": "code",
+   "tr": "rise",
+   "step": 4,
+   "title": "src/lib/supabase.js",
+   "file": "supabase.js",
+   "codeFile": "repo/servidor-negocio/src/lib/supabase.js",
+   "lines": [
+    1,
+    7
+   ],
+   "highlight": [
+    {
+     "at": "llave",
+     "lines": [
+      3,
+      6
+     ],
+     "note": "URL y llave *secreta*: solo en el servidor",
+     "d": 3
+    },
+    {
+     "at": "cliente",
+     "lines": [
+      1,
+      4
+     ],
+     "note": "@supabase/supabase-js",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "p": 23,
+   "type": "whiteboard",
+   "tr": "slide",
+   "step": 4,
+   "title": "Pizarra · seguridad",
+   "items": [
+    {
+     "write": "Seguridad por fila (RLS)",
+     "x": 0.06,
+     "y": 0.1,
+     "size": 76,
+     "at": "políticas"
+    },
+    {
+     "write": "cada quien ve",
+     "x": 0.06,
+     "y": 0.42,
+     "size": 66,
+     "at": "aunque"
+    },
+    {
+     "write": "solo lo suyo",
+     "x": 0.45,
+     "y": 0.42,
+     "size": 66,
+     "color": "verde",
+     "at": "toca"
+    },
+    {
+     "underline": "solo lo suyo",
+     "color": "verde",
+     "at": "toca+0.4"
+    }
+   ]
+  },
+  {
+   "p": 24,
+   "type": "terminal",
+   "tr": "rise",
+   "step": 4,
+   "title": "Terminal (ejemplo)",
+   "prompt": "~/mi-servidor ❯",
+   "lines": [
+    {
+     "cmd": "curl localhost:3000/api/pedidos",
+     "at": "terminal",
+     "cps": 20
+    },
+    {
+     "out": "[\n  { \"id\": 1, \"cliente\": \"Ana\", \"producto\": \"Café\", \"cantidad\": 2 },\n  { \"id\": 2, \"cliente\": \"Luis\", \"producto\": \"Pan\", \"cantidad\": 6 }\n]"
+    }
+   ]
+  },
+  {
+   "p": 25,
+   "type": "bullets",
+   "tr": "portal",
+   "title": "Otras librerías *útiles*",
+   "items": [
+    {
+     "text": "*Pino*: registra lo que pasa",
+     "at": "Pino"
+    },
+    {
+     "text": "*Supabase Auth* o jsonwebtoken: sesiones",
+     "at": "sesiones"
+    },
+    {
+     "text": "*Stripe* o Mercado Pago: cobrar",
+     "at": "cobrar"
+    }
+   ]
+  },
+  {
+   "p": 26,
+   "type": "iso",
+   "tr": "rise",
+   "step": 5,
+   "title": "*React*: piezas que se dibujan solas",
+   "blocks": [
+    {
+     "id": "p",
+     "shape": "window",
+     "x": 0,
+     "y": 0,
+     "s": 1.4,
+     "color": "azul",
+     "label": "Página",
+     "at": "interfaces"
+    },
+    {
+     "id": "l",
+     "shape": "window",
+     "x": 4,
+     "y": 0,
+     "s": 1,
+     "color": "violeta",
+     "label": "Lista",
+     "at": "componentes"
+    },
+    {
+     "id": "t",
+     "shape": "window",
+     "x": 7,
+     "y": 0.3,
+     "s": 0.75,
+     "color": "verde",
+     "label": "Tarjeta de producto",
+     "at": "tarjeta"
+    }
+   ],
+   "links": [
+    {
+     "from": "p",
+     "to": "l",
+     "at": "piezas"
+    },
+    {
+     "from": "l",
+     "to": "t",
+     "at": "tarjeta+0.3"
+    }
+   ]
+  },
+  {
+   "p": 27,
+   "type": "browser",
+   "tr": "slide",
+   "step": 5,
+   "img": "caps/next.png",
+   "title": "nextjs.org (página oficial)",
+   "cam": [
+    {
+     "at": "Next.js",
+     "focus": "titulo",
+     "d": 1.1
+    },
+    {
+     "at": "terminal",
+     "focus": "comando",
+     "d": 1.0
+    }
+   ],
+   "highlight": [
+    {
+     "at": "terminal",
+     "target": "comando",
+     "label": "npx create-next-app@latest",
+     "d": 3
+    }
+   ],
+   "insets": [
+    {
+     "at": "TypeScript",
+     "d": 5.6,
+     "kind": "list",
+     "label": "App Router",
+     "color": "azul",
+     "items": [
+      "Cada *carpeta* dentro de app es una ruta",
+      "app/pedidos/page.tsx → */pedidos*",
+      "Acepta *TypeScript* y el App Router"
+     ]
+    }
+   ]
+  },
+  {
+   "p": 28,
+   "type": "code",
+   "tr": "portal",
+   "step": 5,
+   "title": "app/pedidos/page.tsx",
+   "file": "page.tsx",
+   "codeFile": "repo/servidor-negocio/web/app/pedidos/page.tsx",
+   "lines": [
+    1,
+    16
+   ],
+   "highlight": [
+    {
+     "at": "fetch",
+     "lines": [
+      5,
+      6
+     ],
+     "note": "Llama a *tu servidor*",
+     "d": 2.6
+    },
+    {
+     "at": "muestras",
+     "lines": [
+      11,
+      13
+     ],
+     "note": "Dibuja los *pedidos*",
+     "d": 2.4
+    }
+   ]
+  },
+  {
+   "p": 29,
+   "type": "story",
+   "tr": "rise",
+   "palette": "noche",
+   "items": [
+    {
+     "kind": "window",
+     "x": 0.8,
+     "y": 0.42,
+     "s": 1,
+     "depth": 0.3,
+     "at": 0
+    },
+    {
+     "kind": "person",
+     "char": "cafetera",
+     "pose": "think",
+     "x": 0.24,
+     "y": 0.93,
+     "s": 1.0,
+     "depth": 0.55,
+     "at": 0.2,
+     "facing": 1
+    },
+    {
+     "kind": "person",
+     "char": "dev-joven",
+     "pose": "present",
+     "x": 0.56,
+     "y": 0.93,
+     "s": 1.0,
+     "depth": 0.6,
+     "at": 0.5,
+     "talk": true,
+     "flip": true
+    },
+    {
+     "kind": "note",
+     "text": "Catálogo\nPedidos\nReservas",
+     "x": 0.1,
+     "y": 0.42,
+     "s": 0.9,
+     "depth": 0.8,
+     "at": "catálogo"
+    },
+    {
+     "kind": "bubble",
+     "text": "Instalación +\nmantenimiento",
+     "x": 0.62,
+     "y": 0.24,
+     "s": 1,
+     "depth": 0.85,
+     "at": "cobras"
+    }
+   ],
+   "cam": [
+    {
+     "at": 0,
+     "x": 0.5,
+     "y": 0.5,
+     "z": 1
+    },
+    {
+     "at": "catálogo",
+     "x": 0.3,
+     "y": 0.55,
+     "z": 1.15,
+     "d": 1.4
+    },
+    {
+     "at": "cobras",
+     "x": 0.5,
+     "y": 0.45,
+     "z": 1.08,
+     "d": 1.2
+    }
+   ]
+  },
+  {
+   "p": 30,
+   "type": "hook",
+   "tr": "rise",
+   "layout": "center",
+   "title": "Comenta *«servidor»* y te lo paso",
+   "sub": "Aprende más en sfess.com",
+   "subAt": "aprender",
+   "punch": [
+    "Comenta"
+   ],
+   "visual": {
+    "type": "iso",
+    "scale": 0.55,
+    "grid": 0,
+    "blocks": [
+     {
+      "id": "c",
+      "shape": "chat",
+      "x": 0,
+      "y": 0,
+      "color": "coral",
+      "t": 0.2
+     },
+     {
+      "id": "s",
+      "shape": "server",
+      "x": 2.8,
+      "y": 0,
+      "color": "verde",
+      "t": 0.5
+     }
+    ],
+    "links": [
+     {
+      "from": "c",
+      "to": "s",
+      "t": 0.9
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+[curious] Claude puede hacer la página web de tu negocio… pero para hacerla bien, le falta una cosa: una skill.
+
+[warmly] Una inteligencia artificial sabe de todo un poco. Pero no sabe cómo trabaja tu negocio: tus colores, tus precios, tus pasos. Y no le vas a explicar todo cada vez.
+
+[confidently] Una skill es justo eso: una carpeta con instrucciones, ejemplos y código, que le enseña a la IA a hacer una tarea a tu manera. Siempre igual, siempre bien.
+
+[curious] Por dentro, es un archivo llamado {SKILL punto eme de|SKILL.md}. Arriba lleva un nombre y una descripción. Abajo, los pasos que debe seguir. Y puede traer scripts, plantillas o imágenes.
+
+[serious] Lo genial es cómo la usa el agente. Al empezar, solo lee el nombre y la descripción de cada skill. Cuando tu pedido coincide, abre las instrucciones completas… y solo si hace falta, ejecuta sus scripts. Así puede tener muchas skills sin llenarse la memoria.
+
+[warmly] Anthropic las presentó en octubre de dos mil veinticinco, y en diciembre las publicó como estándar abierto. Hoy otras plataformas de IA también las usan.
+
+[confidently] Ahora imagina una skill para tu negocio. Le dices a Claude: hazme la página de mi cafetería…
+
+[warmly] …y ya sabe tu estilo, tus secciones y tus textos. En vez de empezar de cero cada vez, la arma siguiendo tus reglas.
+
+[curious] ¿Quieres la skill para crear la página de tu negocio? Comenta «skill» y te la paso. Y si quieres una hecha a tu medida… contáctame.

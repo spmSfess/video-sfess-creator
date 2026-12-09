@@ -1,0 +1,61 @@
+[confident] Con Node.js, Express y Supabase puedes tener el servidor de un negocio funcionando en una tarde: pedidos, clientes, reservas… y cobrar por hacerlo. Hoy te enseño cómo, paso a paso, con código real.
+
+[warmly] En este video vamos a ver cinco pasos. Uno: instalar Node. Dos: crear el servidor con Express y sus paquetes clave. Tres: ordenar el proyecto en capas, como en una empresa. Cuatro: conectarlo a Supabase. Y cinco, al final: conectar el frontend con Next.js. Quédate hasta el final, porque te dejo el proyecto completo.
+
+[curious] Paso uno: Node. Node.js es lo que te deja correr JavaScript fuera del navegador, en un servidor. Con él construyes la parte que nadie ve: la que guarda los datos, valida y responde.
+
+[confident] Para instalarlo, entra a la página oficial: nodejs punto org. Escanea el código QR o escribe la dirección. Pícale a descargar y elige la versión LTS, que es la estable y con soporte largo. Instálala como cualquier programa: siguiente, siguiente, finalizar.
+
+[confident] Ahora abre la terminal. Escribe {node guion v|node -v} y presiona Enter. Si te responde un número de versión, ya está. Haz lo mismo con {ene pe eme guion v|npm -v}. {ene pe eme|npm} es el gestor de paquetes: con él vas a instalar todo lo demás.
+
+[curious] Paso dos: el servidor. Crea una carpeta para tu proyecto y adentro escribe {ene pe eme init guion ye|npm init -y}. Eso crea el archivo {package punto yeison|package.json}: la ficha de tu proyecto, con su nombre, sus scripts y sus dependencias.
+
+[serious] Aquí hay una decisión importante: el tipo de módulos. Node tiene dos formas de importar código. La antigua, CommonJS, usa {require|require()}. La moderna, los módulos de JavaScript, usa import y export. Si en el {package punto yeison|package.json} agregas {type module|"type": "module"}, todo tu proyecto usa import. Y si no, puedes forzarlo por archivo: punto {eme yei es|mjs} para módulos modernos y punto {ce yei es|cjs} para CommonJS. Hoy, usa module.
+
+[curious] ¿Y por qué Express, si Node ya trae un servidor? Node incluye el módulo {hache te te pe|http}, pero es muy básico: tú tendrías que leer cada ruta, cada cuerpo y cada error a mano. Express es un framework encima de Node que te da rutas, middlewares y respuestas en {yeison|JSON} en pocas líneas. Node es el motor; Express es el volante.
+
+[confident] Instalemos los paquetes clave con un solo comando: {ene pe eme install express cors express rate limit|npm install express cors express-rate-limit}. Cada uno tiene una razón.
+
+[warmly] Cors controla quién puede llamar a tu servidor desde un navegador. Sin él, tu página en otro dominio queda bloqueada; y si lo abres a todos, cualquiera puede usarlo. Lo correcto es decir exactamente qué dominio sí.
+
+[serious] Rate limit pone un límite de peticiones por persona: por ejemplo, cien cada quince minutos. Te protege de bots, de ataques de fuerza bruta y de facturas sorpresa. Es de las primeras cosas que se ponen, no de las últimas.
+
+[curious] Y dos más que vale la pena conocer. Helmet agrega encabezados de seguridad con una sola línea. Y para las llaves secretas, Node moderno ya lee tu archivo {punto env|.env} con la opción {guion guion env file|--env-file}, sin instalar nada extra.
+
+[confident] Con eso, el servidor completo cabe en unas pocas líneas: importas Express, activas {yeison|JSON}, helmet, cors con tu dominio y el límite de peticiones. Agregas una ruta de prueba y escuchas en un puerto. Lo corres con {node guion guion watch|node --watch}, y se reinicia solo cada vez que guardas.
+
+[curious] Paso tres: ordenar el proyecto. Si todo vive en un archivo, a los dos meses nadie lo entiende. Por eso se separa en capas, cada una con un solo trabajo.
+
+[confident] Las rutas son los endpoints: la dirección y el método, por ejemplo GET pedidos o POST pedidos. No piensan; solo dicen a quién le toca.
+
+[warmly] Los middlewares son filtros que corren antes: revisar la sesión, validar los datos, medir el tiempo. Si algo falla, cortan el camino y responden con un error claro.
+
+[confident] Los controladores reciben la petición y arman la respuesta. Leen lo que llegó, llaman al servicio correcto y regresan el resultado con su código: doscientos uno si se creó, cuatrocientos si faltó algo.
+
+[serious] Los esquemas definen la forma de los datos: qué campos lleva un pedido, de qué tipo y cuáles son obligatorios. Con una librería como Zod, si alguien manda basura, se rechaza antes de tocar tu base de datos.
+
+[curious] Y los servicios son los únicos que hablan con la base de datos: leen, guardan, actualizan. Así, si mañana cambias de base de datos, solo tocas esta capa.
+
+[confident] Así queda la estructura: una carpeta src con routes, middlewares, controllers, schemas y services, más un archivo app que las conecta y un server que arranca. El viaje de una petición siempre es el mismo: ruta, middleware, controlador, servicio, base de datos… y de regreso.
+
+[serious] Y no olvides el manejo de errores. Al final de todo pones un middleware especial, con cuatro parámetros, que atrapa cualquier error, lo registra y responde con un mensaje limpio. Nunca le muestres al cliente el detalle interno de un error: eso le da pistas a un atacante.
+
+[confident] Paso cuatro: Supabase. Supabase te da una base de datos Postgres en la nube, con panel, autenticación y almacenamiento. Entra a supabase punto com, crea un proyecto y una tabla de pedidos.
+
+[serious] En la configuración del proyecto copias dos cosas: la URL y la llave secreta. Van en tu archivo {punto env|.env} y nunca en el código ni en el frontend. Luego instalas su cliente con {ene pe eme install arroba supabase supabase yei es|npm install @supabase/supabase-js}, y tu servicio queda en tres líneas: crear el cliente, consultar la tabla, regresar los datos.
+
+[warmly] Un consejo de seguridad: activa las políticas de seguridad por fila en tus tablas. Así, aunque alguien consiga la llave pública, solo ve lo que le toca.
+
+[confident] Para probar sin frontend, usa la terminal: {curl localhost tres mil barra api barra pedidos|curl localhost:3000/api/pedidos}. Si responde la lista en {yeison|JSON}, tu servidor ya habla con Supabase. También puedes usar extensiones como Thunder Client dentro de Visual Studio Code.
+
+[curious] Otras librerías que vas a ver en casi todo proyecto: Pino para registrar lo que pasa, jsonwebtoken o la autenticación de Supabase para las sesiones, y Stripe o Mercado Pago para cobrar. No necesitas todas el primer día; agrégalas cuando las necesites.
+
+[confident] Paso cinco: el frontend. React es una librería para construir interfaces con componentes: piezas pequeñas, como una tarjeta de producto, que reciben datos y se dibujan solas cuando esos datos cambian.
+
+[confident] La forma recomendada de empezar es Next.js. En la terminal escribe {ene pe equis create next app arroba latest|npx create-next-app@latest}, acepta TypeScript y el App Router. En el App Router, cada carpeta dentro de app es una ruta: app, pedidos, page punto {te ese equis|tsx} es la página de pedidos.
+
+[warmly] Desde esa página llamas a tu servidor con fetch, y muestras los pedidos. Aquí se cierra el círculo: por eso configuraste cors con el dominio de tu frontend.
+
+[confident] ¿Y cómo se convierte esto en dinero? Casi todo negocio pequeño necesita lo mismo: un catálogo, pedidos, reservas y un panel para verlos. Con esta base lo entregas en días, lo publicas en servicios como Render o Vercel, y cobras por la instalación y por el mantenimiento mensual.
+
+[curious] ¿Quieres el proyecto completo, con las capas, Supabase y Next.js? Comenta «servidor» y te lo paso. Y si quieres aprender a construirlo con más detalle, entra a sfess punto com.

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Café Origen · página de ejemplo</title>
+<style>
+@font-face{font-family:IS;src:url("fonts/InstrumentSans-Bold.ttf");font-weight:700}
+@font-face{font-family:IS;src:url("fonts/InstrumentSans-Regular.ttf");font-weight:400}
+:root{--cafe:#3B2416;--crema:#F5ECDD;--canela:#B8642E;--verde:#2F5B4A}
+*{box-sizing:border-box;margin:0}
+body{font-family:IS,system-ui,sans-serif;background:var(--crema);color:var(--cafe)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 64px}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.02em}
+.logo span{color:var(--canela)}
+nav a{color:var(--cafe);text-decoration:none;margin-left:28px;font-size:16px}
+.aviso{background:var(--cafe);color:var(--crema);text-align:center;font-size:13px;padding:6px;letter-spacing:.08em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 64px 64px}
+.hero h1{font-size:72px;line-height:1.02;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--canela)}
+.hero p{font-size:20px;margin:22px 0 30px;max-width:520px;opacity:.85}
+.btn{display:inline-block;background:var(--verde);color:#fff;padding:16px 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none}
+.btn.sec{background:transparent;color:var(--cafe);border:2px solid var(--cafe);margin-left:12px}
+.taza{aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 50% 42%,#6B3E22 0 26%,#2A170C 27% 31%,#F3E3C8 32% 46%,transparent 47%),linear-gradient(135deg,#D9A566,#B8642E);position:relative;box-shadow:0 30px 60px rgba(59,36,22,.25)}
+.taza:after{content:"";position:absolute;left:50%;top:42%;width:26%;height:26%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 40%,#9C6239,#5A3119)}
+section{padding:56px 64px}
+h2{font-size:40px;letter-spacing:-.02em;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border-radius:22px;padding:26px;box-shadow:0 12px 30px rgba(59,36,22,.08)}
+.card .ic{width:54px;height:54px;border-radius:16px;margin-bottom:16px}
+.card h3{font-size:22px;margin-bottom:8px}.card p{opacity:.75;line-height:1.45}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:#1FA855;color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+</style></head>
+<body>
+<div class="aviso">Página de ejemplo creada con una skill</div>
+<nav><div class="logo">Café <span>Origen</span></div><div><a href="#">Menú</a><a href="#">Horarios</a><a href="#">Contacto</a></div></nav>
+<header class="hero"><div><h1>Café de especialidad, <em>tostado aquí mismo</em></h1>
+<p>Granos de pequeños productores, pan recién horneado y un lugar tranquilo para trabajar o platicar.</p>
+<a class="btn" id="pedir" href="#">Pedir para llevar</a><a class="btn sec" href="#">Ver el menú</a></div><div class="taza"></div></header>
+<section><h2>Lo que preparamos</h2><div class="grid">
+<div class="card"><div class="ic" style="background:#B8642E"></div><h3>Café de filtro</h3><p>V60 y prensa francesa con el grano de la semana.</p></div>
+<div class="card"><div class="ic" style="background:#2F5B4A"></div><h3>Espresso y lattes</h3><p>Leche entera, de avena o deslactosada.</p></div>
+<div class="card"><div class="ic" style="background:#D9A566"></div><h3>Pan de la casa</h3><p>Conchas, croissants y pan de masa madre.</p></div></div></section>
+<section class="info"><div class="card"><h3>Horarios</h3><p>Lunes a sábado · de la mañana a la tarde</p></div>
+<div class="card"><h3>Contacto</h3><p style="margin-bottom:14px">Escríbenos y te apartamos tu pedido.</p><a class="wa" id="wa" href="#">Escribir por WhatsApp</a></div></section>
+</body></html>

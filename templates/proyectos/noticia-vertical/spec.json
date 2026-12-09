@@ -1,0 +1,17 @@
+{
+ "format": "vertical", "style": "educativo", "look": "noche", "art": "motion",
+ "scenes": [
+  {"p":0, "type":"hook", "layout":"top", "title":"*Cambió* algo que te afecta hoy", "sub":"Noticia en 45 segundos", "subAt":"afecta", "punch":["hoy"],
+   "visual":{"type":"iso","scale":0.9,"grid":0,"blocks":[{"id":"p","shape":"phone","x":0,"y":0,"color":"azul","t":0.2},{"id":"c","shape":"chat","x":2.6,"y":0.2,"color":"coral","t":0.6}],"links":[{"from":"p","to":"c","t":1}]},
+   "ctas":[{"at":"cambiar","d":2.6,"text":"Míralo hasta el final","sub":"te digo qué hacer"}]},
+  {"p":1, "type":"news", "tr":"rise", "source":"Blog oficial de la empresa", "date":"esta semana", "headline":"Reemplaza este texto con el *titular real* de la fuente", "stamp":"Nuevo", "stampColor":"verde", "stampAt":"anuncio",
+   "insets":[{"at":"anuncio","d":3,"kind":"doc","label":"Fuente","docs":[{"meta":"Blog oficial","title":"Título del anuncio","mark":"La frase clave citada"}]}]},
+  {"p":2, "type":"bullets", "tr":"portal", "title":"En *3 puntos*",
+   "items":[{"text":"*Qué* cambia","at":"primero"},{"text":"A *quién* afecta","at":"segundo"},{"text":"*Desde cuándo*","at":"tercero"}]},
+  {"p":3, "type":"iso", "tr":"slide", "title":"Qué *hacer*",
+   "blocks":[{"id":"a","shape":"gear","x":0,"y":0,"color":"verde","label":"Actualiza","at":"actualiza"},{"id":"b","shape":"window","x":0,"y":3,"color":"azul","label":"Revisa tu configuración","at":"revisa"},{"id":"c","shape":"folder","x":0,"y":6,"color":"ambar","label":"Guarda una copia","at":"copia"}],
+   "links":[{"from":"a","to":"b","at":"revisa"},{"from":"b","to":"c","at":"copia"}]},
+  {"p":4, "type":"hook", "tr":"rise", "layout":"center", "title":"Comenta *«noticia»*", "sub":"y sígueme para enterarte primero", "subAt":"sígueme",
+   "visual":{"type":"iso","scale":0.6,"grid":0,"blocks":[{"id":"c","shape":"chat","x":0,"y":0,"color":"coral","t":0.2}]}}
+ ]
+}

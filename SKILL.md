@@ -50,6 +50,12 @@ Estructura de los primeros 15 s (estilo de los grandes canales):
 ## Tipografía y títulos
 Sin subrayados en títulos ni textos: el concepto marcado con `*` solo cambia de color. Letra siempre redondeada (Nunito o Fredoka, según el look). **Nada de etiquetas pequeñas encima de los títulos grandes**: el campo `kicker` se ignora (salvo en `thumbnail` o con `"kickers": true`). Los dibujos de `story` llevan contorno a lápiz, volumen pintado y detalles (botones, orejas, mejillas, nariz); si agregas personajes u objetos, mantén ese nivel de detalle.
 
+## Plantillas completas y validador (úsalos siempre)
+- Empieza copiando la plantilla más parecida de `templates/proyectos/` (tutorial-codigo, explicacion-negocio, historia-ciencia, noticia-vertical; ver su LEEME). Son specs reales con escenas complejas.
+- Antes de generar voz o renderizar: `python3 scripts/validar.py <proyecto>` hasta 0 errores. Revisa también los avisos de variedad.
+- Comando único: `bash scripts/video.sh <proyecto> borrador` (valida, voz y hoja de contactos) y luego `final`.
+- En un servidor: ver `references/servidor.md`.
+
 ## Plan de variedad (obligatorio: ningún video igual al anterior)
 Antes de escribir el spec, decide y anota en el plan:
 1. **Look** (`"look"` en el spec): `ingenieria` (hoja técnica, sans), `editorial` (papel cálido, serif Instrument Serif), `noche` (oscuro índigo, Bricolage), `natural` (verdes y ocres, Bricolage), `tecno` (negro y lima, Big Shoulders en mayúsculas). Elige según el tema y **no repitas el look del video anterior**.

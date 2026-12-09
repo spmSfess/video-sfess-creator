@@ -31,7 +31,7 @@ function drawInsets(c, sc, t) {
     shadow(c, true, 80, 30, 'rgba(6,9,18,.45)'); rrect(c, px, py, pw, ph, 26 * U); c.fillStyle = bg; c.fill(); shadow(c, false);
     // cabecera del panel: asa + etiqueta mono + regla
     c.fillStyle = alpha(ink, .18); rrect(c, W / 2 - 34 * U, py + 14 * U, 68 * U, 6 * U, 3 * U); c.fill();
-    const hx = px + 44 * U, hy = py + 40 * U; DARKBG = dark; pill(c, o.label || ({ doc: 'Ejemplo', stat: 'Dato', list: 'En concreto', quote: 'Cita', image: 'Ejemplo', link: 'Página oficial' }[o.kind] || 'Ejemplo'), hx, hy, t, t0 + .2, { color: o.color || 'azul' });
+    const hx = px + 44 * U, hy = py + 40 * U; DARKBG = dark; pill(c, o.header || (o.kind !== 'stat' && o.label) || ({ doc: 'Ejemplo', stat: 'Dato', list: 'En concreto', quote: 'Cita', image: 'Ejemplo', link: 'Página oficial' }[o.kind] || 'Ejemplo'), hx, hy, t, t0 + .2, { color: o.color || 'azul' });
     c.strokeStyle = alpha(ink, .1); c.lineWidth = 1; c.beginPath(); c.moveTo(px + 30 * U, hy + 52 * U); c.lineTo(px + pw - 30 * U, hy + 52 * U); c.stroke();
     const bx = px + 44 * U, by = hy + 76 * U, bw = pw - 88 * U, bh = py + ph - by - 36 * U; c.beginPath(); c.rect(px, hy + 54 * U, pw, ph - (hy + 54 * U - py)); c.clip();
     if (o.title && o.kind !== 'stat' && o.kind !== 'link') richText(c, o.title, bx, by + 40 * U, t, { size: 40 * U, maxW: bw, t0: t0 + .3, color: ink });

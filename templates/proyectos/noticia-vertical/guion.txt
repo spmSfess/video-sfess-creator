@@ -1,0 +1,9 @@
+[urgent] Ojo si usas esta herramienta: acaban de cambiar algo que te afecta hoy.
+
+[confident] La empresa anunció la novedad en su blog oficial esta semana. Aquí está el anuncio.
+
+[serious] Lo importante en tres puntos: primero, qué cambia; segundo, a quién afecta; y tercero, desde cuándo.
+
+[curious] Si eres usuario, esto es lo que tienes que hacer: actualiza, revisa tu configuración y guarda una copia.
+
+[warmly] ¿Te sirvió? Comenta «noticia» y sígueme para enterarte primero.
