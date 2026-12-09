@@ -1,0 +1,12 @@
+{
+ "_nota": "Respelling para voces locales en español (Kokoro). Clave = como se escribe, valor = como debe sonar. Se aplica palabra completa, sin importar mayúsculas. Agrega aquí cada palabra que la voz diga mal.",
+ "Node.js": "Nóud yei es", "Node": "Nóud", "Next.js": "Necst yei es", "Next": "Necst", "JavaScript": "Yava escript", "TypeScript": "Táip escript",
+ "Express": "Ecsprés", "Supabase": "Súpabeis", "React": "Riáct", "frontend": "front end", "backend": "bac end", "framework": "fréimguork",
+ "middlewares": "mídelguers", "middleware": "mídelguer", "helmet": "jélmet", "Helmet": "Jélmet", "rate limit": "réit límit", "Rate limit": "Réit límit",
+ "Zod": "Sod", "jsonwebtoken": "yéison güeb tóquen", "Stripe": "Estráip", "Vercel": "Vérsel", "Render": "Rénder", "App Router": "Ap Ráuter",
+ "fetch": "fech", "GET": "guet", "POST": "póust", "curl": "kerl", "localhost": "lócal jost", "Thunder Client": "Tánder Cláient",
+ "Visual Studio Code": "Víshual Estúdio Coud", "Postgres": "Póstgres", "URL": "u erre ele", "LTS": "ele te ese", "API": "a pe i", "QR": "cu erre",
+ "CommonJS": "Cómon yei es", "import": "ímport", "export": "éxport", "module": "módiul", "endpoints": "éndpoints", "endpoint": "éndpoint",
+ "Enter": "Énter", "routes": "ráuts", "router": "ráuter", "controllers": "contróulers", "services": "sérvises", "schemas": "esquemas",
+ "Pino": "Pino", "Claude": "Cláud", "skill": "esquil", "skills": "esquils", "YouTube": "Iútub", "Google": "Gúgol", "online": "onláin", "software": "sóftuer"
+}

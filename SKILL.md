@@ -31,7 +31,10 @@ Profesional, con inspiración de **ingeniería**:
 Elige uno en el plan y alterna entre videos.
 
 ## Personajes guardados (`assets/personajes/`)
-Cada vez que crees un personaje para `story`, guárdalo como `assets/personajes/<nombre>.json` (aspecto: pelo, colores, bigote; ver el README de esa carpeta) y úsalo con `{"kind":"person","char":"<nombre>", "pose":…}`. Antes de crear uno, revisa si ya existe. Súbelo al repo como cualquier componente.
+Hay una biblioteca de personajes (dueña de negocio, dev joven, cafetera, señor cliente, emprendedora…). Úsalos con `{"kind":"person","char":"<nombre>","pose":…}`.
+- **No repitas siempre el mismo:** elige el que encaje con la historia y, si ninguno encaja, **crea uno nuevo** y guárdalo como `assets/personajes/<nombre>.json` (con `descripcion`) y súbelo.
+- Aspecto disponible: ropa (`outfit`: suit, shirt, hoodie, apron, blouse, sweater), peinado (`hair`: short, bun, long, ponytail, curly, wild, buzz, bald), colores de piel, pelo, ojos y ropa, `glasses`, `beard`, `mustache`, `earrings`. Poses: stand, sit, write, think, point, wave, present, walk, fall. `talk: true` mueve la boca; `flip: true` lo voltea.
+- El pelo nunca tapa la cara: la parte de atrás va detrás de la cabeza y el fleco queda arriba de las cejas. Revisa la hoja de contactos de cerca: ojos, cejas y boca deben verse.
 
 ## Iconos solo oficiales
 Logos e iconos de marcas: siempre los oficiales con `scripts/icono.py` (Simple Icons) o el press kit de la marca. Nunca dibujados ni recreados con IA. Ver `references/iconos.md`.
@@ -123,6 +126,9 @@ Antes de escribir el spec, decide y anota en el plan:
   - vuelve a empaquetar la skill para instalarla.
 
   Sin acceso a GitHub en la sesión, avisa a la persona y deja el commit local listo.
+
+## Voz sin ElevenLabs
+Si no hay créditos, `python3 scripts/voz_local.py <proyecto>` genera una voz local (Kokoro) con pronunciación corregida (`references/pronunciacion.json`: agrega cada palabra que suene mal), pausas naturales por frase y masterización. Escribe `voz.mp3` y `starts.txt` con cortes exactos. Es para borradores: dile a la persona que ElevenLabs o su propia voz suenan mejor y entrégale `guion-elevenlabs.txt`.
 
 ## Música
 Jazz suave sintetizado (piano eléctrico, contrabajo caminando y escobillas, en swing) a volumen bajo, que baja aún más cuando habla la voz. Sin sonidos de transición.

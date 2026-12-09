@@ -1,2 +1,2 @@
-{"nombre": "duena-negocio", "descripcion": "Dueña de un negocio pequeño: chongo oscuro, saco azul pizarra, corbata terracota. Usada en 'Qué es una skill'.",
- "kind": "person", "hair": "bun", "hairColor": "#3A2A1E", "coat": "#4A5A6A", "tie": "#B5532B", "skin": "#E9C3A0"}
+{"nombre": "duena-negocio", "descripcion": "Dueña de un negocio pequeño: chongo oscuro, saco azul pizarra y corbata terracota. Salió en 'Qué es una skill' y 'Servidor Node'.",
+ "kind": "person", "outfit": "suit", "hair": "bun", "hairColor": "#3A2A1E", "coat": "#4A5A6A", "tie": "#B5532B", "skin": "#E9C3A0", "earrings": true, "eyes": "#5A3B22"}
