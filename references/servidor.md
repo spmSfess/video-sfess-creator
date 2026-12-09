@@ -11,7 +11,7 @@ Voz: `ELEVENLABS_API_KEY` y `ELEVENLABS_VOICE_ID` como variables de entorno (nun
 
 ## Flujo recomendado (con aprobación humana)
 1. El agente elige plantilla, investiga con fuentes y escribe `guion.txt` + `spec.json`:
-   `opencode run "Con la skill sfess-video-studio, haz un video sobre <tema>. Copia la plantilla más parecida de templates/proyectos, valida con scripts/validar.py y corre scripts/video.sh <proyecto> borrador."`
+   `opencode run "Con la skill sfess-video-studio, haz un video sobre <tema>. Lee assets/historial.json y references/lecciones.md, inventa una secuencia nueva (usa templates/proyectos solo como ejemplos de sintaxis), agrega algo nuevo al motor si hace falta, valida con scripts/validar.py y corre scripts/video.sh <proyecto> borrador."`
 2. Tú revisas el guion y `hoja.jpg` (por ejemplo, con `scp` o un enlace).
 3. `bash scripts/video.sh <proyecto> final` → `video.mp4`.
 4. Descarga: `scp usuario@servidor:~/videos/<proyecto>/video.mp4 .` o súbelo con rclone a tu nube.

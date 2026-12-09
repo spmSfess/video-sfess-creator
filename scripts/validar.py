@@ -93,6 +93,32 @@ def main(proj):
     if ctas > 2: avi(f'{ctas} CTA: máximo 2 (uno al inicio y otro al final)')
     if len(paras) >= 12 and not any(s.get('type') == 'roadmap' for s in S): avi('video largo sin escena "roadmap" (lo que vas a ver) al inicio')
     if any(s.get('type') == 'roadmap' for s in S) and not any(s.get('step') for s in S): avi('hay roadmap pero ninguna escena tiene "step"')
+    # --- creatividad: comparar con el historial y con las plantillas (son ejemplos, no moldes) ---
+    try:
+        sys.path.insert(0, os.path.join(SK, 'scripts')); from registrar import huella
+        import difflib
+        yo = huella(proj); H = json.load(open(os.path.join(SK, 'assets', 'historial.json'), encoding='utf-8')) if os.path.exists(os.path.join(SK, 'assets', 'historial.json')) else []
+        H = [h for h in H if h['id'] != yo['id']]
+        base = os.path.join(SK, 'templates', 'proyectos')
+        tpl = [huella(os.path.join(base, d)) for d in sorted(os.listdir(base)) if os.path.exists(os.path.join(base, d, 'spec.json'))] if os.path.isdir(base) else []
+        if os.path.abspath(proj).startswith(os.path.abspath(base)): tpl = []
+        if not spec.get('idea'): avi('agrega "idea" al spec: la metáfora visual de ESTE video, en una frase (no la de un video anterior)')
+        for h in H + tpl:
+            r = difflib.SequenceMatcher(None, yo['tipos'], h['tipos']).ratio()
+            if r >= .9 and h in tpl: err(f'copiaste la plantilla "{h["id"]}" ({int(r * 100)}% igual): las plantillas son ejemplos; inventa tu propia secuencia')
+            elif r >= .7: avi(f'la secuencia de escenas se parece {int(r * 100)}% a "{h["id"]}": inventa otro orden u otras escenas')
+        if H:
+            u = H[-1]
+            if yo['look'] == u['look']: avi(f'mismo look que el video anterior ({u["look"]}): elige otro')
+            if yo['portada'] == u['portada']: avi(f'misma portada que el video anterior ({u["portada"]}): cambia layout o visual')
+            if yo['art'] == u['art'] and len(H) >= 2 and H[-2]['art'] == u['art']: avi(f'tres videos seguidos con art "{u["art"]}": prueba el otro')
+            usado = set()
+            for h in H: usado |= set(h['tipos']) | set(h['personajes']) | set(h['formas']) | set(h['props'])
+            nuevo = (set(yo['tipos']) | set(yo['personajes']) | set(yo['formas']) | set(yo['props'])) - usado
+            if not nuevo: avi('nada nuevo respecto a videos anteriores: crea al menos un componente, forma, prop o personaje nuevo (y súbelo al motor)')
+            else: print('NOVEDAD', ', '.join(sorted(nuevo)))
+    except Exception as e:
+        avi(f'no pude comparar con el historial ({e})')
     for m in E: print('ERROR ', m)
     for m in A: print('AVISO ', m)
     print(f'{len(E)} errores, {len(A)} avisos · {len(S)} escenas · {len(paras)} párrafos')

@@ -1,6 +1,6 @@
 # Plantillas de proyecto completas
 
-Cada carpeta es un video real o de ejemplo con **guion.txt + spec.json** que ya pasan `scripts/validar.py`. Copia la que más se parezca, cambia el texto y las anclas, y valida.
+Cada carpeta es un video real o de ejemplo con **guion.txt + spec.json** que pasan `scripts/validar.py`. Son **material de estudio, no moldes**: léelas para aprender cómo se escribe cada tipo de escena compleja y luego **inventa una secuencia nueva** para tu tema (otra metáfora, otro orden, algo que no exista todavía). El validador avisa si tu video se parece demasiado a una plantilla o a un video anterior.
 
 | Plantilla | Formato | Estilo | Escenas que enseña |
 |---|---|---|---|
@@ -10,8 +10,8 @@ Cada carpeta es un video real o de ejemplo con **guion.txt + spec.json** que ya 
 | `noticia-vertical/` | 9:16, 45 s | look noche | portada top, CTA temprano, news con documento fuente, bullets, iso de pasos |
 
 ## Cómo se usa (también para una IA)
-1. `cp -r templates/proyectos/<plantilla> ~/videos/<fecha>-<tema>`
-2. Reescribe `guion.txt` (un párrafo = una escena, con `[etiquetas]` de voz y `{lo que se dice|lo que se ve}`).
+1. Crea la carpeta con `bash scripts/new_project.sh` (o a mano) y escribe desde cero, mirando estas plantillas solo como referencia de sintaxis.
+2. Escribe `guion.txt` (un párrafo = una escena, con `[etiquetas]` de voz y `{lo que se dice|lo que se ve}`).
 3. Ajusta `spec.json`: mismo número de escenas que párrafos; cada `"at"` debe ser una palabra de su párrafo.
 4. Capturas e iconos: `node scripts/capture.js --url … --out caps/x.png --find nombre=css:…` y `python3 scripts/icono.py <proyecto> marca`.
 5. `python3 scripts/validar.py <proyecto>` hasta tener 0 errores (y pocos avisos).

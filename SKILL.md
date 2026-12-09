@@ -50,11 +50,16 @@ Estructura de los primeros 15 s (estilo de los grandes canales):
 ## Tipografía y títulos
 Sin subrayados en títulos ni textos: el concepto marcado con `*` solo cambia de color. Letra siempre redondeada (Nunito o Fredoka, según el look). **Nada de etiquetas pequeñas encima de los títulos grandes**: el campo `kicker` se ignora (salvo en `thumbnail` o con `"kickers": true`). Los dibujos de `story` llevan contorno a lápiz, volumen pintado y detalles (botones, orejas, mejillas, nariz); si agregas personajes u objetos, mantén ese nivel de detalle.
 
-## Plantillas completas y validador (úsalos siempre)
-- Empieza copiando la plantilla más parecida de `templates/proyectos/` (tutorial-codigo, explicacion-negocio, historia-ciencia, noticia-vertical; ver su LEEME). Son specs reales con escenas complejas.
-- Antes de generar voz o renderizar: `python3 scripts/validar.py <proyecto>` hasta 0 errores. Revisa también los avisos de variedad.
-- Comando único: `bash scripts/video.sh <proyecto> borrador` (valida, voz y hoja de contactos) y luego `final`.
-- En un servidor: ver `references/servidor.md`.
+## Crear, no copiar: cada video nuevo y mejor que el anterior (obligatorio)
+Las carpetas de `templates/proyectos/` son **ejemplos para aprender la sintaxis** (cómo se escribe una escena compleja, un panel, un roadmap). **Nunca las copies** como estructura de un video.
+En cada video:
+1. **Lee `assets/historial.json` y `references/lecciones.md`** antes de planear: qué looks, portadas, secuencias de escenas, personajes y metáforas ya se usaron, y qué se aprendió.
+2. **Imagina desde el tema:** ¿cuál es la metáfora visual de *este* tema? (un pedido que viaja por tuberías, una ciudad de datos, un laboratorio, una cocina…). Diseña la secuencia de escenas a partir de esa idea, no de una plantilla.
+3. **Algo nuevo en cada video (al menos uno):** un componente, una forma iso, un prop de story, un personaje, una transición usada de otra forma o una combinación de escenas que no exista en el historial. Si lo creas, agrégalo al motor con su tarjeta y súbelo: así la máquina crece.
+4. **Distinto al anterior:** otro look, otro tipo de portada, otro orden de escenas. El validador compara con el historial y avisa si se parece demasiado.
+5. **Mejora continua:** al terminar, `make_video.sh final` registra el video en el historial; escribe en `references/lecciones.md` 2–3 líneas: qué funcionó, qué se vio mal y qué hacer mejor. El siguiente video debe aplicar esas lecciones.
+- Antes de generar voz o renderizar: `python3 scripts/validar.py <proyecto>` hasta 0 errores; atiende los avisos de variedad y novedad.
+- Comando único: `bash scripts/video.sh <proyecto> borrador` (valida, voz y hoja de contactos) y luego `final`. En un servidor: `references/servidor.md`.
 
 ## Plan de variedad (obligatorio: ningún video igual al anterior)
 Antes de escribir el spec, decide y anota en el plan:

@@ -3,7 +3,7 @@
 #   bash scripts/video.sh <proyecto> borrador   -> valida, genera la voz si falta y la hoja de contactos (hoja.jpg)
 #   bash scripts/video.sh <proyecto> final      -> lo mismo + render completo + mezcla + verificaciones -> video.mp4
 # Voz: usa <proyecto>/voz.mp3 si existe (ElevenLabs o tu propia voz). Si no, genera una voz local gratis (Kokoro).
-# El agente escribe guion.txt y spec.json (copiando una plantilla de templates/proyectos/); este script hace el resto.
+# El agente escribe guion.txt y spec.json (inventados para el tema; las plantillas son solo ejemplos); este script hace el resto.
 set -e
 SK="$(cd "$(dirname "$0")/.." && pwd)"; P="$(cd "$1" && pwd)"; MODO="${2:-borrador}"
 echo "== 1/4 validando"; python3 "$SK/scripts/validar.py" "$P"

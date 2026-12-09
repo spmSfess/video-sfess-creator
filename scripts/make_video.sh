@@ -35,3 +35,5 @@ ffmpeg -v error -y -ss "$(python3 -c "print($DUR-1.2)")" -i "$P/video.mp4" -fram
 echo "MP4: $P/video.mp4  ($(du -h "$P/video.mp4" | cut -f1), ${DUR}s)"
 ffmpeg -nostats -i "$P/video.mp4" -af ebur128 -f null - 2>&1 | grep -A1 "Integrated loudness" | tail -1 | sed "s/^ */sonoridad integrada: /"
 python3 -c "import cv2;print('QR ->',cv2.QRCodeDetector().detectAndDecode(cv2.imread('$P/fin.png'))[0] or 'NO SE LEE')" 2>/dev/null || echo "QR: sin opencv, revisa fin.png a ojo"
+python3 "$SK/scripts/registrar.py" "$P" || true
+echo "Escribe 2-3 lecciones de este video en references/lecciones.md (qué funcionó, qué se vio mal, qué mejorar)."
