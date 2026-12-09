@@ -1,6 +1,6 @@
 /** @componente iso
  *  @tipo escena
- *  @que Isométrico 3D: piezas con forma del tema ("shape": doc, docs, folder, server, database, phone, laptop, monitor, chat, person, window, gear, cloud, lock, box; sin shape = bloque) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader).
+ *  @que Isométrico 3D: piezas con forma del tema ("shape": doc, docs, folder, server, database, phone, laptop, monitor, chat, person, window, gear, cloud, lock, car, box; sin shape = bloque) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader).
  *  @cuando Explicar cómo funciona algo por dentro: arquitectura, flujo de datos, pipelines. Elige en el plan una forma que se parezca a lo que se explica (un documento es "doc", no un cubo). Si falta una forma, agrégala a ISO_SHAPES con su tarjeta.
  *  @ejemplo {"type":"iso","title":"Las *3 piezas*","blocks":[{"id":"a","shape":"doc","x":0,"y":0,"w":1.4,"label":"SKILL.md"},{"id":"b","shape":"server","x":3,"y":0,"label":"API"}],"_":[{"label":"Recorrido","sub":"carpetas","at":"recorrido"}],"links":[{"from":"a","to":"b","label":"archivos"}],"focus":[{"at":"recorrido","id":"a"},{"at":"final","id":null}]}
  */
@@ -8,7 +8,7 @@
 const ISO = { c: Math.cos(Math.PI / 6), s: Math.sin(Math.PI / 6) };
 const isoP = (x, y, z) => [(x - y) * ISO.c, (x + y) * ISO.s - z];
 function shade(h, k) { const [r, g, b] = rgb(h); const f = v => Math.round(clamp(k >= 0 ? v + (255 - v) * k : v * (1 + k), 0, 255)); return `rgb(${f(r)},${f(g)},${f(b)})`; }
-const SHAPE_DEF = { cloud: [1.8, 1.4, 1.2], lock: [1.1, .8, 1.5], doc: [1.1, 1, 1.5], docs: [1.1, 1, 1.5], folder: [1.4, 1, 1.1], server: [1.2, 1.2, 1.6], database: [1.2, 1.2, 1.3], phone: [.9, 1.6, .2], laptop: [1.6, 1.2, 1.1], monitor: [1.8, 1, 1.4], window: [1.6, .6, 1.2], chat: [1.4, .6, 1], person: [.8, .8, 1.6], gear: [1.4, 1.4, .3] };
+const SHAPE_DEF = { car: [2.0, 1.2, .9], cloud: [1.8, 1.4, 1.2], lock: [1.1, .8, 1.5], doc: [1.1, 1, 1.5], docs: [1.1, 1, 1.5], folder: [1.4, 1, 1.1], server: [1.2, 1.2, 1.6], database: [1.2, 1.2, 1.3], phone: [.9, 1.6, .2], laptop: [1.6, 1.2, 1.1], monitor: [1.8, 1, 1.4], window: [1.6, .6, 1.2], chat: [1.4, .6, 1], person: [.8, .8, 1.6], gear: [1.4, 1.4, .3] };
 function isoLayout(sc) {
   if (sc._iso) return sc._iso;
   const B = sc.blocks || []; B.forEach(b => { const D = SHAPE_DEF[b.shape]; if (D) { const k = (b.s || 1) * 1.8; if (b.w == null) b.w = D[0] * k; if (b.d == null) b.d = D[1] * k; if (b.h == null) b.h = D[2] * k; } }); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -73,6 +73,13 @@ const ISO_SHAPES = {
     c.fillStyle = PAPER(); [.3, .5, .7].forEach(q => { c.beginPath(); c.arc(...v(w * q, y + .1, zb + h * .37), 5 * U, 0, 7); c.fill(); }); },
   person: (c, v, w, d, z, h, base) => { const r = Math.min(w, d) * .28; isoCyl(c, v, w / 2, d / 2, z, r, h * .62, base); const hd = v(w / 2, d / 2, z + h * .62 + r * .9), R = isoLayoutS * r * .95;
     const g = c.createRadialGradient(hd[0] - R * .3, hd[1] - R * .3, R * .1, hd[0], hd[1], R); g.addColorStop(0, '#F3D7C2'); g.addColorStop(1, '#C99B7E'); c.fillStyle = g; c.beginPath(); c.arc(hd[0], hd[1], R, 0, 7); c.fill(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1.5; c.stroke(); },
+  car: (c, v, w, d, z, h, base, t, b) => { // coche RC: llantas, chasis, cabina y luces (vibra un poco si "moving")
+    const bz = z + (b.moving ? Math.sin(t * 22) * .015 : 0), tw = w * .2, td = d * .16, th = h * .42;
+    [[w * .08, -td * .2], [w * .72, -td * .2], [w * .08, d - td * .8], [w * .72, d - td * .8]].forEach(([x, y], i) => { if (i >= 2) return; isoBox(c, v, x, y, z, tw, td, th, '#1C1E22'); });
+    isoBox(c, v, 0, d * .08, bz + th * .5, w, d * .84, h * .3, base);
+    isoBox(c, v, w * .28, d * .22, bz + th * .5 + h * .3, w * .42, d * .56, h * .26, shade(base, .12), { top: shade('#9FD6FF', .1), front: shade('#7FB9E6', -.1), right: shade('#5D93C2', -.1) });
+    [[w * .08, d - td * .8], [w * .72, d - td * .8]].forEach(([x, y]) => isoBox(c, v, x, y, z, tw, td, th, '#1C1E22'));
+    c.fillStyle = '#FFE9A3'; [.18, .82].forEach(q => { const p = v(w, d * .08 + d * .84 * q, bz + th * .5 + h * .17); c.beginPath(); c.arc(p[0], p[1], Math.max(3, isoLayoutS * .05), 0, 7); c.fill(); }); },
   cloud: (c, v, w, d, z, h, base, t) => { // nube: cilindros esponjosos sobre una base, flotando
     const fz = z + h * .25 + Math.sin(t * 1.4) * .06, r = Math.min(w, d);
     [[.3, .55, .26, .5], [.62, .5, .3, .62], [.45, .3, .24, .42], [.8, .62, .2, .38]].forEach(([x, y, rr, hh]) => isoCyl(c, v, w * x, d * y, fz, r * rr, h * hh * .55, base)); },

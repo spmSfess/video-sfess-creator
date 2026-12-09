@@ -22,3 +22,8 @@ Después de cada video agrega 2–3 líneas: qué funcionó, qué se vio mal y q
 - Mejorar: en layout full, deja libre la mitad izquierda; verifica con capture.js que no salga "AVISO SIN ESTILOS" antes de usar una captura.
 - (Revisión de la persona) El final con "sfess.com" se perdía en TODOS los videos: el loudnorm de la mezcla se comía los últimos 3 s. Arreglado con relleno antes de normalizar y limitador final; verificar siempre el final del MP4.
 - (Revisión de la persona) Escenas quietas mucho tiempo: ahora hay deriva de cámara y aviso de huecos > 5 s. Portada sin personas, con logo oficial y fondo sobrio. Mapa real para regiones.
+
+## 2026-12-11 · Coche real con Raspberry Pi, servidor y WebSockets
+- Funcionó: diagrama con piezas reales (Fritzing) para "dentro del coche" y para la falla de conexión; código real por fragmentos con notas; forma iso nueva "car".
+- Se vio mal: la escena compare se queda ~10 s sin novedades (no tiene anclas por elemento); varias escenas iso aparecen vacías hasta la primera palabra ancla.
+- Mejorar: que la primera pieza de cada escena entre en el primer segundo; agregar anclas "at" por elemento a compare.
