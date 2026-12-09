@@ -47,6 +47,18 @@ Estructura de los primeros 15 s (estilo de los grandes canales):
 4. **Cada parte** lleva `"step": n` y aparece arriba "Paso n de N · título". Al empezar cada paso, la voz lo anuncia ("Paso dos: …").
 5. **Cumple la promesa** al final, antes del cierre: lo que se prometió en el CTA tiene que aparecer.
 
+## Retención: los primeros 15 segundos (obligatorio)
+La gente decide en los primeros segundos; ahí se pierde la mitad. Reglas:
+1. **0–3 s: cumple la promesa del título ya.** Muestra el resultado (la app funcionando, el coche moviéndose, el plan de $0 en la página oficial), no un logo ni un saludo. La primera frase repite la promesa con otras palabras y algo concreto en juego.
+2. **Primer cambio visual antes de 1,5 s** y algo nuevo cada 2–3 s durante los primeros 15 s (resaltado, zoom, dato, pieza que entra).
+3. **3–15 s: prueba + razón para quedarse.** Un dato o captura real que confirme la promesa y un ciclo abierto ("al final, lo que pasa si…").
+4. **"En este video" corto:** máximo ~6 s, y solo después de haber mostrado la promesa. En videos de menos de 3 min puede ir como CTA superpuesto en vez de escena.
+5. Nada de intros lentas, fundidos largos ni pantallas de título sin movimiento.
+`validar.py` avisa si la portada dura más de 8 s, si el roadmap dura más de 7 s o empieza después del segundo 15, y si hay menos de 5 cambios visuales en los primeros 15 s.
+
+## Miniatura y título (para "Sugeridos")
+Sigue `references/miniaturas.md`: un solo punto focal grande, 1–3 palabras que **complementen** el título sin repetirlo, fondo limpio, legible a 160 px, logos oficiales pegados después. Al entregar un video, da el título y el prompt de miniatura con esa plantilla.
+
 ## Electrónica y hardware: diagramas con piezas reales
 Para robótica, IoT, Raspberry Pi o Arduino usa la escena `circuit`: piezas reales de Fritzing y Adafruit (`assets/piezas/`, ver su LEEME), cables del color correcto con conectores, corriente que fluye (`flow`), picos de corriente como rayo (`spikes`), etiquetas de voltaje con línea guía (`labels`), círculos a mano (`marks`), brillo en piezas (`glow`) y cámara a una pieza o a un pin (`cam` con `focus: "pi:GPIO18"`).
 - Pines por nombre o descripción: `pi:5V`, `pi:GND`, `pi:GPIO18`, `reg:IN+`, `srv:pulse`. Si un pin no se encuentra, build.py lo avisa.

@@ -110,6 +110,32 @@ def main(proj):
                     for x in o: tiempos(x)
             tiempos(s); ts = sorted(ts); gap = max(b - a for a, b in zip(ts, ts[1:]))
             if gap > 5 and s.get('type') not in ('terminal', 'code'): avi(f'escena {n} ({s.get("type")}): ~{gap:.0f} s sin nada nuevo; agrega un inset, un resaltado, un movimiento de cámara o divide la escena')
+    # retención en los primeros 15 s
+    if os.path.exists(wj):
+        PP = {q['i']: q for q in json.load(open(wj, encoding='utf-8')).get('paragraphs', [])}
+        if S and S[0].get('p') in PP and PP[S[0]['p']]['e'] - PP[S[0]['p']]['s'] > 8: avi('la portada dura más de 8 s: cumple la promesa del título en los primeros 3 s y pasa a la prueba')
+        for n, s in enumerate(S):
+            if s.get('type') == 'roadmap' and s.get('p') in PP:
+                q = PP[s['p']]
+                if q['e'] - q['s'] > 7: avi(f'escena {n}: el "en este video" dura {q["e"] - q["s"]:.0f} s; déjalo en ~6 s')
+                if q['s'] > 15: avi(f'escena {n}: el "en este video" empieza en el segundo {q["s"]:.0f}; muévelo antes del 15 o quítalo')
+        ev = 0
+        for s in S:
+            q = PP.get(s.get('p'))
+            if not q or q['s'] >= 15: continue
+            ev += 1; txt_p = txt[s['p']].split(); dur = q['e'] - q['s']
+            def cuenta(o):
+                global_ev = 0
+                if isinstance(o, dict):
+                    for k, v in o.items():
+                        if (k == 'at' or k.endswith('At')) and isinstance(v, str): global_ev += 1
+                        elif k == 't' and isinstance(v, (int, float)): global_ev += 1
+                        else: global_ev += cuenta(v)
+                elif isinstance(o, list):
+                    for x in o: global_ev += cuenta(x)
+                return global_ev
+            ev += cuenta(s)
+        if ev < 5: avi(f'solo {ev} cambios visuales en los primeros 15 s: agrega zoom, resaltados o datos cada 2-3 s')
     if S and S[0].get('type') == 'hook' and not S[0].get('visual'): avi('la portada no tiene "visual" temático')
     if iso_total and iso_cubos == iso_total: avi('el isométrico usa solo cubos: pon "shape" con objetos del tema')
     if ctas > 2: avi(f'{ctas} CTA: máximo 2 (uno al inicio y otro al final)')
