@@ -245,5 +245,64 @@
    "window"
   ],
   "props": []
+ },
+ {
+  "id": "2026-12-11-coche-servidor",
+  "fecha": "2026-12-11",
+  "titulo": "Controla un coche real desde una página web",
+  "idea": "Un coche que habla con el mundo: la Raspberry se presenta con su clave, sus datos viajan por un tubo siempre abierto y solo una persona tiene el volante",
+  "format": "horizontal",
+  "look": "noche",
+  "art": "motion",
+  "portada": "hook:split:iso",
+  "tipos": [
+   "hook",
+   "roadmap",
+   "circuit",
+   "iso",
+   "code",
+   "iso",
+   "compare",
+   "iso",
+   "code",
+   "iso",
+   "code",
+   "circuit",
+   "iso",
+   "hook"
+  ],
+  "trans": [
+   "rise",
+   "portal",
+   "slide",
+   "portal",
+   "rise",
+   "slide",
+   "portal",
+   "rise",
+   "slide",
+   "portal",
+   "rise",
+   "slide",
+   "rise"
+  ],
+  "personajes": [],
+  "formas": [
+   "car",
+   "laptop",
+   "lock",
+   "person",
+   "phone",
+   "pieza:lipo",
+   "pieza:motor-dc",
+   "pieza:raspberry-pi-zero",
+   "pieza:regulador-lm2596",
+   "pieza:servo",
+   "server",
+   "window"
+  ],
+  "props": [
+   "box"
+  ]
  }
 ]
