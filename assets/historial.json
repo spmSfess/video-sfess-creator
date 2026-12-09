@@ -193,5 +193,62 @@
    "note",
    "window"
   ]
+ },
+ {
+  "id": "2026-12-10-aws-amplify-gratis",
+  "fecha": "2026-12-10",
+  "titulo": "Tu app en AWS, gratis y sin tarjeta",
+  "idea": "Tres piezas que vivían separadas (hosting, base de datos y login) se juntan en una sola nube gratis",
+  "format": "horizontal",
+  "look": "natural",
+  "art": "acuarela",
+  "portada": "hook:full:story",
+  "tipos": [
+   "hook",
+   "roadmap",
+   "iso",
+   "iso",
+   "browser",
+   "browser",
+   "iso",
+   "terminal",
+   "stat",
+   "iso",
+   "whiteboard",
+   "hook"
+  ],
+  "trans": [
+   "rise",
+   "portal",
+   "slide",
+   "portal",
+   "slide",
+   "rise",
+   "portal",
+   "slide",
+   "rise",
+   "portal",
+   "rise"
+  ],
+  "personajes": [
+   "estudiante"
+  ],
+  "formas": [
+   "chat",
+   "cloud",
+   "database",
+   "docs",
+   "folder",
+   "laptop",
+   "lock",
+   "monitor",
+   "phone",
+   "server",
+   "window"
+  ],
+  "props": [
+   "bubble",
+   "desk"
+  ]
  }
 ]
