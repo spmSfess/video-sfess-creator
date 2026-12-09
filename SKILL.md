@@ -25,6 +25,25 @@ Profesional, con inspiración de **ingeniería**:
 - **Nada de** badges o pastillas, emojis, puntos o cursores parpadeantes, partículas decorativas, sellos rotados ni marcadores fosforescentes.
 - **Fondos:** el **shader va solo detrás de pantallas** (navegador, teléfono, laptop, monitor, terminal, código). Isométricos, pizarra, diagramas y títulos van sobre fondo limpio (cuadrícula técnica o liso), para que se vea bien lo que se explica.
 
+## Dos tipos de animación (`"art"` en el spec)
+- `"art": "motion"` (por defecto): motion graphics limpios — portada temática, isométrico, paneles, transiciones portal/rise/slide.
+- `"art": "acuarela"`: todo el video se ve dibujado — fondo de acuarela con grano de papel en cada escena (menos dentro de pantallas), contorno a lápiz en el isométrico y escenas `story` de recortes. Paleta del papel con `"paperPalette"` (sepia, noche, cielo). Úsalo en historias, ciencia, biografías y cualquier tema donde lo humano importe.
+Elige uno en el plan y alterna entre videos.
+
+## Personajes guardados (`assets/personajes/`)
+Cada vez que crees un personaje para `story`, guárdalo como `assets/personajes/<nombre>.json` (aspecto: pelo, colores, bigote; ver el README de esa carpeta) y úsalo con `{"kind":"person","char":"<nombre>", "pose":…}`. Antes de crear uno, revisa si ya existe. Súbelo al repo como cualquier componente.
+
+## Iconos solo oficiales
+Logos e iconos de marcas: siempre los oficiales con `scripts/icono.py` (Simple Icons) o el press kit de la marca. Nunca dibujados ni recreados con IA. Ver `references/iconos.md`.
+
+## Inicio que retiene: promesa, CTA y "lo que vas a ver"
+Estructura de los primeros 15 s (estilo de los grandes canales):
+1. **Gancho (0–3 s):** la promesa o el problema, con el visual temático.
+2. **CTA temprano:** `"ctas"` en la escena 0 o 1 con una razón para quedarse ("Quédate al final: te regalo la skill"). Máximo 2 CTA por video (uno al inicio y otro antes del cierre).
+3. **Roadmap (3–12 s):** escena `roadmap` "En este video" con los pasos numerados que suben uno a uno; el último puede ir tapado (`"tease": true`) para dejar la intriga del final.
+4. **Cada parte** lleva `"step": n` y aparece arriba "Paso n de N · título". Al empezar cada paso, la voz lo anuncia ("Paso dos: …").
+5. **Cumple la promesa** al final, antes del cierre: lo que se prometió en el CTA tiene que aparecer.
+
 ## Tipografía y títulos
 Sin subrayados en títulos ni textos: el concepto marcado con `*` solo cambia de color. Letra siempre redondeada (Nunito o Fredoka, según el look). **Nada de etiquetas pequeñas encima de los títulos grandes**: el campo `kicker` se ignora (salvo en `thumbnail` o con `"kickers": true`). Los dibujos de `story` llevan contorno a lápiz, volumen pintado y detalles (botones, orejas, mejillas, nariz); si agregas personajes u objetos, mantén ese nivel de detalle.
 

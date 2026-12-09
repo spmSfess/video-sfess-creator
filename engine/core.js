@@ -233,6 +233,7 @@ function background(c, sc, t, cam) {
   if (NOBG) return;   // escenario 3D: el fondo lo pone el orquestador, la escena va transparente
   const sm =SCREENS.has(sc.type) ? (SHADERS[sc.bg] != null ? sc.bg : (S.codeBg || 'aurora')) : null;  // shader SOLO detrás de pantallas
   if (sm && SHADERS[sm] != null && shaderBg(c, sm, t + (sc.idx || 0) * 13.7, cam ? cam.x - W / 2 : 0, cam ? cam.y - H / 2 : 0, sc.bgColors)) return;
+  if (S.art === 'acuarela' && typeof watercolor === 'function') { const pal = { ...(PAL[S.paperPalette || sc.palette || 'sepia'] || PAL.sepia) }; const bg = watercolor({ ...sc, palette: S.paperPalette || sc.palette }, pal), px = cam ? (cam.x - W / 2) * .12 : 0, py = cam ? (cam.y - H / 2) * .12 : 0; c.drawImage(bg, -px - 40, -py - 40, W + 80, H + 80); return; }
   const tint = P.tints[(sc.idx || 0) % P.tints.length];
   const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, P.bg0); g.addColorStop(1, tint); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const px = cam ? (cam.x - W / 2) : 0, py = cam ? (cam.y - H / 2) : 0;

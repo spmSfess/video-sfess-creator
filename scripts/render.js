@@ -7,7 +7,7 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
 const a = process.argv.slice(2), proj = path.resolve(a[0]), get = (k, d) => { const i = a.indexOf('--' + k); return i >= 0 ? a[i + 1] : d; };
 (async () => {
   // servidor local: con file:// las capturas "contaminan" el canvas y no se puede exportar el cuadro
-  const http = require('http'), MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.otf': 'font/otf', '.ttf': 'font/ttf', '.json': 'application/json' };
+  const http = require('http'), MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.otf': 'font/otf', '.ttf': 'font/ttf', '.json': 'application/json', '.svg': 'image/svg+xml' };
   const srv = http.createServer((q, r) => { const f = path.join(proj, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(proj) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': MIME[path.extname(f).toLowerCase()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise(r => srv.listen(0, '127.0.0.1', r));
   const html = `http://127.0.0.1:${srv.address().port}/render/engine.html`;

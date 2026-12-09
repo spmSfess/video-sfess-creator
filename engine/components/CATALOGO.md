@@ -25,7 +25,8 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `monitor` | Monitor de escritorio con pie, navegador adentro. Mismo visor que browser. | Dashboards, herramientas de escritorio. | `engine/components/devices.js` |
 | `globe` | Planeta de alambre (meridianos y paralelos) que gira, con planos orbitales y satélites en movimiento (se ocultan detrás del planeta), un receptor en la superficie, señales con pulsos que viajan del satélite al receptor, cota de altura, órbita elíptica opcional con perigeo/apogeo y cámara con keyframes. Estilo plano técnico. | Todo lo de espacio y satélites: GPS, órbitas, comunicaciones, estaciones, señales que viajan. | `engine/components/globe.js` |
 | `iso` | Isométrico 3D: piezas con forma del tema ("shape": doc, docs, folder, server, database, phone, laptop, monitor, chat, person, window, gear, box; sin shape = bloque) que suben al nombrarse, conexiones con datos que fluyen, anotaciones técnicas con línea guía y cámara que enfoca cada pieza. Fondo limpio (sin shader). | Explicar cómo funciona algo por dentro: arquitectura, flujo de datos, pipelines. Elige en el plan una forma que se parezca a lo que se explica (un documento es "doc", no un cubo). Si falta una forma, agrégala a ISO_SHAPES con su tarjeta. | `engine/components/iso.js` |
-| `story` | Escena ilustrada estilo recortes de papel y acuarela para contar historias: fondo de acuarela con textura de papel, personajes y objetos recortados (borde blanco, sombra, sombreado a lápiz) que entran como títeres de papel, se mueven por keyframes, con poses (stand, sit, write, think, point, walk, fall), escenarios (desk, chair, window, clocktower con reloj que avanza, clock, city, train, sun, moon, stars, planet, bulb, note, bubble, caption, arrow, door, roof) y cámara con paralaje por profundidad. | Historias y aprendizaje: recrear el momento real en que pasó algo (quién, dónde, qué estaba haciendo), metáforas narradas y experimentos mentales. Siempre con hechos verificados. | `engine/components/paper.js` |
+| `story` | Escena ilustrada estilo recortes de papel y acuarela para contar historias: fondo de acuarela con textura de papel, personajes y objetos recortados (borde blanco, sombra, sombreado a lápiz) que entran como títeres de papel, se mueven por keyframes, con poses (stand, sit, write, think, point, walk, fall), escenarios (logo con icono oficial "img", desk, chair, window, clocktower con reloj que avanza, clock, city, train, sun, moon, stars, planet, bulb, note, bubble, caption, arrow, door, roof) y cámara con paralaje por profundidad. | Historias y aprendizaje: recrear el momento real en que pasó algo (quién, dónde, qué estaba haciendo), metáforas narradas y experimentos mentales. Siempre con hechos verificados. | `engine/components/paper.js` |
+| `roadmap` | "En este video vas a ver…" al estilo de los grandes canales: título grande, camino que se traza y tarjetas redondeadas numeradas (paso 1, 2, 3…) que suben una a una cuando la voz las nombra, cada una con un icono oficial o una mini escena opcional. El último paso puede ir tapado ("tease": true) para dejar la intriga del final. Los pasos alimentan el indicador "Paso 2 de 3" que se ve arriba en las escenas con "step". | Justo después del gancho (segundos 3 a 10) en videos de explicación, tutoriales y listas. Luego marca cada escena con "step": n para que el espectador sepa dónde va. | `engine/components/roadmap.js` |
 | `terminal` | Terminal simulada: comandos que se escriben con la cámara (resorte) siguiendo el cursor y salida coloreada; se aleja al salir el resultado. Fondo shader detrás. | Instalar y usar herramientas. Rotula "(ejemplo)" si la salida es ilustrativa. | `engine/components/terminal.js` |
 | `thumbnail` | Miniatura para YouTube (1920×1080, se exporta a 1280×720): fondo oscuro con cuadrícula y luz, cifra gigante con contorno, segunda línea, bloque de remate en color, antetítulo técnico y un visual de otro componente (globe, iso…) a un lado, más anillo de error opcional. Texto corto y legible en pantalla de teléfono. | Al terminar cada video: la miniatura sale del mismo motor y con la misma estética. | `engine/components/thumbnail.js` |
 | `whiteboard` | Pizarra blanca realista (marco de aluminio, bandeja con plumones, brillo y restos de borrado). Escribe a mano letra por letra y dibuja flechas, líneas, círculos, cajas y subrayados con trazo de plumón; la cámara sigue la punta. Las formas pueden apuntar a un texto ya escrito: {"circle":"Ana"}. | Videos educativos: explicar ideas, fórmulas, ejemplos paso a paso. | `engine/components/whiteboard.js` |
@@ -48,6 +49,7 @@ Antes de crear algo nuevo, busca aquí: si ya existe, reutilízalo. Si creas un 
 | `DEVICES` | Registro de aparatos: cada uno define layout(sc), chrome() y glass(). Para un aparato nuevo (tablet, reloj, TV) agrega una entrada aquí y una línea DRAW.nombre. | Crear un aparato nuevo reutilizable. | `engine/components/devices.js` |
 | `browserBar` | Barra de navegador (pestaña, candado, URL que se puede escribir) para dentro de cualquier pantalla. | Al crear aparatos que muestran una web. | `engine/components/devices.js` |
 | `insets` | Panel que sube desde abajo hasta la mitad de la pantalla sobre la escena (que se oscurece y se hunde un poco). Dentro entran documentos en abanico o un dato. Tipos: doc (hojas con título, renglones y una línea marcada), stat (cifra grande con fuente), list (filas numeradas), quote (cita con autor), image (una captura). Sale bajando. | Cada vez que la voz da un ejemplo, un dato, una fecha o una cita. Funciona en cualquier escena: agrega "insets" a la escena. Úsalo en vez de cortar a otra escena para un dato suelto. | `engine/components/insets.js` |
+| `ctas` | Llamado a la acción en tarjeta redondeada que entra deslizando arriba a la izquierda (no tapa subtítulos): texto corto, línea secundaria opcional e icono oficial opcional. Sale solo. | En los primeros segundos ("quédate al final: te regalo…", "comenta X") y antes del cierre. Máximo 2 por video. Agrega "ctas" a cualquier escena. | `engine/components/roadmap.js` |
 
 ## Ejemplos
 
@@ -241,6 +243,18 @@ browserBar(c, x, y, w, escala, sc, t)
 
 ```json
 {"type":"story","palette":"sepia","items":[{"kind":"window","x":0.72,"y":0.35,"s":1},{"kind":"desk","x":0.42,"y":0.82,"s":1.1},{"kind":"person","pose":"write","hair":"wild","mustache":true,"x":0.38,"y":0.84,"at":0.3},{"kind":"caption","text":"Berna, Suiza · 1907","x":0.06,"y":0.1,"at":0.2},{"kind":"bubble","text":"¿Y si caigo?","x":0.5,"y":0.3,"at":"pensó"}],"cam":[{"at":0,"x":0.5,"y":0.5,"z":1},{"at":"escritorio","x":0.42,"y":0.6,"z":1.35}]}
+```
+
+### roadmap
+
+```json
+{"type":"roadmap","title":"En este video","steps":[{"title":"Qué es una skill","at":"qué","img":"icons/claude.svg"},{"title":"Cómo la usa el agente","at":"cómo"},{"title":"La tuya, gratis","at":"final","tease":true}]}
+```
+
+### ctas
+
+```json
+{"type":"hook","ctas":[{"at":"skill","d":3.2,"text":"Quédate al final","sub":"te regalo la skill","img":"icons/claude.svg"}]}
 ```
 
 ### terminal

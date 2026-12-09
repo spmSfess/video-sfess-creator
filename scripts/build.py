@@ -82,6 +82,18 @@ def main(proj):
                 else: resolve(sc, v)
         elif isinstance(o, list):
             for x in o: resolve(sc, x)
+    # personajes guardados: {"kind":"person","char":"duena-negocio"} toma su aspecto de assets/personajes/<char>.json
+    chars_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets', 'personajes')
+    def use_chars(o):
+        if isinstance(o, dict):
+            if o.get('char'):
+                f = os.path.join(chars_dir, o['char'] + '.json')
+                if os.path.exists(f): base = json.load(open(f, encoding='utf-8')); base.pop('nombre', None); base.pop('descripcion', None); o.update({**base, **o})
+                else: print(f"AVISO: personaje '{o['char']}' no existe en assets/personajes", file=sys.stderr)
+            for v in o.values(): use_chars(v)
+        elif isinstance(o, list):
+            for x in o: use_chars(x)
+    use_chars(scenes)
     for sc in scenes: resolve(sc, sc)
     # sin etiquetas pequeñas encima de los títulos (salvo miniatura o si el spec pide "kickers": true)
     if not spec.get('kickers'):
@@ -97,8 +109,15 @@ def main(proj):
                     M = json.load(open(meta)); sc.setdefault('targets', {}); sc['targets'] = {**M.get('targets', {}), **sc['targets']}
                     sc.setdefault('dsf', M.get('dsf', 2)); sc.setdefault('vw', M.get('vw')); sc.setdefault('url', M.get('url_display'))
                 sc[key] = '../' + sc[key]
-        for o in sc.get('insets', []):
-            if o.get('img') and not o['img'].startswith(('http', '../', 'data:')): o['img'] = '../' + o['img']
+    # imágenes anidadas (insets, ctas, roadmap, logos de story, visual de portada): rutas relativas al render
+    def fix_img(o, top=False):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k == 'img' and isinstance(v, str) and not top and not v.startswith(('http', '../', 'data:')): o[k] = '../' + v
+                elif not (top and k in ('img', 'avatar')): fix_img(v)
+        elif isinstance(o, list):
+            for x in o: fix_img(x)
+    for sc in scenes: fix_img(sc, top=True)
     # --- QR ---
     import qrcode
     q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0); q.add_data(brand.get('qr_url') or 'https://' + brand['url']); q.make(fit=True)
@@ -140,7 +159,7 @@ def main(proj):
     json.dump(ev, open(os.path.join(proj, 'events.json'), 'w'), indent=1)
     # --- salida ---
     out = {'w': w, 'h': h, 'fps': spec.get('fps', 30), 'theme': spec.get('theme', 'claro'), 'bg': spec.get('bg', '2d'),
-           'style': spec.get('style', 'educativo'), 'subStyle': spec.get('subStyle'), 'codeBg': spec.get('codeBg', 'aurora'), 'look': spec.get('look', 'ingenieria'), 'progress': spec.get('progress', fmt == 'vertical'), 'watermark': spec.get('watermark', True),
+           'style': spec.get('style', 'educativo'), 'subStyle': spec.get('subStyle'), 'codeBg': spec.get('codeBg', 'aurora'), 'look': spec.get('look', 'ingenieria'), 'art': spec.get('art', 'motion'), 'paperPalette': spec.get('paperPalette'), 'progress': spec.get('progress', fmt == 'vertical'), 'watermark': spec.get('watermark', True),
            'brand': brand, 'qr': qr, 'scenes': scenes, 'subs': subs if spec.get('subs', True) else [], 'outro': outro,
            'duration': ev['duration'], 'poster': spec.get('poster', 1.2)}
     open(os.path.join(rd, 'spec.js'), 'w', encoding='utf-8').write('window.SPEC=' + json.dumps(out, ensure_ascii=False) + ';')

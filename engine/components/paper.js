@@ -1,6 +1,6 @@
 /** @componente story
  *  @tipo escena
- *  @que Escena ilustrada estilo recortes de papel y acuarela para contar historias: fondo de acuarela con textura de papel, personajes y objetos recortados (borde blanco, sombra, sombreado a lápiz) que entran como títeres de papel, se mueven por keyframes, con poses (stand, sit, write, think, point, walk, fall), escenarios (desk, chair, window, clocktower con reloj que avanza, clock, city, train, sun, moon, stars, planet, bulb, note, bubble, caption, arrow, door, roof) y cámara con paralaje por profundidad.
+ *  @que Escena ilustrada estilo recortes de papel y acuarela para contar historias: fondo de acuarela con textura de papel, personajes y objetos recortados (borde blanco, sombra, sombreado a lápiz) que entran como títeres de papel, se mueven por keyframes, con poses (stand, sit, write, think, point, walk, fall), escenarios (logo con icono oficial "img", desk, chair, window, clocktower con reloj que avanza, clock, city, train, sun, moon, stars, planet, bulb, note, bubble, caption, arrow, door, roof) y cámara con paralaje por profundidad.
  *  @cuando Historias y aprendizaje: recrear el momento real en que pasó algo (quién, dónde, qué estaba haciendo), metáforas narradas y experimentos mentales. Siempre con hechos verificados.
  *  @ejemplo {"type":"story","palette":"sepia","items":[{"kind":"window","x":0.72,"y":0.35,"s":1},{"kind":"desk","x":0.42,"y":0.82,"s":1.1},{"kind":"person","pose":"write","hair":"wild","mustache":true,"x":0.38,"y":0.84,"at":0.3},{"kind":"caption","text":"Berna, Suiza · 1907","x":0.06,"y":0.1,"at":0.2},{"kind":"bubble","text":"¿Y si caigo?","x":0.5,"y":0.3,"at":"pensó"}],"cam":[{"at":0,"x":0.5,"y":0.5,"z":1},{"at":"escritorio","x":0.42,"y":0.6,"z":1.35}]}
  */
@@ -105,6 +105,7 @@ function paperPerson(c, it, pal, t) {
 }
 /* ---- escenografía ---- */
 const PROPS = {
+  logo: (c, it, pal) => { const im = IMG[it.img]; if (!im) return; const z = 160 * (it.size || 1), h = z * im.height / im.width; cut(c, rr(c, -z / 2 - 26, -h - 52, z + 52, h + 52, 26), '#FFFDF7', { hatch: false }); c.drawImage(im, -z / 2, -h - 26, z, h); },
   desk(c, it, pal) { const w = 420; cut(c, rr(c, -w / 2, -150, w, 26, 6), it.color || '#7A5134'); [-w / 2 + 20, w / 2 - 40].forEach(x => cut(c, rr(c, x, -126, 20, 126, 4), '#5E3E28', { edge: 5 }));
     cut(c, poly(c, [[-150, -152], [-40, -152], [-50, -160], [-140, -160]]), '#F7F1E3', { edge: 3, hatch: false }); cut(c, poly(c, [[-30, -153], [70, -153], [62, -166], [-24, -166]]), '#F7F1E3', { edge: 3, hatch: false });
     cut(c, rr(c, 110, -180, 26, 30, 5), '#2B2B33', { edge: 3, hatch: false });

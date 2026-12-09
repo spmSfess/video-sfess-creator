@@ -19,7 +19,7 @@ function isoLayout(sc) {
 }
 
 /* ---------- formas temáticas isométricas ---------- */
-function isoQuad(c, pts, fill, stroke) { c.beginPath(); pts.forEach((r, j) => j ? c.lineTo(...r) : c.moveTo(...r)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = 1.5; c.stroke(); } }
+function isoQuad(c, pts, fill, stroke) { c.beginPath(); pts.forEach((r, j) => j ? c.lineTo(...r) : c.moveTo(...r)); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { if (S.art === 'acuarela') { c.strokeStyle = 'rgba(42,30,20,.75)'; c.lineWidth = 2.2; c.lineJoin = 'round'; } else { c.strokeStyle = stroke; c.lineWidth = 1.5; } c.stroke(); } }
 /* caja en coords locales: o = {front, right, top} colores opcionales */
 function isoBox(c, v, x, y, z, w, d, h, base, o = {}) {
   const st = o.stroke ?? shade(base, -.45);
@@ -126,7 +126,7 @@ function drawIso(c, sc, t) {
   });
   linkLabels.forEach(([tx, x, y, t0, col]) => pill(c, tx, x, y, t, t0, { align: 'center', color: col, size: 17 * U, rule: 0 }));
   c.restore();
-  if (sc.title && !NOBG) { const g = c.createLinearGradient(0, 0, 0, H * .26), b0 = DARKBG ? '#0B1020' : P.bg0; g.addColorStop(0, alpha(b0, .96)); g.addColorStop(.7, alpha(b0, .85)); g.addColorStop(1, alpha(b0, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H * .26); }
+  if (sc.title && !NOBG && S.art !== 'acuarela') { const g = c.createLinearGradient(0, 0, 0, H * .26), b0 = DARKBG ? '#0B1020' : P.bg0; g.addColorStop(0, alpha(b0, .96)); g.addColorStop(.7, alpha(b0, .85)); g.addColorStop(1, alpha(b0, 0)); c.fillStyle = g; c.fillRect(0, 0, W, H * .26); }
   if (sc.title) { const x0 = (VERT ? 90 : 150) * U; if (sc.kicker) pill(c, sc.kicker, x0, (VERT ? H * .08 : H * .07), t, 0); richText(c, sc.title, x0, VERT ? H * .14 : H * .15, t, { size: (VERT ? 60 : 56) * U, maxW: W * .7, t0: .05 }); }
 }
 DRAW.iso = drawIso;

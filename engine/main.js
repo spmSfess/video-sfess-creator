@@ -179,6 +179,13 @@ function overlays(t) {
   if (S.watermark !== false && !plain) { type(ctx, 500, 15 * U, LABEL, .22); ctx.textAlign = 'right'; ctx.textBaseline = 'top'; ctx.fillStyle = SCREENS.has(cur.type) ? 'rgba(255,255,255,.5)' : alpha(P.ink, .4); ctx.fillText((S.brand.name || 'SFESS') + ' / ' + (S.brand.tag || 'EDU'), W - 60 * U, (VERT ? 90 : 44) * U); ctx.letterSpacing = '0px'; }
   if (S.progress) { const p = clamp(t / S.outro.start); ctx.fillStyle = alpha(P.ambar, .9); ctx.fillRect(0, 0, W * p, 7 * U); }
   ctx.restore();
+  cur._lt = t - cur.start; cur._dur = cur.end - cur.start; drawStepTracker(cur, t); drawCtas(cur, t);
+}
+/* modo acuarela: grano de papel y viñeta cálida sobre todo el cuadro (no sobre pantallas) */
+function artOverlay(t) {
+  if (S.art !== 'acuarela') return; let cur = S.scenes[0]; S.scenes.forEach(x => { if (t >= x.start) cur = x; }); if (SCREENS.has(cur.type)) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .55; ctx.fillStyle = ctx.createPattern(paperTexture(), 'repeat'); ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; const v = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * 1.05); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(70,45,20,.18)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 
 /* ---------- RENDER(t) ---------- */
@@ -193,14 +200,14 @@ window.RENDER = t => {
   else if (i > 0 && t < sc[i].start + TW1) { a = i - 1; b = i; p = (t - (sc[i].start - TW0)) / (TW0 + TW1); }
   if (a >= 0) { drawScene(ca, a, t); drawScene(cb, b, t); transition(sc[b].tr || TR[b % TR.length], clamp(p), offA, offB, sc[b]); }
   else drawScene(ctx, i, t);
-  overlays(t);
+  artOverlay(t); overlays(t);
   if (t < o0 + .2) drawSubs(t);
   if (t >= o0) drawOutro(t - o0);
 };
 
 /* ---------- precarga ---------- */
 window.READY = (async () => {
-  const srcs = new Set(); S.scenes.forEach(s => { if (s.img) srcs.add(s.img); if (s.avatar) srcs.add(s.avatar); (s.insets || []).forEach(o => o.img && srcs.add(o.img)); });
+  const srcs = new Set(); const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { for (const k in o) { if ((k === 'img' || k === 'avatar') && typeof o[k] === 'string') srcs.add(o[k]); else walk(o[k]); } } }; walk(S.scenes);
   await Promise.all([...srcs].map(src => new Promise(res => { const im = new Image(); im.onload = () => { IMG[src] = im; res(); }; im.onerror = () => { console.warn('no carga', src); res(); }; im.src = src; })));
   await Promise.all(['400 20px ISans', '700 20px ISans', '400 20px GMono', '700 20px GMono', '400 20px JBM', '700 20px JBM', '400 20px Marker', '400 20px ISerif', 'italic 400 20px ISerif', '700 20px Bricolage', '700 20px BigSh', '400 20px Round', '600 20px Round', '800 20px Round', '500 20px Fred', '700 20px Fred'].map(f => document.fonts.load(f)));
   window.RENDER(S.poster ?? 1.2); return true;
