@@ -52,6 +52,7 @@ voz.mp3 ──sfx.py (música + efectos + mezcla)──▶ mix.wav ────�
   - `timing.py`: tiempos por palabra.
   - `build.py`: arma el render y regenera el diccionario.
   - `render.js`: cuadros en paralelo.
+  - `render_sin_navegador.js`: los mismos cuadros sin Chromium (con `@napi-rs/canvas`), para cuando no se puede instalar el navegador.
   - `sfx.py`: audio.
   - `tts_elevenlabs.py`: voz.
   - `make_video.sh`: todo el proceso en una orden.

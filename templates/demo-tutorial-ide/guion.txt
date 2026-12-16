@@ -1,0 +1,2 @@
+# Demo de la escena "ide": un solo párrafo = una escena. Cámbialo por la voz real del tutorial.
+Creamos la carpeta del proyecto, entramos y lo iniciamos con npm. Instalamos el SDK y Express. En package.json agregamos type module para usar import, y dos atajos: npm run hola y npm start. Luego creamos el archivo punto env, donde va la clave de la API, nunca dentro del código. Y al final, el gitignore, para que node modules y punto env nunca se suban a GitHub.

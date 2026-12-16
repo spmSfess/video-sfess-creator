@@ -115,6 +115,7 @@ Antes de escribir el spec, decide y anota en el plan:
 | Miniatura de YouTube con la estética del video | `thumbnail` (`templates/spec-miniatura.json`) |
 | Código real del repo con notas, o código que se escribe | `code` (`codeFile` + `lines`, `highlight.note`) |
 | Instalar o usar algo | `terminal` |
+| **Tutorial profesional** (Script Tips): todo dentro de una compu real, editor tipo VS Code con explorador, terminal, mouse y notas estilo Apple | `ide` + `references/ide.md` (ejemplo: `templates/demo-tutorial-ide`) |
 | Listas, cifras, comparativas, diagramas, noticias, tarjeta de repo, imágenes, capítulos | `bullets`, `stat`, `compare`, `flow`, `news`, `repo`, `image`, `section` |
 | Voz realista con subtítulos exactos | `scripts/tts_elevenlabs.py` + `references/voz.md` |
 | Subtítulos y cierre de marca | automáticos |
@@ -123,6 +124,7 @@ Antes de escribir el spec, decide y anota en el plan:
 ## Guías
 - `engine/components/CATALOGO.md`: **diccionario de componentes** (siempre primero).
 - `references/historias.md`: **historias con inmersión**: investigar la escena real (lugar, fecha, qué hacía, citas documentadas) y recrearla con `story`. Úsala siempre que el tema tenga un origen humano (descubrimiento, invento, experimento).
+- `references/ide.md`: escena `ide` para tutoriales que deben verse dentro de una app real, y cómo renderizar sin navegador (`scripts/render_sin_navegador.js`).
 - `references/recorridos.md`: cómo contar cada cosa (navegador → isométrico → código → terminal) y las reglas de cámara.
 - `references/escenas.md`: opciones finas del `spec.json` (anclas, cámara, fondos).
 - `references/voz.md`: voz que suene humana. `references/articulo.md`: artículo web.

@@ -82,6 +82,9 @@ Coordenadas en unidades de rejilla (deja 2–2.5 unidades entre bloques). Los bl
 `codeFile` + `lines: [ini, fin]` carga código **real** del proyecto (números de línea reales; `typed:false` por defecto). `highlight: [{at, lines:[ini, fin], note:"qué hace"}]` enfoca esas líneas y pone una tarjeta explicativa. El tamaño de letra se ajusta solo para que quepa.
 `code` (con `\n`), `file`, `typeAt`, `cps` (28 por defecto), `typed: false` para mostrarlo completo, `highlight: [{at, lines:[ini, fin], d, z}]`, `zoom`, `size`. La cámara sigue la escritura y luego enfoca las líneas resaltadas.
 
+### ide — editor tipo VS Code dentro de una compu real
+Para tutoriales profesionales (Script Tips): escritorio, explorador de archivos, pestañas, terminal, mouse con clics, código que se escribe o se edita en vivo, guardados y tarjetas de notas estilo Apple. Campos y ritmo en `references/ide.md`; ejemplo en `templates/demo-tutorial-ide/`.
+
 ## Composición
 - Horizontal: deja libres los 140 px inferiores para subtítulos. Vertical: subtítulos a 73 % de la altura; nada importante entre 70 % y 82 %.
 - Un elemento nuevo cada 2–4 s; escena nueva cada 6–15 s.

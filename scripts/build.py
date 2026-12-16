@@ -77,7 +77,9 @@ def main(proj):
         if isinstance(o, dict):
             for k in list(o.keys()):
                 v = o[k]
-                if k == 'at': o['t'] = find(sc, v) if isinstance(v, str) else v
+                if k == 'at':  # una lista en 'at' no es tiempo (en la escena ide es [línea, columna])
+                    if isinstance(v, str): o['t'] = find(sc, v)
+                    elif isinstance(v, (int, float)): o['t'] = v
                 elif k.endswith('At') and isinstance(v, str): o[k] = find(sc, v)
                 elif k == 'punch': o[k] = [find(sc, x) if isinstance(x, str) else x for x in v]
                 else: resolve(sc, v)
@@ -201,6 +203,19 @@ def main(proj):
                 else: st = l.get('t', tt + .18); tt = st + .07 * len(str(l['out']).split('\n'))
         if sc['type'] == 'code' and sc.get('typed', True) is not False:
             st = sc.get('typeAt', .4); ev['typing'].append([S0 + st, S0 + st + type_dur(sc.get('code', ''), sc.get('cps', 28)), sc.get('cps', 28)])
+        if sc['type'] == 'ide':  # editor tipo VS Code: teclas de terminal y de edición, clics, guardados y notas
+            for l in sc.get('term', []):
+                if 'cmd' in l: c = l.get('cps', 18); ev['typing'].append([S0 + l['t'], S0 + l['t'] + len(l['cmd']) / c, c])
+            for d in sc.get('docs', {}).values():
+                for o in d.get('ops', []):
+                    if o.get('paste'): ev['typing'].append([S0 + o['t'], S0 + o['t'] + .02, 60]); continue
+                    t1 = o['t'] + (o.get('selD', .55) if 'sel' in o else 0) + o.get('wait', 0); c = o.get('cps', 26)
+                    ev['typing'].append([S0 + t1, S0 + t1 + len(o.get('text', '')) / c, c])
+            for n in sc.get('newfile', []): c = n.get('cps', 10); ev['typing'].append([S0 + n['t0'] + .25, S0 + n['t0'] + .25 + len(n['name']) / c, c])
+            for m in sc.get('mouse', []):
+                if m.get('click'): ev['typing'].append([S0 + m['t'], S0 + m['t'] + .01, 100])
+            for sv in sc.get('saves', []): ev['typing'].append([S0 + sv['t'], S0 + sv['t'] + .01, 100])
+            for n in sc.get('notes', []): ev['pops'].append(S0 + n['t'] + .25)
         for ty in sc.get('typing', []):
             ev['typing'].append([S0 + ty['t'], S0 + ty['t'] + type_dur(ty['text'], ty.get('cps', 14)), ty.get('cps', 14)])
         for hl in (sc.get('highlight') if isinstance(sc.get('highlight'), list) else []): ev['pops'].append(S0 + hl.get('t', 0))
