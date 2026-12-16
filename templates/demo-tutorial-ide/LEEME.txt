@@ -1,0 +1,15 @@
+Demo de la escena "ide" (editor tipo VS Code dentro de una compu): paso 1 de un tutorial de Node.
+Crea la carpeta, corre npm init e install en la terminal, edita package.json, crea .env y .gitignore,
+con mouse, clics, guardado y tarjetas de notas estilo Apple. Dura 40.5 s (outro.start = 40.5).
+
+Con Chromium:      bash scripts/make_video.sh templates/demo-tutorial-ide final
+Sin navegador:     npm i @napi-rs/canvas
+                   python3 scripts/timing.py templates/demo-tutorial-ide/guion.txt --estimate -o templates/demo-tutorial-ide/words.json
+                   python3 scripts/build.py templates/demo-tutorial-ide
+                   node scripts/render_sin_navegador.js templates/demo-tutorial-ide
+                   python3 scripts/sfx.py templates/demo-tutorial-ide
+                   ffmpeg -framerate 30 -i templates/demo-tutorial-ide/frames/%05d.jpg -i templates/demo-tutorial-ide/audio/mix.wav \
+                     -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart demo-ide.mp4
+
+Para un video sin cierre (solo la escena), pon "outro": {"start": 99} y corta con -t.
+Los tiempos "t" de la escena cuentan desde el inicio de la escena. Guía completa: references/ide.md

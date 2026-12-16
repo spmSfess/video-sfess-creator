@@ -1,0 +1,371 @@
+{
+ "format": "horizontal",
+ "style": "educativo",
+ "subs": false,
+ "watermark": false,
+ "scenes": [
+  {
+   "p": 0,
+   "type": "ide",
+   "workspace": "proyectos",
+   "crumb": [
+    "asistente-ia-node"
+   ],
+   "idle": "asistente-ia-node %",
+   "term": [
+    {
+     "cmd": "mkdir asistente-ia-node",
+     "t": 0.9,
+     "cps": 20,
+     "p": "proyectos %"
+    },
+    {
+     "cmd": "cd asistente-ia-node",
+     "t": 2.5,
+     "cps": 19,
+     "p": "proyectos %"
+    },
+    {
+     "cmd": "npm init -y",
+     "t": 4.0,
+     "cps": 18,
+     "p": "asistente-ia-node %"
+    },
+    {
+     "out": "Wrote to /Users/dev/proyectos/asistente-ia-node/package.json:\n\n{\n  \"name\": \"asistente-ia-node\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\"\n}\n\n",
+     "t": 4.85
+    },
+    {
+     "cmd": "npm install @anthropic-ai/sdk express",
+     "t": 6.6,
+     "cps": 24,
+     "p": "asistente-ia-node %"
+    },
+    {
+     "out": "\nadded 73 packages, and audited 74 packages in 4s\n\n31 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities",
+     "t": 9.5
+    }
+   ],
+   "tree": [
+    {
+     "name": "asistente-ia-node",
+     "depth": 0,
+     "kind": "dir",
+     "at": 2.1,
+     "openAt": 4.9,
+     "flash": 1
+    },
+    {
+     "name": "node_modules",
+     "depth": 1,
+     "kind": "dir",
+     "at": 9.55,
+     "flash": 1
+    },
+    {
+     "name": ".env",
+     "depth": 1,
+     "at": 24.7
+    },
+    {
+     "name": ".gitignore",
+     "depth": 1,
+     "at": 32.9
+    },
+    {
+     "name": "package-lock.json",
+     "depth": 1,
+     "at": 9.55,
+     "flash": 1
+    },
+    {
+     "name": "package.json",
+     "depth": 1,
+     "at": 4.9,
+     "flash": 1
+    }
+   ],
+   "newfile": [
+    {
+     "t0": 23.7,
+     "t1": 24.7,
+     "name": ".env",
+     "depth": 1,
+     "before": "package-lock.json",
+     "cps": 8
+    },
+    {
+     "t0": 31.7,
+     "t1": 32.9,
+     "name": ".gitignore",
+     "depth": 1,
+     "before": "package-lock.json",
+     "cps": 12
+    }
+   ],
+   "open": [
+    {
+     "file": "package.json",
+     "t": 11.05
+    },
+    {
+     "file": ".env",
+     "t": 24.7
+    },
+    {
+     "file": ".gitignore",
+     "t": 32.9
+    }
+   ],
+   "docs": {
+    "package.json": {
+     "init": "{\n  \"name\": \"asistente-ia-node\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"@anthropic-ai/sdk\": \"^1.21.0\",\n    \"express\": \"^5.3.0\"\n  }\n}",
+     "ops": [
+      {
+       "t": 12.6,
+       "at": [
+        5,
+        -1
+       ],
+       "pre": "\n  ",
+       "text": "\"type\": \"module\",",
+       "cps": 16
+      },
+      {
+       "t": 16.75,
+       "sel": [
+        8,
+        4,
+        8,
+        -1
+       ],
+       "selD": 0.6,
+       "text": "\"hola\": \"node --env-file=.env 1-hola.js\",\n    \"start\": \"node --env-file=.env server.js\"",
+       "cps": 30
+      }
+     ]
+    },
+    ".env": {
+     "init": "",
+     "ops": [
+      {
+       "t": 25.3,
+       "at": [
+        1,
+        0
+       ],
+       "text": "# Tu clave de la consola de Anthropic\nANTHROPIC_API_KEY=",
+       "cps": 26
+      },
+      {
+       "t": 27.9,
+       "at": [
+        2,
+        -1
+       ],
+       "text": "sk-ant-••••••••••••••••••••••••",
+       "paste": true
+      }
+     ]
+    },
+    ".gitignore": {
+     "init": "",
+     "ops": [
+      {
+       "t": 33.4,
+       "at": [
+        1,
+        0
+       ],
+       "text": "# Nunca subas estos archivos a GitHub\nnode_modules\n.env",
+       "cps": 26
+      }
+     ]
+    }
+   },
+   "saves": [
+    {
+     "file": "package.json",
+     "t": 21.0
+    },
+    {
+     "file": ".env",
+     "t": 28.4
+    },
+    {
+     "file": ".gitignore",
+     "t": 36.0
+    }
+   ],
+   "mouse": [
+    {
+     "t": 11.0,
+     "to": "tree:package.json",
+     "click": true,
+     "mv": 0.8
+    },
+    {
+     "t": 12.4,
+     "to": "code:package.json:5",
+     "click": true,
+     "mv": 0.7
+    },
+    {
+     "t": 16.7,
+     "to": "code:package.json:8:4",
+     "click": true,
+     "mv": 0.6
+    },
+    {
+     "t": 17.3,
+     "to": "code:package.json:8",
+     "mv": 0.5
+    },
+    {
+     "t": 23.6,
+     "to": "newfile",
+     "click": true,
+     "mv": 0.8
+    },
+    {
+     "t": 31.6,
+     "to": "newfile",
+     "click": true,
+     "mv": 0.8
+    }
+   ],
+   "cam": [
+    {
+     "t": 0,
+     "on": "all"
+    },
+    {
+     "t": 0.7,
+     "on": "term",
+     "follow": true
+    },
+    {
+     "t": 4.75,
+     "on": "left"
+    },
+    {
+     "t": 6.4,
+     "on": "term",
+     "follow": true
+    },
+    {
+     "t": 9.35,
+     "on": "left"
+    },
+    {
+     "t": 10.5,
+     "on": "all"
+    },
+    {
+     "t": 11.4,
+     "on": "editor"
+    },
+    {
+     "t": 12.5,
+     "on": "editor",
+     "z": 1.55,
+     "follow": true
+    },
+    {
+     "t": 13.9,
+     "on": "editor"
+    },
+    {
+     "t": 16.5,
+     "on": "editor",
+     "z": 1.55,
+     "follow": true
+    },
+    {
+     "t": 20.3,
+     "on": "editor"
+    },
+    {
+     "t": 22.9,
+     "on": "left"
+    },
+    {
+     "t": 24.9,
+     "on": "editor",
+     "z": 1.6,
+     "follow": true
+    },
+    {
+     "t": 28.3,
+     "on": "code"
+    },
+    {
+     "t": 30.9,
+     "on": "left"
+    },
+    {
+     "t": 33.1,
+     "on": "editor",
+     "z": 1.6,
+     "follow": true
+    },
+    {
+     "t": 35.9,
+     "on": "code"
+    },
+    {
+     "t": 38.9,
+     "on": "all"
+    }
+   ],
+   "notes": [
+    {
+     "t": 14.0,
+     "d": 2.4,
+     "file": "package.json",
+     "lines": [
+      6,
+      6
+     ],
+     "note": "Para usar *import* en vez de require"
+    },
+    {
+     "t": 20.4,
+     "d": 2.4,
+     "file": "package.json",
+     "lines": [
+      8,
+      9
+     ],
+     "note": "Atajos: *npm run hola* y *npm start*",
+     "icon": "bolt"
+    },
+    {
+     "t": 28.6,
+     "d": 2.4,
+     "file": ".env",
+     "lines": [
+      2,
+      2
+     ],
+     "note": "Tu clave va *aquí*, nunca en el código",
+     "icon": "key"
+    },
+    {
+     "t": 36.2,
+     "d": 2.3,
+     "file": ".gitignore",
+     "lines": [
+      3,
+      3
+     ],
+     "note": ".env *nunca* se sube a GitHub",
+     "icon": "lock"
+    }
+   ]
+  }
+ ],
+ "outro": {
+  "start": 40.5
+ }
+}
