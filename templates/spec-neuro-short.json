@@ -1,0 +1,501 @@
+{
+ "format": "vertical",
+ "look": "tecno",
+ "fps": 30,
+ "brand": {
+  "sub": "Desarrollado por SFESS · SPM · CPM"
+ },
+ "outro": {
+  "start": 58.45,
+  "dur": 5.6
+ },
+ "scenes": [
+  {
+   "start": 0.0,
+   "type": "neuro",
+   "mode": "brain",
+   "title": "¿Una IA que *ve* lo que ves?",
+   "titleAt": 0.1,
+   "cy": 0.6,
+   "size": 300,
+   "form": [
+    0,
+    1.0
+   ],
+   "spin": 0.9,
+   "yaw0": -1.2,
+   "streamAt": 0.9,
+   "kind": "paisaje",
+   "glow": [
+    {
+     "region": "occ",
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "start": 2.0,
+   "type": "neuro",
+   "mode": "brain",
+   "tr": "zoom",
+   "cy": 0.6,
+   "size": 300,
+   "spin": -0.5,
+   "yaw0": 1.2,
+   "pitch": 0.35,
+   "streamAt": 0,
+   "kind": "mar",
+   "screenLabel": "Reconstrucción",
+   "glow": [
+    {
+     "region": "occ",
+     "at": 0
+    }
+   ],
+   "title": "Lo que tú *estás viendo*",
+   "titleAt": "estás"
+  },
+  {
+   "start": 4.25,
+   "type": "neuro",
+   "mode": "brain",
+   "tr": "iris",
+   "cy": 0.5,
+   "size": 380,
+   "spin": 0.7,
+   "yaw0": 2.6,
+   "zoom": [
+    {
+     "at": "cerebro",
+     "dist": 1.35,
+     "d": 1.4
+    }
+   ],
+   "glow": [
+    {
+     "region": "occ",
+     "at": 0.1
+    },
+    {
+     "region": "tmp",
+     "at": "cerebro",
+     "k": 0.7
+    }
+   ],
+   "edges": 1,
+   "title": "Leyendo tu *cerebro*",
+   "titleAt": "leyendo"
+  },
+  {
+   "start": 5.95,
+   "type": "neuro",
+   "mode": "name",
+   "tr": "slide",
+   "lines": [
+    "Brain",
+    "Perception",
+    "*Decoder*"
+   ],
+   "at": [
+    0.25,
+    0.6,
+    1.4
+   ],
+   "size": 128,
+   "y": 0.27
+  },
+  {
+   "start": 8.1,
+   "type": "neuro",
+   "mode": "name",
+   "tr": "whip",
+   "lines": [
+    "Meta",
+    "*FAIR*"
+   ],
+   "at": [
+    0.15,
+    0.35
+   ],
+   "size": 150,
+   "y": 0.3,
+   "tags": [
+    "Brain & AI · París",
+    "10 dic 2026"
+   ],
+   "tagsAt": 0.55
+  },
+  {
+   "start": 9.2,
+   "type": "neuro",
+   "mode": "brain",
+   "tr": "rise",
+   "ring": true,
+   "cy": 0.44,
+   "size": 240,
+   "spin": 0.4,
+   "nodes": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+   ],
+   "nodesAt": "cuatro",
+   "title": "4 *voluntarios*",
+   "titleAt": 0.15,
+   "titleY": 0.13
+  },
+  {
+   "start": 10.85,
+   "type": "neuro",
+   "mode": "film",
+   "tr": "wipe",
+   "tags": [
+    "Serie · 6 temporadas",
+    "Películas",
+    "Documental"
+   ],
+   "tagsAt": [
+    0.1,
+    0.45,
+    0.8
+   ]
+  },
+  {
+   "start": 12.9,
+   "type": "neuro",
+   "mode": "hours",
+   "tr": "portal",
+   "portal": [
+    0.1,
+    0.4,
+    0.8,
+    0.25
+   ],
+   "value": 65,
+   "unit": "h",
+   "countAt": "sesenta",
+   "caption": "en el resonador, cada una",
+   "total": "≈ 262 horas en total",
+   "totalAt": "cada"
+  },
+  {
+   "start": 15.15,
+   "type": "neuro",
+   "mode": "slice",
+   "tr": "zoom",
+   "tick": 1.49,
+   "title": "Una foto cada *1.49 s*",
+   "titleAt": "foto"
+  },
+  {
+   "start": 17.7,
+   "type": "neuro",
+   "mode": "grid",
+   "tr": "fade",
+   "value": 634000,
+   "countAt": 0.05,
+   "prefix": "≈ ",
+   "caption": "fotos del cerebro"
+  },
+  {
+   "start": 19.55,
+   "type": "neuro",
+   "mode": "step",
+   "tr": "slide",
+   "num": 1,
+   "label": "*Preentrenamiento*",
+   "sub": "Modelo base"
+  },
+  {
+   "start": 21.35,
+   "type": "neuro",
+   "mode": "pretrain",
+   "tr": "rise",
+   "flowAt": "estudió",
+   "stats": [
+    [
+     "113 000 h",
+     "de cerebros"
+    ],
+    [
+     "35 000+",
+     "personas · 526 estudios"
+    ]
+   ],
+   "statsAt": [
+    1.6,
+    2.1
+   ]
+  },
+  {
+   "start": 24.3,
+   "type": "neuro",
+   "mode": "mask",
+   "tr": "wipe",
+   "maskAt": "tapan",
+   "pct": "75 %"
+  },
+  {
+   "start": 26.25,
+   "type": "neuro",
+   "mode": "mask",
+   "tr": "fade",
+   "maskAt": -2,
+   "fillAt": "tiene"
+  },
+  {
+   "start": 27.85,
+   "type": "neuro",
+   "mode": "step",
+   "tr": "iris",
+   "num": 2,
+   "label": "Ajuste *fino*",
+   "sub": "Con los 4 voluntarios"
+  },
+  {
+   "start": 29.55,
+   "type": "neuro",
+   "mode": "pair",
+   "tr": "slide",
+   "title": "Cerebro ↔ *pantalla*",
+   "titleY": 0.07,
+   "titleSize": 80
+  },
+  {
+   "start": 32.25,
+   "type": "neuro",
+   "mode": "embed",
+   "tr": "zoom",
+   "kind": "ciudad",
+   "chips": [
+    "V-JEPA",
+    "CLIP",
+    "CLAP",
+    "LLM"
+   ],
+   "chipsAt": "traducido",
+   "vecAt": "números"
+  },
+  {
+   "start": 34.2,
+   "type": "neuro",
+   "mode": "align",
+   "tr": "rise",
+   "phase": "encode",
+   "title": "Cerebro → *números*",
+   "titleY": 0.08,
+   "titleSize": 80
+  },
+  {
+   "start": 35.7,
+   "type": "neuro",
+   "mode": "align",
+   "tr": "fade",
+   "phase": "match",
+   "matchAt": 0.1
+  },
+  {
+   "start": 37.45,
+   "type": "neuro",
+   "mode": "decode",
+   "tr": "portal",
+   "portal": [
+    0.25,
+    0.08,
+    0.5,
+    0.1
+   ],
+   "phase": "split",
+   "outs": [
+    {
+     "k": "video",
+     "at": "generador",
+     "gen": "LTX-Video"
+    },
+    {
+     "k": "sonido",
+     "at": "vuelve",
+     "gen": "AudioLDM"
+    },
+    {
+     "k": "dialogo",
+     "at": "vuelve+0.3",
+     "gen": "LLM"
+    }
+   ]
+  },
+  {
+   "start": 39.0,
+   "type": "neuro",
+   "mode": "decode",
+   "tr": "fade",
+   "phase": "play",
+   "outs": [
+    {
+     "k": "video",
+     "t": 0,
+     "kind": "cuarto"
+    },
+    {
+     "k": "sonido",
+     "t": 0
+    },
+    {
+     "k": "dialogo",
+     "t": 0.7,
+     "text": "Dos personas platican en un café"
+    }
+   ]
+  },
+  {
+   "start": 40.65,
+   "type": "neuro",
+   "mode": "score",
+   "tr": "whip",
+   "bars": [
+    {
+     "label": "Video",
+     "value": 0.889,
+     "t": 0.25
+    },
+    {
+     "label": "Sonido",
+     "value": 0.935,
+     "t": 0.45
+    },
+    {
+     "label": "Diálogo",
+     "value": 0.883,
+     "t": 0.65
+    }
+   ],
+   "chance": 0.5,
+   "chanceAt": 0.1,
+   "note": "Sesiones que no vio al entrenar · paper de Meta",
+   "title": "Atina la *idea*",
+   "titleAt": "atina",
+   "titleY": 0.12
+  },
+  {
+   "start": 43.4,
+   "type": "neuro",
+   "mode": "gist",
+   "tr": "slide",
+   "rows": [
+    {
+     "label": "Lugar",
+     "at": "lugar",
+     "kind": "ciudad"
+    },
+    {
+     "label": "Gente",
+     "at": "cuánta",
+     "kind": "cuarto"
+    },
+    {
+     "label": "Tono",
+     "at": "tono",
+     "kind": "noche"
+    }
+   ]
+  },
+  {
+   "start": 46.1,
+   "type": "neuro",
+   "mode": "brain",
+   "tr": "iris",
+   "thought": true,
+   "thoughtAt": 0.1,
+   "strikeAt": "pensamientos",
+   "cy": 0.45,
+   "size": 210,
+   "spin": 0.6,
+   "title": "No lee *pensamientos*",
+   "titleAt": "no",
+   "titleY": 0.12,
+   "red": false
+  },
+  {
+   "start": 48.25,
+   "type": "neuro",
+   "mode": "brain",
+   "tr": "zoom",
+   "senses": true,
+   "eyeAt": "ves",
+   "earAt": "oyes",
+   "cy": 0.6,
+   "size": 280,
+   "spin": 0.5,
+   "glow": [
+    {
+     "region": "occ",
+     "at": "ves"
+    },
+    {
+     "region": "tmp",
+     "at": "oyes",
+     "gcol": "violeta"
+    }
+   ],
+   "title": "Lo que *ves* y *oyes*",
+   "titleAt": "reconstruye"
+  },
+  {
+   "start": 50.05,
+   "type": "neuro",
+   "mode": "consent",
+   "tr": "rise",
+   "items": [
+    [
+     "Con tu permiso",
+     ""
+    ],
+    [
+     "Horas en el escáner",
+     ""
+    ]
+   ],
+   "itemsAt": [
+    0.4,
+    1.2
+   ]
+  },
+  {
+   "start": 52.55,
+   "type": "neuro",
+   "mode": "monitor",
+   "tr": "wipe",
+   "say": "Tengo sed",
+   "sayAt": "pacientes",
+   "tag": "Algún día: pacientes sin voz",
+   "title": "Ayudar a *pacientes*",
+   "titleAt": "ayudar",
+   "titleY": 0.1
+  },
+  {
+   "start": 55.5,
+   "type": "neuro",
+   "mode": "brain",
+   "tr": "zoom",
+   "cy": 0.52,
+   "size": 330,
+   "spin": 1.1,
+   "red": true,
+   "redAt": "pero",
+   "glitch": 1.15,
+   "edges": 1,
+   "glow": [
+    {
+     "region": "fro",
+     "at": 0.2,
+     "k": 0.6
+    }
+   ],
+   "title": "¿Y si se usa para *otras cosas*?",
+   "titleAt": "usa",
+   "titleY": 0.14,
+   "titleSize": 96
+  }
+ ]
+}
