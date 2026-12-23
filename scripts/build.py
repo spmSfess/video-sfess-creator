@@ -189,9 +189,21 @@ def main(proj):
     for g in subs:  # limpia marcas de énfasis
         for x in g['words']: x['w'] = re.sub(r'[*~^]', '', x['w'])
     # --- eventos para el sonido ---
-    ev = {'duration': round(outro['start'] + outro['dur'], 3), 'outro': outro['start'], 'outroKind': outro.get('kind', 'sfess'), 'transitions': [s['start'] for s in scenes[1:]], 'typing': [], 'pops': [], 'impacts': []}
+    ev = {'duration': round(outro['start'] + outro['dur'], 3), 'outro': outro['start'], 'outroKind': outro.get('kind', 'sfess'), 'transitions': [s['start'] for s in scenes[1:]], 'typing': [], 'pops': [], 'impacts': [], 'ui': []}
+    # sonidos de interfaz (beUI): "sfx": {"kit": "beui" | "clasico", "transiciones": "whisper" | null}
+    SFX = spec.get('sfx', {}) if isinstance(spec.get('sfx'), dict) else {}
+    ev['kit'] = SFX.get('kit', 'beui')
+    if SFX.get('transiciones'): ev['ui'] += [[t - .06, SFX['transiciones'], .5] for t in ev['transitions']]
     for sc in scenes:
         S0 = sc['start']
+        # "sounds": [{"at": "palabra" | segundos, "s": "tap", "g": 1}] -> cualquier sonido de assets/sonidos/beui
+        for so in sc.get('sounds', []): ev['ui'].append([S0 + so.get('t', 0), so['s'], so.get('g', 1)])
+        for k in sc.get('cursor', []) if isinstance(sc.get('cursor'), list) else []:
+            if isinstance(k, dict) and k.get('click'): ev['ui'].append([S0 + k.get('t', 0), k.get('sound', 'tap'), 1])
+        for k in sc.get('cam', []) if isinstance(sc.get('cam'), list) else []:
+            if isinstance(k, dict) and 'scroll' in k: ev['ui'].append([S0 + k.get('t', 0), 'swipe', .8])
+        for k in sc.get('insets', []) if isinstance(sc.get('insets'), list) else []:
+            if isinstance(k, dict) and 't' in k: ev['ui'].append([S0 + k['t'], 'lift', .8])
         for p in sc.get('punch', []): ev['impacts'].append(S0 + p)
         if sc['type'] == 'terminal':
             tt = 0

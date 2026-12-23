@@ -169,6 +169,9 @@ Antes de escribir el spec, decide y anota en el plan:
 ## Voz sin ElevenLabs
 Si no hay créditos, `python3 scripts/voz_local.py <proyecto>` genera una voz local (Kokoro) con pronunciación corregida (`references/pronunciacion.json`: agrega cada palabra que suene mal), pausas naturales por frase y masterización. Escribe `voz.mp3` y `starts.txt` con cortes exactos. Es para borradores: dile a la persona que ElevenLabs o su propia voz suenan mejor y entrégale `guion-elevenlabs.txt`.
 
+## Sonidos de interfaz (beUI)
+Cada clic, toque, deslizamiento, tarjeta o mensaje lleva su sonido de beUI (`assets/sonidos/beui/`, 49 sonidos, MIT). Van solos en el tecleo, el `cursor` con clic, el scroll de `cam`, los `insets` y los resaltados; para el resto pon en la escena `"sounds": [{"at": "palabra", "s": "send"}]`. Qué sonido usar en cada momento: `assets/sonidos/beui/LEEME.md`. Transiciones con un soplido sutil solo si se pide: `"sfx": {"transiciones": "whisper"}`.
+
 ## Música
 Jazz suave sintetizado (piano eléctrico, contrabajo caminando y escobillas, en swing) a volumen bajo, que baja aún más cuando habla la voz. Sin sonidos de transición.
 

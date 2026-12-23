@@ -10,6 +10,7 @@ import json, os, subprocess, sys, wave
 import numpy as np
 SR = 48000
 rng = np.random.default_rng(7)
+UI_GAIN = 2.4  # beUI está hecho para el navegador a -20 dB de pico: esto lo deja junto a los demás efectos (≈ -30 dB RMS en la mezcla)
 
 def write(path, x):
     x = np.clip(x, -1, 1); y = (x * 32767).astype(np.int16)
@@ -98,16 +99,27 @@ def main(proj, voice=None, with_music=True):
     ad = os.path.join(proj, 'audio'); os.makedirs(ad, exist_ok=True)
     fx = np.zeros(n)
     # las transiciones van en silencio: solo voz y música (los whooshes sonaban mal)
+    # kit "beui" (por defecto): sonidos de interfaz de beUI (assets/sonidos/beui, ver beui_sonidos.py); "clasico": los sintetizados de antes
+    BEUI = E.get('kit', 'beui') == 'beui'
+    if BEUI:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from beui_sonidos import sonido
+        ui = lambda name, t, g=1.0: add(fx, sonido(name), t, g * UI_GAIN)
+    else:
+        ui = lambda name, t, g=1.0: add(fx, pop() if name != 'type' else click(), t, g * .25)
     for t in E['impacts']: add(fx, impact(), t, .6)
-    for t in E['pops']: add(fx, pop(), t, .25)
+    for t in E['pops']: ui('pop', t) if BEUI else add(fx, pop(), t, .25)
     for a, b, cps in E['typing']:
         t = a
-        while t < b and t < E['outro']: add(fx, click(), t, .22 + .1 * rng.random()); t += (1 / cps) * (.6 + .8 * rng.random())
+        while t < b and t < E['outro']:
+            ui('type', t, .7 + .3 * rng.random()) if BEUI else add(fx, click(), t, .22 + .1 * rng.random()); t += (1 / cps) * (.6 + .8 * rng.random())
+    for t, name, g in E.get('ui', []): ui(name, t, g)
     o = E['outro']
     if E.get('outroKind') == 'promo':   # cierre de anuncio: tecleo de la URL, clic y campanita al aparecer el QR
         t = o + .7
-        while t < o + 2.3: add(fx, click(), t, .3 + .1 * rng.random()); t += .07 + .05 * rng.random()
-        add(fx, pop(1100), o + 2.6, .35); add(fx, bell(1318.5, 1.8), o + 5.0, .14)
+        while t < o + 2.3:
+            ui('type', t, .8) if BEUI else add(fx, click(), t, .3 + .1 * rng.random()); t += .07 + .05 * rng.random()
+        if BEUI: ui('tap', o + 2.6); ui('chime', o + 5.0, .8)
+        else: add(fx, pop(1100), o + 2.6, .35); add(fx, bell(1318.5, 1.8), o + 5.0, .14)
     else:
         add(fx, paint_swell(), o, .5)
         for L in range(5): add(fx, whoosh(.45, 1200, 7000), o + 1.0 + L * .34, .22)  # un brochazo por letra de SFESS
