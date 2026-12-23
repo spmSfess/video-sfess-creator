@@ -137,6 +137,10 @@ function chatDraw(c, st, t) {
     c.font = '29px NunitoS'; c.fillStyle = K.ink; c.fillText(tl.label, RX + 86, ty + 62);
     c.restore(); tl._r = [RX, ty, RW, rh]; ty += rh + 16;
   });
+  // respuesta del agente (burbuja clara a la izquierda)
+  const rp = st.reply; if (rp && (rp.p ?? 0) > 0) { const q = eback(clamp(rp.p)); c.font = '28px NunitoS'; const ls = wrap(c, rp.text, w * .62), bw2 = Math.max(...ls.map(l => c.measureText(l).width)) + 56, bh2 = ls.length * 40 + 32;
+    c.save(); c.globalAlpha = clamp(rp.p * 3); c.translate(RX, ty); c.scale(.85 + .15 * q, .85 + .15 * q); c.translate(-RX, -ty); c.shadowColor = 'rgba(0,0,0,.06)'; c.shadowBlur = 16; rrect(c, RX, ty, bw2, bh2, 26); c.fillStyle = '#EDE6DC'; c.fill(); c.shadowColor = 'transparent';
+    c.fillStyle = K.ink; c.textAlign = 'left'; ls.forEach((l, k) => c.fillText(l, RX + 28, ty + 16 + 20 + k * 40)); c.restore(); ty += bh2 + 16; }
   // tarjeta que pide permiso: crece desde el último renglón
   const cf = st.confirm; if (cf && (cf.p ?? 0) > 0) {
     const last = (st.tools || []).filter(tl => tl._r).slice(-1)[0], from = last ? last._r : [RX, ty, RW, 92], p = spring(cf.p, 1.1), q = clamp(cf.p * 2.5);
@@ -238,4 +242,37 @@ const sparkMask = c => { c.save(); c.translate(W / 2, 1000); const g = c.createL
   [[220, -210, 60], [-230, 190, 40]].forEach(([x, y, r]) => { c.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .25 : r, a = i * Math.PI / 4 - Math.PI / 2; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.closePath(); c.fill(); }); c.restore(); };
 const sparkF = of => maskF((lt, t) => { const o = of(lt, t); return { key: 'spark', draw: sparkMask, a: o.a ?? 1, dot: .9, xf: (x, y, j) => { const s = 1 + .04 * Math.sin(t * 3), a = t * .25; const dx = x - W / 2, dy = y - 1000; return [W / 2 + (dx * Math.cos(a * .2) - dy * Math.sin(a * .2)) * s, 1000 + (dx * Math.sin(a * .2) + dy * Math.cos(a * .2)) * s]; } }; });
 
-module.exports = { sparkF, locksF, hubF, connectorsDraw, cursorPath, cursorsF, bubblesF, plugF, usbF, drawerF, bigTextF, designDraw, chatDraw, strike, creditos };
+
+/* ---------- ventana: los botones que una app le enseña a la IA por MCP ---------- */
+// st: {x,y,w,h, icon, app, tools:[{name,label,p}], pick (índice), pickP (0..1)}
+function toolsDraw(c, st, t) {
+  const { x, y, w, h } = st; c.save();
+  c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 70; c.shadowOffsetY = 28; rrect(c, x, y, w, h, 30); c.fillStyle = '#12141c'; c.fill(); c.shadowColor = 'transparent';
+  c.save(); rrect(c, x, y, w, h, 30); c.clip();
+  if (st.icon) { const iw = 90, ih = iw * st.icon.height / st.icon.width; c.drawImage(st.icon, x + 40, y + 52 - ih / 2, iw, ih); }
+  c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = '34px NunitoX'; c.fillStyle = '#F5F7FF'; c.fillText(st.app || 'App', x + 150, y + 40);
+  c.font = '20px GeistR'; c.fillStyle = '#8b93a7'; c.fillText(st.sub || 'servidor MCP · herramientas', x + 150, y + 74);
+  c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(x + 40, y + 108, w - 80, 2);
+  const cols = 2, gw = (w - 80 - 20) / cols, gh = 104;
+  (st.tools || []).forEach((tl, k) => {
+    const p = eback(clamp(tl.p ?? 0)); if (p <= 0) return; const cx = x + 40 + (k % cols) * (gw + 20), cy = y + 136 + Math.floor(k / cols) * (gh + 18);
+    const hot = st.pick === k ? clamp(st.pickP ?? 0) : 0, dim = st.pick != null && (st.pickP ?? 0) > 0 && st.pick !== k ? .45 : 1;
+    c.save(); c.globalAlpha = clamp((tl.p ?? 0) * 3) * dim; c.translate(cx + gw / 2, cy + gh / 2); const sc = (.86 + .14 * p) * (1 + .04 * Math.sin(hot * Math.PI)); c.scale(sc, sc); c.translate(-(cx + gw / 2), -(cy + gh / 2));
+    rrect(c, cx, cy, gw, gh, 22); c.fillStyle = hot > 0 ? rgba(L.mixc([30, 34, 48], C.mint, .25 * hot)) : '#1d2130'; c.fill();
+    c.lineWidth = 2.5; c.strokeStyle = hot > 0 ? rgba(C.mint, .4 + .6 * hot) : 'rgba(255,255,255,.1)'; if (hot > 0) { c.shadowColor = rgba(C.mint, .8 * hot); c.shadowBlur = 24; } c.stroke(); c.shadowColor = 'transparent';
+    c.font = '30px NunitoX'; c.fillStyle = '#F5F7FF'; c.fillText(tl.label, cx + 26, cy + 40); c.font = '19px GeistR'; c.fillStyle = hot > 0 ? rgba(C.mint) : '#8b93a7'; c.fillText(tl.name, cx + 26, cy + 74);
+    c.restore(); tl._c = [cx + gw - 40, cy + gh / 2];
+  });
+  c.restore(); rrect(c, x, y, w, h, 30); c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 1.5; c.stroke(); c.restore();
+}
+
+/* ---------- manos contra saber hacer: enchufe (MCP) y carpeta (skill) ---------- */
+// o(lt,t) -> {a, right (0..1: aparece la carpeta)}
+const plugIcon = c => { rrect(c, 140, 820, 300, 110, 55); c.fillStyle = '#e8ecf6'; c.fill(); rrect(c, 240, 640, 100, 190, 24); c.fillStyle = '#9aa6c2'; c.fill(); rrect(c, 190, 930, 200, 70, 20); c.fillStyle = '#7c98ff'; c.fill(); };
+const folderIcon2 = c => { c.fillStyle = '#FBBF24'; c.beginPath(); c.moveTo(640, 700); c.lineTo(760, 700); c.lineTo(790, 740); c.lineTo(960, 740); c.lineTo(960, 1000); c.lineTo(640, 1000); c.closePath(); c.fill(); rrect(c, 680, 770, 240, 170, 10); c.fillStyle = '#fff7e6'; c.fill(); c.fillStyle = '#b7791f'; [800, 840, 880].forEach((yy, k) => c.fillRect(705, yy, 190 - k * 40, 12)); c.font = '40px GeistB'; c.fillStyle = '#7a4b0a'; c.fillText('.md', 820, 795); };
+const vsF = of => comp([
+  [maskF((lt, t) => { const o = of(lt, t); return { key: 'vsplug', draw: plugIcon, a: o.a ?? 1, dot: .85 }; }), 1500],
+  [maskF((lt, t) => { const o = of(lt, t), p = eback(clamp(o.right ?? 1)); return { key: 'vsfolder', draw: folderIcon2, a: (o.a ?? 1) * clamp((o.right ?? 1) * 3), dot: .85, xf: (x, y) => [800 + (x - 800) * p, 850 + (y - 850) * p] }; }), 1700],
+]);
+
+module.exports = { toolsDraw, vsF, sparkF, locksF, hubF, connectorsDraw, cursorPath, cursorsF, bubblesF, plugF, usbF, drawerF, bigTextF, designDraw, chatDraw, strike, creditos };
