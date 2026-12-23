@@ -120,7 +120,7 @@ def main(proj, voice=None, with_music=True):
             ui('type', t, .8) if BEUI else add(fx, click(), t, .3 + .1 * rng.random()); t += .07 + .05 * rng.random()
         if BEUI: ui('tap', o + 2.6); ui('chime', o + 5.0, .8)
         else: add(fx, pop(1100), o + 2.6, .35); add(fx, bell(1318.5, 1.8), o + 5.0, .14)
-    else:
+    elif E.get('outroKind') != 'ninguno':   # 'ninguno': sin cierre de marca (videos de tools/lienzo-particulas)
         add(fx, paint_swell(), o, .5)
         for L in range(5): add(fx, whoosh(.45, 1200, 7000), o + 1.0 + L * .34, .22)  # un brochazo por letra de SFESS
         add(fx, bell(880), o + 3.05, .22); add(fx, bell(1318.5, 1.8), o + 3.9, .12)       # logo completo y QR
