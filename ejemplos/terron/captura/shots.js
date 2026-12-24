@@ -1,0 +1,28 @@
+// Tomas del juego para el video. setup(g) y step(g,i,n) se ejecutan dentro de la página.
+export const SHOTS = {
+hook: { n: 180, dist: 8, setup: `g.S.flags.hud=0; g.S.time=.455; place(300,470);`,
+  step: `const k=i/n; g.S.camOverride={pos:[301-3*k,68-4*k,492-50*k],yaw:-.04+.06*k,pitch:-.13+.03*k}; g.S.p.x=300; g.S.p.z=470-40*k;` },
+aerial: { n: 150, dist: 10, setup: `g.S.flags.hud=0; g.S.flags.clouds=0; g.S.time=.2; place(190,280);`,
+  step: `const k=i/n; g.S.camOverride={pos:[150+70*k,96,330-40*k],yaw:.85+.15*k,pitch:-.62}; g.S.p.x=190+50*k; g.S.p.z=280-30*k;` },
+walk: { n: 240, dist: 7, setup: `g.S.time=.2; place(340,60); g.S.p.yaw=2.4; g.S.p.pitch=-.12;`,
+  step: `const I=g.S.input; I.fwd=1; I.sprint=i>60?1:0; I.jump=(i%70>55)?1:0; g.S.p.yaw+= Math.sin(i/40)*.006; g.S.p.pitch=-.12+Math.sin(i/55)*.05;` },
+mining: { n: 165, dist: 6, setup: `g.S.time=.24; place(282,50); g.S.p.yaw=.3; g.S.p.pitch=-1.05;`,
+  step: `const I=g.S.input; I.mine=1; g.S.p.yaw=.3+Math.floor(i/55)*.5;` },
+build: { n: 165, dist: 6, setup: `g.S.time=.26; place(258,56); g.S.creative=true; g.S.slots=[16,15,17,8,18,1,2,3,4].map(id=>({id,n:1})); g.S.sel=0; g.S.p.yaw=-.4; g.S.p.pitch=-.55;`,
+  step: `const I=g.S.input; if(i%10==5){ I.place=1; } g.S.sel=Math.floor(i/55)%3; g.S.p.yaw=-.4+i*.012; I.fwd=0; if(i>110){ g.S.p.pitch=-.35; }` },
+cave: { n: 120, dist: 5, setup: `g.S.flags.hud=0; g.S.time=.25; place(200,440); findCave(200,440);`,
+  step: `const k=i/n; const c=window.__cave; g.S.camOverride={pos:[c[0]+c[3]*k*5,c[1]+.6,c[2]+c[4]*k*5],yaw:c[5]+.25*k,pitch:-.05};` },
+animals: { n: 165, dist: 6, setup: `g.S.flags.hud=0; g.S.time=.3; place(388,52); clearTrees(378,42,398,62); const p=g.S.p; const L=[['guajolote',2,1],['guajolote',3,-1],['guajolote',1,2.5],['pecari',-2.5,1.5],['pecari',-3,-.5],['venado',.5,-3],['venado',-1.5,-3.5]]; L.forEach(([t,dx,dz])=>{const x=p.x+dx,z=p.z+dz; const s=g.terrainAt(Math.floor(x),Math.floor(z)); g.spawnMob(t,x,s.h+1.05,z);}); window.__c=[p.x,p.y,p.z]; window.__home=g.S.mobs.slice(-7).map(m=>[m,m.x,m.z]);`,
+  step: `leash(i); const k=i/n, c=window.__c, a=.5+k*.7, r=6; g.S.camOverride={pos:[c[0]+Math.sin(a)*r,c[1]+3,c[2]-Math.cos(a)*r],yaw:Math.PI-a,pitch:-.38};` },
+night: { n: 200, dist: 6, setup: `g.S.time=.78; place(256,62); const p=g.S.p; p.yaw=0; p.pitch=-.05; [[-2,-11],[3,-13],[0,-16]].forEach(([dx,dz])=>{const x=p.x+dx,z=p.z+dz; const s=g.terrainAt(Math.floor(x),Math.floor(z)); g.spawnMob('nahual',x,s.h+1.05,z);});`,
+  step: `const p=g.S.p; let near=null,bd=99; for(const m of g.S.mobs){const d=Math.hypot(m.x-p.x,m.z-p.z); if(d<bd){bd=d;near=m;}} if(near){ const ty=Math.atan2(-(near.x-p.x),-(near.z-p.z)); p.yaw+= (ty-p.yaw)*.15; const dy=(near.y+.9)-(p.y+1.6); p.pitch+=(Math.atan2(dy,bd)-p.pitch)*.2; if(bd<2.8 && i%9==0) g.queueAttack(); } p.hp=Math.max(p.hp,6);` },
+eat: { n: 80, dist: 5, setup: `g.S.time=.22; place(290,60); g.S.p.food=7; g.S.p.hp=14; g.S.slots=[{id:100,n:4},{id:101,n:6},{id:2,n:12},null,null,null,null,null,null]; g.S.sel=0; g.S.p.pitch=-.25;`,
+  step: `if(i==22||i==55) g.S.input.place=1;` },
+fall: { n: 110, dist: 6, setup: `g.S.flags.clouds=0; g.S.time=.23; place(300,392); g.S.p.y+=44; g.S.p.fallTop=g.S.p.y; g.S.p.vy=0; g.S.p.pitch=-1.25; g.S.p.yaw=.4;`,
+  step: `g.S.p.pitch=Math.min(-.4,g.S.p.pitch+.004);` },
+evo: { n: 330, dist: 6, setup: `g.S.flags.hud=0; g.S.time=.2; place(280,358); clearTrees(270,340,292,378); window.__ev=-1; g.S.flags.mobs=0;
+   const p=g.S.p; const L=[['venado',3,-6],['guajolote',-2,-5],['guajolote',-1,-7],['pecari',1,-8]]; L.forEach(([t,dx,dz])=>{const x=p.x+dx,z=p.z+dz; const s=g.terrainAt(Math.floor(x),Math.floor(z)); g.spawnMob(t,x,s.h+1.05,z);}); window.__c=[p.x,p.y,p.z]; window.__home=g.S.mobs.slice(-4).map(m=>[m,m.x,m.z]);`,
+  step: `leash(i); const st=Math.min(5,Math.floor(i/60)); const F=g.S.flags; if(st!==window.__ev){ window.__ev=st; F.tex=st>=1?1:0; F.ao=st>=2?1:0; F.water=st>=3?1:0; F.fog=st>=3?1:0; F.clouds=st>=3?1:0; F.mobs=st>=4?1:0; g.remeshAll(); for(let j=0;j<40;j++) g.streamWorld(1000);} if(st==5){ g.S.time=.2+((i-300)/30)*.55; } else g.S.time=.2; const c=window.__c, k=i/n; g.S.camOverride={pos:[278-2*k,44,372],yaw:-.06+.06*k,pitch:-.34};` },
+desert: { n: 80, dist: 6, setup: `g.S.flags.hud=0; g.S.time=.26; place(70,62);`,
+  step: `const k=i/n, c=[70,0,62]; const s=g.terrainAt(70,62); g.S.camOverride={pos:[c[0]-8+6*k,s.h+4,c[2]+10],yaw:.3,pitch:-.25};` },
+};
