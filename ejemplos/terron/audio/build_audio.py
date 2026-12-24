@@ -91,7 +91,7 @@ fade = np.ones(n); a = int(.25 * SR); i0 = int(cut * SR); fade[:i0] = 0; fade[i0
 mus *= fade
 def rms(x): return np.sqrt(np.mean(x[np.abs(x) > 1e-5] ** 2) + 1e-12)
 mus *= 10 ** (-25 / 20) / rms(mus)  # música baja: deja espacio a la voz
-hook *= 10 ** (-20 / 20) / rms(hook[:int(cut * SR)])
+hook *= 10 ** ((-25 if len(sys.argv) > 1 else -20) / 20) / rms(hook[:int(cut * SR)])  # con voz, el suspenso va más bajo para que se entienda el susurro
 mix = mus + hook + fx * .9
 voice = sys.argv[1] if len(sys.argv) > 1 else None
 if voice:  # voz + ducking de la música
