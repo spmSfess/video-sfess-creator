@@ -100,6 +100,8 @@ if voice:  # voz + ducking de la música
     v *= 10 ** (-18 / 20) / rms(v)
     envl = np.convolve(np.abs(v), np.ones(SR // 10) / (SR // 10), 'same'); duck = 1 - .45 * np.clip(envl / (envl.max() * .15 + 1e-9), 0, 1)
     mix = mus * duck + hook + fx * .8 + v
+if voice and os.environ.get('STEMS'):  # pistas separadas para cortes (versión corta)
+    np.savez(os.environ['STEMS'], mus=mus.astype(np.float32), hook=hook.astype(np.float32), fx=(fx * .8).astype(np.float32), v=v.astype(np.float32))
 peak = np.abs(mix).max(); mix = mix / peak * .89 if peak > .89 else mix
 write('/home/user/vid/out/audio.wav', mix)
 print('listo', round(DUR, 2), 's  pico', round(float(np.abs(mix).max()), 3), ' rms música', round(20 * np.log10(rms(mus)), 1))

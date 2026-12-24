@@ -1,6 +1,8 @@
 // Video demo "Terrón": render puro por tiempo. RENDER(t) dibuja el cuadro t (segundos) en #c.
 const W = 1920, H = 1080, FPS = 30, BAR = 52;
-const cv = document.getElementById('c'), c = cv.getContext('2d');
+const VERT = /[?&]v=1/.test(location.search);
+const OUT = document.getElementById('c'); OUT.width = VERT ? 1080 : W; OUT.height = VERT ? 1920 : H;
+const cv = VERT ? document.createElement('canvas') : OUT; cv.width = W; cv.height = H; const c = cv.getContext('2d');
 let TL = null, P = null, DUR = 0;
 const SFX = []; window.SFX = SFX;
 const sfx = (t, s, g = 1) => SFX.push({ t: +t.toFixed(3), s, g });
@@ -544,10 +546,33 @@ function drawFrame(t) {
   }
   if (s.over) s.over(t, lt);
   if (prev && prev.over && lt < .4 && s.i >= 2) { c.save(); c.globalAlpha = 1 - eo(lin(lt, 0, .4)); prev.over(t, t - prev.t0); c.restore(); }
-  captions(t, { skip: [0] });
+  if (!VERT) captions(t, { skip: [0] });
   grainOver(t, .8);
 }
-window.RENDER = async t => { drawFrame(t); for (let k = 0; k < 4 && NEED.size; k++) { await loadNeeded(); drawFrame(t); } return true; };
+window.RENDER = async t => { drawFrame(t); for (let k = 0; k < 4 && NEED.size; k++) { await loadNeeded(); drawFrame(t); } if (VERT) composeV(t); return true; };
+
+/* ---------- versión vertical (TikTok): misma escena, recortada y con subtítulos grandes ---------- */
+const SM = document.createElement('canvas'); SM.width = 160; SM.height = 90; const smc = SM.getContext('2d');
+function composeV(t) {
+  const o = OUT.getContext('2d'), VW = 1080, VH = 1920;
+  o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.filter = 'none';
+  smc.drawImage(cv, 0, 0, 160, 90); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high';
+  o.drawImage(SM, 80 - 25.3, 0, 50.6, 90, 0, 0, VW, VH); o.fillStyle = 'rgba(4,5,10,.5)'; o.fillRect(0, 0, VW, VH);
+  const CX = 100, CWd = 1720, s = VW / CWd, fh = H * s, fy = 600;
+  o.save(); o.shadowColor = 'rgba(0,0,0,.6)'; o.shadowBlur = 50; o.shadowOffsetY = 20; o.fillStyle = '#000'; o.beginPath(); o.roundRect(0, fy, VW, fh, 0); o.fill(); o.restore();
+  o.drawImage(cv, CX, 0, CWd, H, 0, fy, VW, fh);
+  // título fijo arriba
+  o.save(); o.textAlign = 'center'; o.textBaseline = 'alphabetic'; o.fillStyle = '#fff'; o.shadowColor = 'rgba(0,0,0,.55)'; o.shadowBlur = 24;
+  o.font = F(88, 800); o.letterSpacing = '-2px'; o.fillText('Creé un juego', VW / 2, 300); o.fillText('en la nube con IA', VW / 2, 400); o.letterSpacing = '0px'; o.restore();
+  // subtítulos grandes debajo
+  const g = GROUPS.find(g => t >= g.s - .04 && t < g.until); if (!g || g.p === 0 && false) return;
+  const f = F(66, 800); o.font = f; const sp = 18, maxW = 960; const lines = [[]]; let lw = 0;
+  g.w.forEach(w => { const ww = o.measureText(w.w).width; if (lw + ww > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push(w); lw += ww + sp; });
+  const k = eo(lin(t, g.s - .04, .16)); o.save(); o.globalAlpha = k; o.shadowColor = 'rgba(0,0,0,.75)'; o.shadowBlur = 26; o.textBaseline = 'alphabetic'; o.textAlign = 'left';
+  lines.forEach((L, li) => { const tot = L.reduce((a, w) => a + o.measureText(w.w).width, 0) + sp * (L.length - 1); let x = VW / 2 - tot / 2; const y = fy + fh + 150 + li * 86 + (1 - k) * 14;
+    L.forEach(w => { o.fillStyle = t >= w.s - .02 ? '#ffffff' : 'rgba(255,255,255,.42)'; o.fillText(w.w, x, y); x += o.measureText(w.w).width + sp; }); });
+  o.restore();
+}
 window.READY = (async () => {
   const fonts = [['ID', 'InterDisplay-Medium.otf', 500], ['ID', 'InterDisplay-SemiBold.otf', 600], ['ID', 'InterDisplay-Bold.otf', 700], ['ID', 'InterDisplay-ExtraBold.otf', 800], ['JB', 'JetBrainsMono-Regular.ttf', 400], ['JB', 'JetBrainsMono-Bold.ttf', 700]];
   await Promise.all(fonts.map(async ([fam, f, wt]) => { const ff = new FontFace(fam, `url(fonts/${f})`, { weight: String(wt) }); await ff.load(); document.fonts.add(ff); }));
