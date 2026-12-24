@@ -1,0 +1,31 @@
+[whispers] Los barcos de este juego están ciegos. [pause] Solo ven lo que toca tu luz.
+
+[excited] Lo creé desde cero en la nube, te enseño todo el proceso, y al final lo puedes jugar tú. Comenta FARO y te digo cómo hacer el tuyo.
+
+[curious] Todo empezó con una plática. Le pedí a Claude otro juego como Terrón, y antes de programar me hizo algo que no esperaba: revisó mi video anterior y me dijo qué estaba mal. [honest] Que las versiones eran dibujadas, que se veía poco juego y que el final no corría de verdad. [pause] Tenía razón.
+
+[thoughtful] Me propuso tres juegos: Honda, con gravedad entre planetas; Tianguis, un puesto en un mercado; y Faro. Elegí Faro. [serious] Pero le puse una condición: que sea adictivo. Primero definimos las mecánicas, y yo las apruebo.
+
+[explaining] La regla de oro es una sola: lo que no iluminas, se lo lleva el mar. Cada noche dura como noventa segundos. Al amanecer eliges una mejora entre tres, y la noche siguiente trae algo nuevo. Ese ciclo corto es el que te hace decir: una más.
+
+[explaining] Cada mecánica existe para obligarte a decidir. El haz se enfoca si lo dejas quieto: llega más lejos, pero cubre menos. ¿Precisión o alcance? La lámpara gasta aceite, y lo recuperas iluminando barriles que flotan. Si salvas barcos seguidos, tu racha multiplica los puntos. [whispers] Y un barco perdido te pide ayuda con su bocina antes de que lo veas.
+
+[playful] Luego yo pedí algo más: munición. Escasa, cara, para pelear contra un monstruo. [curious] Claude la convirtió en bengalas, con dos trampas. Al disparar, el farero suelta la lámpara y el mar se queda a oscuras dos segundos. [pause] Y la luz roja de la bengala, los barcos la confunden con el puerto. Si disparas cerca de una roca, los mandas a chocar.
+
+[serious] El monstruo se llama La Sombra. Odia la luz. Una bengala la aturde; si le das otra en menos de tres segundos, cae. Si no, se hunde y regresa más enojada.
+
+[explaining] Ahora, cómo se ve. Todo el mar es un shader: un programa que calcula el color de cada pixel, sesenta veces por segundo. Las olas salen de ruido fractal que se mueve con el viento. La luz se calcula por pixel: qué tan lejos está del centro del haz y qué tan lejos del faro. [amazed] Y mi detalle favorito: la lluvia solo se ve dentro de la luz, como en un faro de verdad.
+
+[thoughtful] Los barcos los fui modelando paso a paso. Primero, un triángulo: solo necesitaba saber hacia dónde apunta. Luego, una gota con cabina y un farol que se refleja en el agua. Luego, una línea clara en el borde para que se sienta volumen. Y al final, la flota: pesquero, velero, carguero, lancha, y un barco fantasma que solo existe dentro de tu luz.
+
+[confident] Y así se construyó, versión por versión. Primero la mecánica, con figuras planas. Luego el mar en shader. Luego el juego completo, la tormenta, las bengalas, y al final el sonido, todo sintetizado, sin un solo archivo de audio.
+
+[honest] Y salieron fallas. En la primera prueba, el piloto automático salvó cuarenta y un barcos de cuarenta y uno. Demasiado fácil: a oscuras los barcos seguían encontrando el puerto solos. Los dejé ciegos de verdad… [pause] y se pasó de difícil. Así que le enseñamos al piloto a predecir quién va a chocar primero, y con eso balanceamos cada noche. [playful] Los contenedores del carguero brillaban en la oscuridad como si tuvieran luz propia. Y la espuma de las rocas delataba todo el mapa.
+
+[serious] La última falla fue al subirlo. SFESS me dijo: los datos son demasiado grandes. Cincuenta y un kilobytes. En lugar de partirlo, quitamos las herramientas de prueba y compactamos el código: cuarenta y seis kilobytes, una sola nota.
+
+[satisfied] Y ahí vive: en una nota de SFESS. Sin servidor, sin dominio. Se abre con un enlace y se juega en el celular con un dedo.
+
+[excited] Esto es Faro. Lluvia, niebla, rayos que apagan tu faro, remolinos, rémoras… [whispers] y La Sombra.
+
+[curious] ¿Qué mecánica le agregarías tú? [warm] Comenta FARO y te digo cómo hacer el tuyo.
